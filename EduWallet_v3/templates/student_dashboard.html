@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}My wallet - EduWallet{% endblock %}
+{% block content %}
+<h1 class="font-display text-3xl font-extrabold">Hello, {{ current_user.full_name.split()[0] }}</h1>
+<div class="mt-5 grid gap-6 lg:grid-cols-5">
+  <div class="wallet-hero lg:col-span-2">
+    <p class="text-sm text-white/70">My wallet</p>
+    <p class="mt-1 font-display text-4xl font-extrabold">{{ money(balance) }}</p>
+    {% if reserved %}<p class="mt-2 text-sm text-sun">{{ money(reserved) }} reserved for pending requests &middot; {{ money(balance-reserved) }} available</p>{% endif %}
+    <p class="mt-6 text-sm text-white/60">{{ info.student_code }}{% if info.parent_name %} &middot; Parent: {{ info.parent_name }}{% endif %}</p>
+  </div>
+  <section class="card lg:col-span-3">
+    <h2 class="font-display text-xl font-bold">Request money</h2>
+    <p class="mt-1 text-sm text-ink-500">Your parent is notified, then the patron reviews your request.</p>
+    <form method="post" action="{{ url_for('request_withdrawal') }}" class="mt-4 space-y-4" data-once>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label class="field">Amount (RWF)<input class="input" name="amount" inputmode="numeric" required placeholder="e.g. 3000"></label>
+      <label class="field">What is it for? (optional)<input class="input" name="note" maxlength="200"></label>
+      <button class="btn-primary" type="submit">Send request</button>
+    </form>
+  </section>
+</div>
+<section class="card mt-6"><div class="mb-3 flex items-center justify-between"><h2 class="font-display text-xl font-bold">Recent activity</h2><a class="text-sm font-semibold text-sky hover:underline" href="{{ url_for('transactions') }}">View all</a></div>
+  {% set show_student = false %}{% include "_tx_table.html" %}</section>
+{% endblock %}

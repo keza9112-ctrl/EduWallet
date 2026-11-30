@@ -1,0 +1,693 @@
+student_name,student_email,student_code,parent_name,parent_phone,parent_network
+ABAYO Yakin,yakin.abayo@example.com,ST01,Abayo Chantal,0788888888,MTN
+ABIMANA Aimee Innocente,aimee.abimana@example.com,ST02,Abimana Jean Claude,0733333333,AIRTEL
+AKIMANA UWASE Agape,uwase.akimana@example.com,ST03,Akimana Jeanne d'Arc,0788888888,MTN
+BAMUTAKE Gaella Merveille,gaella.bamutake@example.com,ST04,Bamutake Emmanuel,0733333333,AIRTEL
+BYUKUSENGE Honorine,honorine.byukusenge@example.com,ST05,Byukusenge Vestine,0788888888,MTN
+GIRANEZA JASIEL FABRICE,jasiel.giraneza@example.com,ST06,Giraneza Jean Baptiste,0733333333,AIRTEL
+GWIZA ERNESTE,erneste.gwiza@example.com,ST07,Gwiza Claudine,0788888888,MTN
+HABIMANA Mutesa Tristan Djibril,mutesa.habimana@example.com,ST08,Habimana Innocent,0733333333,AIRTEL
+HAHIRWABASENGA Junior Kevin,junior.hahirwabasenga@example.com,ST09,Hahirwabasenga Immaculee,0788888888,MTN
+HAKIZIMANA IHIRWE KEZA LINA,ihirwe.hakizimana@example.com,ST10,Hakizimana Jean Bosco,0733333333,AIRTEL
+HIRWA MURASHI VALOIS,murashi.hirwa@example.com,ST11,Hirwa Esperance,0788888888,MTN
+IHIRWE MUGISHA BEKEN,mugisha.ihirwe@example.com,ST12,Ihirwe Patrick,0733333333,AIRTEL
+IMANAYUKURI EVIE LYSANNE,evie.imanayukuri@example.com,ST13,Imanayukuri Consolée,0788888888,MTN
+IMENA ASHIMWE NOELLA,ashimwe.imena@example.com,ST14,Imena Eric,0733333333,AIRTEL
+IMPANO SANO STELLA,sano.impano@example.com,ST15,Impano Beatha,0788888888,MTN
+INEZA Fernander,fernander.ineza@example.com,ST16,Ineza Damascene,0733333333,AIRTEL
+INEZA RWEMA WIVINE,rwema.ineza@example.com,ST17,Mukamana Jacqueline,0788888888,MTN
+INGABIRE Stella Aliane,stella.ingabire@example.com,ST18,Ingabire Faustin,0733333333,AIRTEL
+IRADUKUNDA MUGISHA CYUZUZO SAMUELLA,mugisha.iradukunda@example.com,ST19,Iradukunda Josiane,0788888888,MTN
+IRAGUHA Peace Gaudence,peace.iraguha@example.com,ST20,Iraguha Alphonse,0733333333,AIRTEL
+ISHIMWE EDWIN LAEL,edwin.ishimwe@example.com,ST21,Ishimwe Odette,0788888888,MTN
+ISHIMWE KEVIN,kevin.ishimwe@example.com,ST22,Ishimwe Celestin,0733333333,AIRTEL
+ISIMBI ALAINE,alaine.isimbi@example.com,ST23,Mukamana Veneranda,0788888888,MTN
+ISINGIZWE Angella Maris,angella.isingizwe@example.com,ST24,Isingizwe Theogene,0733333333,AIRTEL
+ITUZE HAPPY FRANCES,happy.ituze@example.com,ST25,Ituze Solange,0788888888,MTN
+KWIZERA Ange Briana,ange.kwizera@example.com,ST26,Kwizera Venuste,0733333333,AIRTEL
+MANZI Yannick,yannick.manzi@example.com,ST27,Manzi Marie Claire,0788888888,MTN
+MBANDA INEZA Ines,ineza.mbanda@example.com,ST28,Mbanda Boniface,0733333333,AIRTEL
+MFASHA DUSINGIZE Jehovanis,dusingize.mfasha@example.com,ST29,Mfasha Angelique,0788888888,MTN
+MUGISHA Deborah,deborah.mugisha@example.com,ST30,Mugisha Fidele,0733333333,AIRTEL
+MUGISHA Prince Kennedy,prince.mugisha@example.com,ST31,Mugisha Alphonsine,0788888888,MTN
+MUHINDA Yvan,yvan.muhinda@example.com,ST32,Muhinda Augustin,0733333333,AIRTEL
+MUSEKERA KELLIA,kellia.musekera@example.com,ST33,Musekera Francine,0788888888,MTN
+MUTONI KYOKUSIMA Kessy,kyokusima.mutoni@example.com,ST34,Mutoni Sylvestre,0733333333,AIRTEL
+MUTONI UWASE ISIMBI QUEEN,uwase.mutoni@example.com,ST35,Mutoni Dative,0788888888,MTN
+NISHIMWE HAPPY JESSCA,happy.nishimwe@example.com,ST36,Nishimwe Narcisse,0733333333,AIRTEL
+NIYOGUSHIMWA GIHOZO KELLIE,gihozo.niyogushimwa@example.com,ST37,Niyogushimwa Pelagie,0788888888,MTN
+NIYOTWIZERA Denyse,denyse.niyotwizera@example.com,ST38,Niyotwizera Callixte,0733333333,AIRTEL
+NTAGANIRA INEMA Fania,inema.ntaganira@example.com,ST39,Ntaganira Domitille,0788888888,MTN
+RUBAGUMYA MYLES,myles.rubagumya@example.com,ST40,Rubagumya de Dieu,0733333333,AIRTEL
+RUGWIRO SENGA DARLENE,senga.rugwiro@example.com,ST41,Rugwiro Chantal,0788888888,MTN
+RWEGO DOUCE SAMUELLA,douce.rwego@example.com,ST42,Rwego Jean Claude,0733333333,AIRTEL
+SHUKURU NASLI,nasli.shukuru@example.com,ST43,Shukuru Jeanne d'Arc,0788888888,MTN
+TUYISHIMIRE Agasaro Emelyne,agasaro.tuyishimire@example.com,ST44,Tuyishimire Emmanuel,0733333333,AIRTEL
+UMUTESI Briana,briana.umutesi@example.com,ST45,Umutesi Vestine,0788888888,MTN
+UMUTONIWASE Carine,carine.umutoniwase@example.com,ST46,Umutoniwase Jean Baptiste,0733333333,AIRTEL
+UMWALI MANZI MARIE CLAIRE,manzi.umwali@example.com,ST47,Umwali Claudine,0788888888,MTN
+UMWAMIKAZI DONNA,donna.umwamikazi@example.com,ST48,Umwamikazi Innocent,0733333333,AIRTEL
+UWASE KEVINE,kevine.uwase@example.com,ST49,Mukamana Immaculee,0788888888,MTN
+UWONKUNDA Karlene,karlene.uwonkunda@example.com,ST50,Uwonkunda Jean Bosco,0733333333,AIRTEL
+AGATESI Peace Sheilla,peace.agatesi@example.com,ST51,Agatesi Esperance,0788888888,MTN
+BABIRYE Judice,judice.babirye@example.com,ST52,Babirye Patrick,0733333333,AIRTEL
+BYIRINGIRO Japhet,japhet.byiringiro@example.com,ST53,Byiringiro Consolée,0788888888,MTN
+BYIRINGIRO MUGISHA Osée,mugisha.byiringiro@example.com,ST54,Byiringiro Eric,0733333333,AIRTEL
+IGIRANEZA SEZERANO Rebecca,sezerano.igiraneza@example.com,ST55,Igiraneza Beatha,0788888888,MTN
+IHIMBAZWE SANGWA Doreen,sangwa.ihimbazwe@example.com,ST56,Ihimbazwe Damascene,0733333333,AIRTEL
+IKUZWE Fiston,fiston.ikuzwe@example.com,ST57,Ikuzwe Jacqueline,0788888888,MTN
+IMFURA INEZA FLOWER,ineza.imfura@example.com,ST58,Imfura Faustin,0733333333,AIRTEL
+INEZA Dorcas,dorcas.ineza@example.com,ST59,Mukamana Josiane,0788888888,MTN
+INEZA MUGISHA GENIS,mugisha.ineza@example.com,ST60,Ineza Alphonse,0733333333,AIRTEL
+INEZA Omega,omega.ineza@example.com,ST61,Mukamana Odette,0788888888,MTN
+INEZA TWAHIRWA ARIELLA,twahirwa.ineza@example.com,ST62,Ineza Celestin,0733333333,AIRTEL
+IRAKOZE GISINGIZO Benis,gisingizo.irakoze@example.com,ST63,Irakoze Veneranda,0788888888,MTN
+IRAKOZE THIERRY,thierry.irakoze@example.com,ST64,Irakoze Theogene,0733333333,AIRTEL
+IRUMVA Kevin,kevin.irumva@example.com,ST65,Irumva Solange,0788888888,MTN
+ISHEJA LUCKY BRIELY,lucky.isheja@example.com,ST66,Isheja Venuste,0733333333,AIRTEL
+ISHIIMWE MANZI Edouard,manzi.ishiimwe@example.com,ST67,Ishiimwe Marie Claire,0788888888,MTN
+ISHIMWE Aimee Emelyne,aimee.ishimwe@example.com,ST68,Ishimwe Boniface,0733333333,AIRTEL
+ISHIMWE Brayan,brayan.ishimwe@example.com,ST69,Ishimwe Angelique,0788888888,MTN
+ISHIMWE ETHAN GAEL,ethan.ishimwe@example.com,ST70,Ishimwe Fidele,0733333333,AIRTEL
+ISHIMWE Fiston,fiston.ishimwe@example.com,ST71,Ishimwe Alphonsine,0788888888,MTN
+ISHIMWE NYURWA Hurbert,nyurwa.ishimwe@example.com,ST72,Ishimwe Augustin,0733333333,AIRTEL
+ISHIMWE PRINCE Christian,prince.ishimwe@example.com,ST73,Ishimwe Francine,0788888888,MTN
+ISHIMWE UWASE Divine,uwase.ishimwe@example.com,ST74,Ishimwe Sylvestre,0733333333,AIRTEL
+ISHMWE MUGISHA IVAN,mugisha.ishmwe@example.com,ST75,Ishmwe Dative,0788888888,MTN
+ISINGIZWE MUTABAZI AIME JEMUEL,mutabazi.isingizwe@example.com,ST76,Isingizwe Narcisse,0733333333,AIRTEL
+KAMANZI Otto David,otto.kamanzi@example.com,ST77,Kamanzi Pelagie,0788888888,MTN
+KARIZA RUBAGUMYA ARIELLA,rubagumya.kariza@example.com,ST78,Kariza Callixte,0733333333,AIRTEL
+KEZA Peace,peace.keza@example.com,ST79,Mukamana Domitille,0788888888,MTN
+MUCYO SHIMWA LEMY DERRICK,shimwa.mucyo@example.com,ST80,Mucyo de Dieu,0733333333,AIRTEL
+MUGISHA Destin,destin.mugisha@example.com,ST81,Mugisha Chantal,0788888888,MTN
+MUGISHA Dieme,dieme.mugisha@example.com,ST82,Mugisha Jean Claude,0733333333,AIRTEL
+MUGISHA James,james.mugisha@example.com,ST83,Mugisha Jeanne d'Arc,0788888888,MTN
+MUGISHA Lucky Igor,lucky.mugisha@example.com,ST84,Mugisha Emmanuel,0733333333,AIRTEL
+MUKAYIRANGA Eugenie,eugenie.mukayiranga@example.com,ST85,Mukayiranga Vestine,0788888888,MTN
+MUNEZERO Ariane,ariane.munezero@example.com,ST86,Munezero Jean Baptiste,0733333333,AIRTEL
+MUVUNYI GISA ELAON,gisa.muvunyi@example.com,ST87,Muvunyi Claudine,0788888888,MTN
+NAGATO Sanyu,sanyu.nagato@example.com,ST88,Nagato Innocent,0733333333,AIRTEL
+NDIKUMUKIZA Jean Roger,jean.ndikumukiza@example.com,ST89,Ndikumukiza Immaculee,0788888888,MTN
+NIYOGUSHIMWA Jules Christan,jules.niyogushimwa@example.com,ST90,Niyogushimwa Jean Bosco,0733333333,AIRTEL
+NTAKIRUTIMANA Max Benson,max.ntakirutimana@example.com,ST91,Ntakirutimana Esperance,0788888888,MTN
+NTIHINYUZWA GANZA CEDRICK,ganza.ntihinyuzwa@example.com,ST92,Ntihinyuzwa Patrick,0733333333,AIRTEL
+RUGAMBA O'NEAL MAEL,oneal.rugamba@example.com,ST93,Rugamba Consolée,0788888888,MTN
+UMUHOZA MBABAZI ESTHER,mbabazi.umuhoza@example.com,ST94,Umuhoza Eric,0733333333,AIRTEL
+UMUTONIWASE Belyse,belyse.umutoniwase@example.com,ST95,Umutoniwase Beatha,0788888888,MTN
+UWAYO KENNY CEDRICK,kenny.uwayo@example.com,ST96,Uwayo Damascene,0733333333,AIRTEL
+ABATONI MUJYAMBERE Wisley,mujyambere.abatoni@example.com,ST97,Abatoni Jacqueline,0788888888,MTN
+BAHO ELIE CHARMANT,elie.baho@example.com,ST98,Baho Faustin,0733333333,AIRTEL
+CYOMORO NDATSIKIRA Ivan,ndatsikira.cyomoro@example.com,ST99,Cyomoro Josiane,0788888888,MTN
+CYUBAHIRO HIRWA Yannick,hirwa.cyubahiro@example.com,ST100,Cyubahiro Alphonse,0733333333,AIRTEL
+CYUSA Bonheur,bonheur.cyusa@example.com,ST101,Cyusa Odette,0788888888,MTN
+CYUZUZO Lucky Charmante,lucky.cyuzuzo@example.com,ST102,Cyuzuzo Celestin,0733333333,AIRTEL
+CYUZUZO NEZA Ange Gentille,neza.cyuzuzo@example.com,ST103,Cyuzuzo Veneranda,0788888888,MTN
+DUSHIME BRAVERY,bravery.dushime@example.com,ST104,Dushime Theogene,0733333333,AIRTEL
+DUSHIMIMANA Alicia Anniella,alicia.dushimimana@example.com,ST105,Dushimimana Solange,0788888888,MTN
+GANZA Caleb,caleb.ganza@example.com,ST106,Ganza Venuste,0733333333,AIRTEL
+GASARO Celia,celia.gasaro@example.com,ST107,Gasaro Marie Claire,0788888888,MTN
+GIHOZO BUTO BENJAMIN,buto.gihozo@example.com,ST108,Gihozo Boniface,0733333333,AIRTEL
+IGIRANEZA BRIGHT,bright.igiraneza@example.com,ST109,Igiraneza Angelique,0788888888,MTN
+IGIRANEZA GASARO Peace,gasaro.igiraneza@example.com,ST110,Igiraneza Fidele,0733333333,AIRTEL
+IMFURANKASE GOD,god.imfurankase@example.com,ST111,Imfurankase Alphonsine,0788888888,MTN
+INEZA Hortance Christa,hortance.ineza@example.com,ST112,Ineza Augustin,0733333333,AIRTEL
+INEZA RUKUNDO Samuel,rukundo.ineza@example.com,ST113,Mukamana Francine,0788888888,MTN
+IRADUKUNDA SHEMA Parfait,shema.iradukunda@example.com,ST114,Iradukunda Sylvestre,0733333333,AIRTEL
+IRAKOZE UWASE Kenny,uwase.irakoze@example.com,ST115,Irakoze Dative,0788888888,MTN
+IRANZI Oscar,oscar.iranzi@example.com,ST116,Iranzi Narcisse,0733333333,AIRTEL
+ISHIMWE Emerance,emerance.ishimwe@example.com,ST117,Ishimwe Pelagie,0788888888,MTN
+ISIMBI DARLENE,darlene.isimbi@example.com,ST118,Isimbi Callixte,0733333333,AIRTEL
+KEZA Olga Annaella,olga.keza@example.com,ST119,Mukamana Domitille,0788888888,MTN
+KUNDWA Karnofica,karnofica.kundwa@example.com,ST120,Kundwa de Dieu,0733333333,AIRTEL
+MANIRAGUHA UWASE Alice,uwase.maniraguha@example.com,ST121,Maniraguha Chantal,0788888888,MTN
+MUGISHA Kelly Hazard,kelly.mugisha@example.com,ST122,Mugisha Jean Claude,0733333333,AIRTEL
+MUGISHA NISINGIZWE Samuel,nisingizwe.mugisha@example.com,ST123,Mugisha Jeanne d'Arc,0788888888,MTN
+MUGISHA SHAMI THIERRY,shami.mugisha@example.com,ST124,Mugisha Emmanuel,0733333333,AIRTEL
+MWIZERWA MUNYURWA Afia,munyurwa.mwizerwa@example.com,ST125,Mwizerwa Vestine,0788888888,MTN
+NATETE Ange,ange.natete@example.com,ST126,Natete Jean Baptiste,0733333333,AIRTEL
+Nisingizwe Odile ALINE,odile.nisingizwe@example.com,ST127,Nisingizwe Claudine,0788888888,MTN
+NIYOGUSHIMWA Alsene,alsene.niyogushimwa@example.com,ST128,Niyogushimwa Innocent,0733333333,AIRTEL
+NIYOMUGISHA Sarah,sarah.niyomugisha@example.com,ST129,Niyomugisha Immaculee,0788888888,MTN
+NTAKIRUTIMANA INEZA Kelly,ineza.ntakirutimana@example.com,ST130,Ntakirutimana Jean Bosco,0733333333,AIRTEL
+NTWARI KING Lucky,king.ntwari@example.com,ST131,Ntwari Esperance,0788888888,MTN
+SHEMA Audrice Leon Angelo,audrice.shema@example.com,ST132,Shema Patrick,0733333333,AIRTEL
+TUYISHIME GAD,gad.tuyishime@example.com,ST133,Tuyishime Consolée,0788888888,MTN
+UMUTONIWASE Kylia,kylia.umutoniwase@example.com,ST134,Umutoniwase Eric,0733333333,AIRTEL
+USANASE ESTHER,esther.usanase@example.com,ST135,Usanase Beatha,0788888888,MTN
+UWASE HAPPY,happy.uwase@example.com,ST136,Uwase Damascene,0733333333,AIRTEL
+UWASE HONORINE,honorine.uwase@example.com,ST137,Mukamana Jacqueline,0788888888,MTN
+UWITONZE Bonance,bonance.uwitonze@example.com,ST138,Uwitonze Faustin,0733333333,AIRTEL
+UWITONZE MUCYO Bryan,mucyo.uwitonze@example.com,ST139,Uwitonze Josiane,0788888888,MTN
+AGAHOZO MURENZI Pamella,murenzi.agahozo@example.com,ST140,Agahozo Alphonse,0733333333,AIRTEL
+BYUKUSENGE NELSON SALEMU,nelson.byukusenge@example.com,ST141,Byukusenge Odette,0788888888,MTN
+GANZA SHEMA Bruce,shema.ganza@example.com,ST142,Ganza Celestin,0733333333,AIRTEL
+GIKUNDIRO ISHIMWE Bonnette,ishimwe.gikundiro@example.com,ST143,Gikundiro Veneranda,0788888888,MTN
+GIKUNDIRO SENGA Parfait,senga.gikundiro@example.com,ST144,Gikundiro Theogene,0733333333,AIRTEL
+GISUBIZO KANAMUGIRE Heritier,kanamugire.gisubizo@example.com,ST145,Gisubizo Solange,0788888888,MTN
+HAGENIMANA GAD,gad.hagenimana@example.com,ST146,Hagenimana Venuste,0733333333,AIRTEL
+IGABE SHIMO Clovis,shimo.igabe@example.com,ST147,Igabe Marie Claire,0788888888,MTN
+IGIRANEZA MBABAZI Kelia,mbabazi.igiraneza@example.com,ST148,Igiraneza Boniface,0733333333,AIRTEL
+INEZA ASHIMWE Hirwa Noel,ashimwe.ineza@example.com,ST149,Mukamana Angelique,0788888888,MTN
+INEZA Hilone,hilone.ineza@example.com,ST150,Ineza Fidele,0733333333,AIRTEL
+INEZA MUGABO Reponse,mugabo.ineza@example.com,ST151,Mukamana Alphonsine,0788888888,MTN
+IRAGUHA KALIZA EUNICE,kaliza.iraguha@example.com,ST152,Iraguha Augustin,0733333333,AIRTEL
+IRAKOZE SHAMI BLESSING,shami.irakoze@example.com,ST153,Irakoze Francine,0788888888,MTN
+IRANEJEJE Erneste,erneste.iranejeje@example.com,ST154,Iranejeje Sylvestre,0733333333,AIRTEL
+ISHIMWE GANZA Bruce,ganza.ishimwe@example.com,ST155,Ishimwe Dative,0788888888,MTN
+ISHIMWE NIYOMUGISHA,niyomugisha.ishimwe@example.com,ST156,Ishimwe Narcisse,0733333333,AIRTEL
+ISHIMWE Samuel,samuel.ishimwe@example.com,ST157,Ishimwe Pelagie,0788888888,MTN
+ISHIMWE TWAHIRWA FABRICE,twahirwa.ishimwe@example.com,ST158,Ishimwe Callixte,0733333333,AIRTEL
+IYAKAREMYE Shalon,shalon.iyakaremye@example.com,ST159,Iyakaremye Domitille,0788888888,MTN
+KAMANZI Ody Sam,ody.kamanzi@example.com,ST160,Kamanzi de Dieu,0733333333,AIRTEL
+MANIRAGABA MUGISHA Prince,mugisha.maniragaba@example.com,ST161,Maniragaba Chantal,0788888888,MTN
+MUGIRANEZA MANZI Martin,manzi.mugiraneza@example.com,ST162,Mugiraneza Jean Claude,0733333333,AIRTEL
+MUNYANZIZA Benis Louange,benis.munyanziza@example.com,ST163,Munyanziza Jeanne d'Arc,0788888888,MTN
+MUTABAZI DIEU MERCI,dieu.mutabazi@example.com,ST164,Mutabazi Emmanuel,0733333333,AIRTEL
+NDATUJE Okay,okay.ndatuje@example.com,ST165,Ndatuje Vestine,0788888888,MTN
+NDUGU KARAMA Pacifique,karama.ndugu@example.com,ST166,Ndugu Jean Baptiste,0733333333,AIRTEL
+NIYITEGEKA NZIZA Warren,nziza.niyitegeka@example.com,ST167,Niyitegeka Claudine,0788888888,MTN
+NIYOMPANO Fabrice,fabrice.niyompano@example.com,ST168,Niyompano Innocent,0733333333,AIRTEL
+NIYOMWUNGERI MUCYO Joyeux,mucyo.niyomwungeri@example.com,ST169,Niyomwungeri Immaculee,0788888888,MTN
+NSHIMIYIMANA Kenny,kenny.nshimiyimana@example.com,ST170,Nshimiyimana Jean Bosco,0733333333,AIRTEL
+NTAKIRUTIMANA KAYLA,kayla.ntakirutimana@example.com,ST171,Ntakirutimana Esperance,0788888888,MTN
+NTWARI Kevin,kevin.ntwari@example.com,ST172,Ntwari Patrick,0733333333,AIRTEL
+SHIKIRI CYUSA Barromée,cyusa.shikiri@example.com,ST173,Shikiri Consolée,0788888888,MTN
+TUYIZERE EUGENE,eugene.tuyizere@example.com,ST174,Tuyizere Eric,0733333333,AIRTEL
+TWAGIRUMUKIZA INTIME Gisele,intime.twagirumukiza@example.com,ST175,Twagirumukiza Beatha,0788888888,MTN
+UMUHIRE Henriette,henriette.umuhire@example.com,ST176,Umuhire Damascene,0733333333,AIRTEL
+UMURERWA Alicia Belle Amie,alicia.umurerwa@example.com,ST177,Umurerwa Jacqueline,0788888888,MTN
+UMUTONI Naysa Anaella,naysa.umutoni@example.com,ST178,Umutoni Faustin,0733333333,AIRTEL
+USANASE Honorine Faida,honorine.usanase@example.com,ST179,Usanase Josiane,0788888888,MTN
+USANAZE KEZA Estella,keza.usanaze@example.com,ST180,Usanaze Alphonse,0733333333,AIRTEL
+UWACU TETERO NTWALI YISHEMA,tetero.uwacu@example.com,ST181,Uwacu Odette,0788888888,MTN
+UWASE SANGWA GENI Alberique,sangwa.uwase@example.com,ST182,Uwase Celestin,0733333333,AIRTEL
+UWIMPUHWE M Ange,m.uwimpuhwe@example.com,ST183,Uwimpuhwe Veneranda,0788888888,MTN
+UWIZEYIMANA EMELYNE,emelyne.uwizeyimana@example.com,ST184,Uwizeyimana Theogene,0733333333,AIRTEL
+UWUMUGISHA IRAKOZE KEZIA,irakoze.uwumugisha@example.com,ST185,Uwumugisha Solange,0788888888,MTN
+AZABE NGOGA Freddy,ngoga.azabe@example.com,ST186,Azabe Venuste,0733333333,AIRTEL
+IRANKUNDA GERMAIN,germain.irankunda@example.com,ST187,Irankunda Marie Claire,0788888888,MTN
+INGABIRE Fabiola,fabiola.ingabire@example.com,ST188,Ingabire Boniface,0733333333,AIRTEL
+IRATABARA MUGISHA Kevine,mugisha.iratabara@example.com,ST189,Iratabara Angelique,0788888888,MTN
+AKIMANA Kevine,kevine.akimana@example.com,ST190,Akimana Fidele,0733333333,AIRTEL
+ISHIMWE BIZIMANA Bruno,bizimana.ishimwe@example.com,ST191,Ishimwe Alphonsine,0788888888,MTN
+TETERO ELYSE,elyse.tetero@example.com,ST192,Tetero Augustin,0733333333,AIRTEL
+UWICYEZA CYUSA Alliece,cyusa.uwicyeza@example.com,ST193,Uwicyeza Francine,0788888888,MTN
+IRAKOZE Answer Kevine,answer.irakoze@example.com,ST194,Irakoze Sylvestre,0733333333,AIRTEL
+IRIBAGIZA Aimee Nikita,aimee.iribagiza@example.com,ST195,Iribagiza Dative,0788888888,MTN
+KWIZERA herve brazza,herve.kwizera@example.com,ST196,Kwizera Narcisse,0733333333,AIRTEL
+UMUGWANEZA Denyse,denyse.umugwaneza@example.com,ST197,Umugwaneza Pelagie,0788888888,MTN
+GAJU TETA SAMUELLA,teta.gaju@example.com,ST198,Gaju Callixte,0733333333,AIRTEL
+ABIJURU MUCYO Docile,mucyo.abijuru@example.com,ST199,Abijuru Domitille,0788888888,MTN
+MUHAYIMANA Prince,prince.muhayimana@example.com,ST200,Muhayimana de Dieu,0733333333,AIRTEL
+SANO Shere Gaga,shere.sano@example.com,ST201,Sano Chantal,0788888888,MTN
+Angel Indamutsa Camille,indamutsa.angel@example.com,ST202,Angel Jean Claude,0733333333,AIRTEL
+REBERO RUBERWA ELOI,ruberwa.rebero@example.com,ST203,Rebero Jeanne d'Arc,0788888888,MTN
+KEZA LAISSA,laissa.keza@example.com,ST204,Keza Emmanuel,0733333333,AIRTEL
+TUMUKUNDE ISHIMME CISSY,ishimme.tumukunde@example.com,ST205,Tumukunde Vestine,0788888888,MTN
+ISIMBI HOPE,hope.isimbi@example.com,ST206,Isimbi Jean Baptiste,0733333333,AIRTEL
+CYUBAHIRO Mucyo Clement,mucyo.cyubahiro@example.com,ST207,Cyubahiro Claudine,0788888888,MTN
+UWAMUNGU Chris Kelvin,chris.uwamungu@example.com,ST208,Uwamungu Innocent,0733333333,AIRTEL
+IRATUJE INEZA Vivine,ineza.iratuje@example.com,ST209,Iratuje Immaculee,0788888888,MTN
+ASHIMWE NATASHA AMINA,natasha.ashimwe@example.com,ST210,Ashimwe Jean Bosco,0733333333,AIRTEL
+MUNEZERO Ernestine,ernestine.munezero@example.com,ST211,Munezero Esperance,0788888888,MTN
+MBAHIMANA IRENE,irene.mbahimana@example.com,ST212,Mbahimana Patrick,0733333333,AIRTEL
+IREBE NOELLA Bonnette,noella.irebe@example.com,ST213,Irebe Consolée,0788888888,MTN
+HAGUMA SERGE,serge.haguma@example.com,ST214,Haguma Eric,0733333333,AIRTEL
+MUKIZA AIME BRUNO,aime.mukiza@example.com,ST215,Mukiza Beatha,0788888888,MTN
+CYUSA NGABO Simplice,ngabo.cyusa@example.com,ST216,Cyusa Damascene,0733333333,AIRTEL
+NDAYISABA MUGISHA ABRAMOVICH,mugisha.ndayisaba@example.com,ST217,Ndayisaba Jacqueline,0788888888,MTN
+IRANZI AIME,aime.iranzi@example.com,ST218,Iranzi Faustin,0733333333,AIRTEL
+UMUNYAMUGISHA GAHIMBAZA Merveille,gahimbaza.umunyamugisha@example.com,ST219,Umunyamugisha Josiane,0788888888,MTN
+GASARO Lucky,lucky.gasaro@example.com,ST220,Gasaro Alphonse,0733333333,AIRTEL
+MUGISHA Beloved,beloved.mugisha@example.com,ST221,Mugisha Odette,0788888888,MTN
+UWASE GASASIRA Kevine,gasasira.uwase@example.com,ST222,Uwase Celestin,0733333333,AIRTEL
+IRAKOZE MUCYO Alain Pacifique,mucyo.irakoze@example.com,ST223,Irakoze Veneranda,0788888888,MTN
+RUGIRA Ange Hygue,ange.rugira@example.com,ST224,Rugira Theogene,0733333333,AIRTEL
+UMUKUNDWA Honette,honette.umukundwa@example.com,ST225,Umukundwa Solange,0788888888,MTN
+ISIMBI Simplice Pinah,simplice.isimbi@example.com,ST226,Isimbi Venuste,0733333333,AIRTEL
+HIRWA Vincent de Paul,vincent.hirwa@example.com,ST227,Hirwa Marie Claire,0788888888,MTN
+Niyivuga Mutoni Clemence,mutoni.niyivuga@example.com,ST228,Niyivuga Boniface,0733333333,AIRTEL
+CYIZA SEBATWARE Hertier,sebatware.cyiza@example.com,ST229,Cyiza Angelique,0788888888,MTN
+MUNEZA RUGASIRA Odrique,rugasira.muneza@example.com,ST230,Muneza Fidele,0733333333,AIRTEL
+HARERIMANA Keza Anick,keza.harerimana@example.com,ST231,Harerimana Alphonsine,0788888888,MTN
+KAYIHURA ASHYK,ashyk.kayihura@example.com,ST232,Kayihura Augustin,0733333333,AIRTEL
+SHEMA Lionnel,lionnel.shema@example.com,ST233,Shema Francine,0788888888,MTN
+NIWE Mary Hadassah,mary.niwe@example.com,ST234,Niwe Sylvestre,0733333333,AIRTEL
+NIYO BYOSE ELIE,byose.niyo@example.com,ST235,Niyo Dative,0788888888,MTN
+MUCYO ELANOR,elanor.mucyo@example.com,ST236,Mucyo Narcisse,0733333333,AIRTEL
+HABIMANA MUGISHA Emmery,mugisha.habimana@example.com,ST237,Habimana Pelagie,0788888888,MTN
+MUCYO ERITHA,eritha.mucyo@example.com,ST238,Mucyo Callixte,0733333333,AIRTEL
+INEZA HAPPY BYIRINGIRO,happy.ineza@example.com,ST239,Mukamana Domitille,0788888888,MTN
+MUGISHA FRANK,frank.mugisha@example.com,ST240,Mugisha de Dieu,0733333333,AIRTEL
+MUTESI ALICE,alice.mutesi@example.com,ST241,Mutesi Chantal,0788888888,MTN
+INEZA MUGISHA Kevine Eliane,mugisha.ineza2@example.com,ST242,Ineza Jean Claude,0733333333,AIRTEL
+NIYIGENA DESTIN,destin.niyigena@example.com,ST243,Niyigena Jeanne d'Arc,0788888888,MTN
+MUKESHUMUREMYI PIERRE CELESTIN,pierre.mukeshumuremyi@example.com,ST244,Mukeshumuremyi Emmanuel,0733333333,AIRTEL
+UMUTONIWASE KETIA,ketia.umutoniwase@example.com,ST245,Umutoniwase Vestine,0788888888,MTN
+RUBUGA ISIMBI LUCKY,isimbi.rubuga@example.com,ST246,Rubuga Jean Baptiste,0733333333,AIRTEL
+UWAMAHORO SENGA Janis Buera,senga.uwamahoro@example.com,ST247,Uwamahoro Claudine,0788888888,MTN
+NIYIGENA Elizabeth,elizabeth.niyigena@example.com,ST248,Niyigena Innocent,0733333333,AIRTEL
+ISHIMWE BENITHA,benitha.ishimwe@example.com,ST249,Ishimwe Immaculee,0788888888,MTN
+RUKUNDO ESPOIRE,espoire.rukundo@example.com,ST250,Rukundo Jean Bosco,0733333333,AIRTEL
+UMULISA MUNYAGISHARI D'Arc,munyagishari.umulisa@example.com,ST251,Umulisa Esperance,0788888888,MTN
+NTITENGUHA INEZA HONEST,ineza.ntitenguha@example.com,ST252,Ntitenguha Patrick,0733333333,AIRTEL
+IKIREZI TETA Ange,teta.ikirezi@example.com,ST253,Ikirezi Consolée,0788888888,MTN
+HABIYEZE Amina Julien,amina.habiyeze@example.com,ST254,Habiyeze Eric,0733333333,AIRTEL
+NIYO HABINEZA Hugues,habineza.niyo@example.com,ST255,Niyo Beatha,0788888888,MTN
+NDIZEYE CREP,crep.ndizeye@example.com,ST256,Ndizeye Damascene,0733333333,AIRTEL
+IRAKOZE TUYISENGE Ornella,tuyisenge.irakoze@example.com,ST257,Irakoze Jacqueline,0788888888,MTN
+SANGWA RUGABA Bruno,rugaba.sangwa@example.com,ST258,Sangwa Faustin,0733333333,AIRTEL
+NIYOBUHUNGIRO GISUBIZO,gisubizo.niyobuhungiro@example.com,ST259,Niyobuhungiro Josiane,0788888888,MTN
+TUNAMBEKUMANA GIFT JOSEPH,gift.tunambekumana@example.com,ST260,Tunambekumana Alphonse,0733333333,AIRTEL
+KUNDWA KENZO ALDO,kenzo.kundwa@example.com,ST261,Kundwa Odette,0788888888,MTN
+UWASE SHANIA,shania.uwase@example.com,ST262,Uwase Celestin,0733333333,AIRTEL
+DUSHIMIMANA MUTESI DIANE,mutesi.dushimimana@example.com,ST263,Dushimimana Veneranda,0788888888,MTN
+ISHIMWE TETA HONETTE,teta.ishimwe@example.com,ST264,Ishimwe Theogene,0733333333,AIRTEL
+NIYONSHUTI Erneste,erneste.niyonshuti@example.com,ST265,Niyonshuti Solange,0788888888,MTN
+MUGIRANEZA UMUHOZA,umuhoza.mugiraneza@example.com,ST266,Mugiraneza Venuste,0733333333,AIRTEL
+MUSHIKIWABO JEANINE,jeanine.mushikiwabo@example.com,ST267,Mushikiwabo Marie Claire,0788888888,MTN
+HIRWA DERRICK,derrick.hirwa@example.com,ST268,Hirwa Boniface,0733333333,AIRTEL
+INEZA TWAGIRIMANA Fabruce,twagirimana.ineza@example.com,ST269,Mukamana Angelique,0788888888,MTN
+KWIZERA Libery Jusley,libery.kwizera@example.com,ST270,Kwizera Fidele,0733333333,AIRTEL
+NDIKUMANA INEZA Parfaite,ineza.ndikumana@example.com,ST271,Ndikumana Alphonsine,0788888888,MTN
+MBABAZI ALINE,aline.mbabazi@example.com,ST272,Mbabazi Augustin,0733333333,AIRTEL
+MUGISHA Alain,alain.mugisha@example.com,ST273,Mugisha Francine,0788888888,MTN
+IHIRWE SHAMI Achava,shami.ihirwe@example.com,ST274,Ihirwe Sylvestre,0733333333,AIRTEL
+INEZA MUGISHA PRINCE,mugisha.ineza3@example.com,ST275,Mukamana Dative,0788888888,MTN
+FURAHA UMUTONI CARINE,umutoni.furaha@example.com,ST276,Furaha Narcisse,0733333333,AIRTEL
+NIYONKURU SHARIF,sharif.niyonkuru@example.com,ST277,Niyonkuru Pelagie,0788888888,MTN
+UMUHIRE Credo,credo.umuhire@example.com,ST278,Umuhire Callixte,0733333333,AIRTEL
+GANZA BAYINGANA IgoI,bayingana.ganza@example.com,ST279,Ganza Domitille,0788888888,MTN
+IBIBIZI Orion Rex,orion.ibibizi@example.com,ST280,Ibibizi de Dieu,0733333333,AIRTEL
+MUHIRWA JULIUS,julius.muhirwa@example.com,ST281,Muhirwa Chantal,0788888888,MTN
+KAMIKAZI UWERA FABIOLA,uwera.kamikazi@example.com,ST282,Kamikazi Jean Claude,0733333333,AIRTEL
+IRADUKUNZE NTVALI BENITHA,ntvali.iradukunze@example.com,ST283,Iradukunze Jeanne d'Arc,0788888888,MTN
+INEZA KABERA Delca,kabera.ineza@example.com,ST284,Ineza Emmanuel,0733333333,AIRTEL
+IMPANO Gentil,gentil.impano@example.com,ST285,Impano Vestine,0788888888,MTN
+KIRABO DAUGHTER,daughter.kirabo@example.com,ST286,Kirabo Jean Baptiste,0733333333,AIRTEL
+GHOZO BUTO BENJAMIN,buto.ghozo@example.com,ST287,Ghozo Claudine,0788888888,MTN
+KAYIRANGA INEZA GIFT BENIGNE,ineza.kayiranga@example.com,ST288,Kayiranga Innocent,0733333333,AIRTEL
+AGASARO Roxanne,roxanne.agasaro@example.com,ST289,Agasaro Immaculee,0788888888,MTN
+ASHIMWE SANGWA EVELYNE,sangwa.ashimwe@example.com,ST290,Ashimwe Jean Bosco,0733333333,AIRTEL
+BAYISENGE SIMEON,simeon.bayisenge@example.com,ST291,Bayisenge Esperance,0788888888,MTN
+CYUZUZO NOELLA,noella.cyuzuzo@example.com,ST292,Cyuzuzo Patrick,0733333333,AIRTEL
+DUSINGIZIMANA AUGUSTIN,augustin.dusingizimana@example.com,ST293,Dusingizimana Consolée,0788888888,MTN
+Gisubizo Luckness,luckness.gisubizo@example.com,ST294,Gisubizo Eric,0733333333,AIRTEL
+IGENO SHIMWA MARIE JOSELYNE,shimwa.igeno@example.com,ST295,Igeno Beatha,0788888888,MTN
+IGIHOZO ATETE BENISSE,atete.igihozo@example.com,ST296,Igihozo Damascene,0733333333,AIRTEL
+IGIHOZO Sandrine,sandrine.igihozo@example.com,ST297,Igihozo Jacqueline,0788888888,MTN
+IKUZWE MIREILLE ELEONORE,mireille.ikuzwe@example.com,ST298,Ikuzwe Faustin,0733333333,AIRTEL
+IRAGENA Henriette,henriette.iragena@example.com,ST299,Iragena Josiane,0788888888,MTN
+IRAHOZA TUYISHIMIRE EMMANUEL,tuyishimire.irahoza@example.com,ST300,Irahoza Alphonse,0733333333,AIRTEL
+IRADUKUNDA GRACE,grace.iradukunda@example.com,ST301,Iradukunda Odette,0788888888,MTN
+IRAKOZE Kellia,kellia.irakoze@example.com,ST302,Irakoze Celestin,0733333333,AIRTEL
+ISHIMWE MUGUNGA KENNY,mugunga.ishimwe@example.com,ST303,Ishimwe Veneranda,0788888888,MTN
+ISHIMWE RUGORI SABRINE,rugori.ishimwe@example.com,ST304,Ishimwe Theogene,0733333333,AIRTEL
+ISIMBI NESHA Zawadi,nesha.isimbi@example.com,ST305,Mukamana Solange,0788888888,MTN
+KALISA TETA Aela Kessy,teta.kalisa@example.com,ST306,Kalisa Venuste,0733333333,AIRTEL
+KAMIKAZI Kellia,kellia.kamikazi@example.com,ST307,Kamikazi Marie Claire,0788888888,MTN
+KUBAHIMANA Anitha,anitha.kubahimana@example.com,ST308,Kubahimana Boniface,0733333333,AIRTEL
+MAISHA ALPHA BELLA,alpha.maisha@example.com,ST309,Maisha Angelique,0788888888,MTN
+MANIRAKIZA Dative,dative.manirakiza@example.com,ST310,Manirakiza Fidele,0733333333,AIRTEL
+MFASHWANAYO Samuel,samuel.mfashwanayo@example.com,ST311,Mfashwanayo Alphonsine,0788888888,MTN
+MUGISHA MUKABYAGAJU EMELYNE,mukabyagaju.mugisha@example.com,ST312,Mugisha Augustin,0733333333,AIRTEL
+MURAGIJIMANA Emerance,emerance.muragijimana@example.com,ST313,Muragijimana Francine,0788888888,MTN
+MUTUYIMANA HARRIETTE,harriette.mutuyimana@example.com,ST314,Mutuyimana Sylvestre,0733333333,AIRTEL
+NIYITWITAHO CLAVER,claver.niyitwitaho@example.com,ST315,Niyitwitaho Dative,0788888888,MTN
+NIYOGIHOZO REBECCA,rebecca.niyogihozo@example.com,ST316,Niyogihozo Narcisse,0733333333,AIRTEL
+NIYONIZEYE PATRICK,patrick.niyonizeye@example.com,ST317,Niyonizeye Pelagie,0788888888,MTN
+NIYONKURU Jean Felix,jean.niyonkuru@example.com,ST318,Niyonkuru Callixte,0733333333,AIRTEL
+NSHIMYUMUKIZA JOLLY,jolly.nshimyumukiza@example.com,ST319,Nshimyumukiza Domitille,0788888888,MTN
+RWAKAGARA HUSSEIN,hussein.rwakagara@example.com,ST320,Rwakagara de Dieu,0733333333,AIRTEL
+SANGWA DOUCE GAELLE,douce.sangwa@example.com,ST321,Sangwa Chantal,0788888888,MTN
+TETA CHAKILLA,chakilla.teta@example.com,ST322,Teta Jean Claude,0733333333,AIRTEL
+TURATSINZE Emma,emma.turatsinze@example.com,ST323,Turatsinze Jeanne d'Arc,0788888888,MTN
+TUYISINGIZE Rachel,rachel.tuyisingize@example.com,ST324,Tuyisingize Emmanuel,0733333333,AIRTEL
+UWIMBABAZI Aline,aline.uwimbabazi@example.com,ST325,Uwimbabazi Vestine,0788888888,MTN
+Akanyange Better Sonia,better.akanyange@example.com,ST326,Akanyange Jean Baptiste,0733333333,AIRTEL
+AKE KELLA,kella.ake@example.com,ST327,Ake Claudine,0788888888,MTN
+BARAKA Samuel,samuel.baraka@example.com,ST328,Baraka Innocent,0733333333,AIRTEL
+IGIRUKWAYO Ivan,ivan.igirukwayo@example.com,ST329,Igirukwayo Immaculee,0788888888,MTN
+IMPANOYIMANA NADIA,nadia.impanoyimana@example.com,ST330,Impanoyimana Jean Bosco,0733333333,AIRTEL
+IRIHO KELIA,kelia.iriho@example.com,ST331,Iriho Esperance,0788888888,MTN
+ISHIMWE Cadette,cadette.ishimwe@example.com,ST332,Ishimwe Patrick,0733333333,AIRTEL
+ISHIMWE DIVINE,divine.ishimwe@example.com,ST333,Ishimwe Consolée,0788888888,MTN
+IYOKWIZERWA HUBERT CHRISTIAN,hubert.iyokwizerwa@example.com,ST334,Iyokwizerwa Eric,0733333333,AIRTEL
+KANAMUGIRE ADOLPHE,adolphe.kanamugire@example.com,ST335,Kanamugire Beatha,0788888888,MTN
+MANZI FABRICE,fabrice.manzi@example.com,ST336,Manzi Damascene,0733333333,AIRTEL
+MIZERO CARINE,carine.mizero@example.com,ST337,Mizero Jacqueline,0788888888,MTN
+MUGISHA Honore,honore.mugisha@example.com,ST338,Mugisha Faustin,0733333333,AIRTEL
+MUTUYIMANA Josiane,josiane.mutuyimana@example.com,ST339,Mutuyimana Josiane,0788888888,MTN
+NAMAHORO Amena,amena.namahoro@example.com,ST340,Namahoro Alphonse,0733333333,AIRTEL
+NDAGIJIMANA Felix,felix.ndagijimana@example.com,ST341,Ndagijimana Odette,0788888888,MTN
+NISINGIZWE ALINE,aline.nisingizwe@example.com,ST342,Nisingizwe Celestin,0733333333,AIRTEL
+NIWE KANANURA Rania,kananura.niwe@example.com,ST343,Niwe Veneranda,0788888888,MTN
+NIYIGENA SHAFFY,shaffy.niyigena@example.com,ST344,Niyigena Theogene,0733333333,AIRTEL
+NSENGIYUMVA Aimee Christella,aimee.nsengiyumva@example.com,ST345,Nsengiyumva Solange,0788888888,MTN
+NSHIMYUMUREMYI GISARO HERTIER,gisaro.nshimyumuremyi@example.com,ST346,Nshimyumuremyi Venuste,0733333333,AIRTEL
+NUBASHYIMFURA ROGER,roger.nubashyimfura@example.com,ST347,Nubashyimfura Marie Claire,0788888888,MTN
+NYIRAMAHIRWE Gaudence,gaudence.nyiramahirwe@example.com,ST348,Nyiramahirwe Boniface,0733333333,AIRTEL
+NYIRISHEMA FRED,fred.nyirishema@example.com,ST349,Nyirishema Angelique,0788888888,MTN
+NYISHIMIRE WILLIAM,william.nyishimire@example.com,ST350,Nyishimire Fidele,0733333333,AIRTEL
+SUGIRA Pacifique,pacifique.sugira@example.com,ST351,Sugira Alphonsine,0788888888,MTN
+TURIKUMANA Prince,prince.turikumana@example.com,ST352,Turikumana Augustin,0733333333,AIRTEL
+TUYISENGE Lionel,lionel.tuyisenge@example.com,ST353,Tuyisenge Francine,0788888888,MTN
+TUYISHIMIRE Louise,louise.tuyishimire@example.com,ST354,Tuyishimire Sylvestre,0733333333,AIRTEL
+TWIZERE Jehovanis,jehovanis.twizere@example.com,ST355,Twizere Dative,0788888888,MTN
+UKWISHAKA SURPRISE,surprise.ukwishaka@example.com,ST356,Ukwishaka Narcisse,0733333333,AIRTEL
+UWAMAHORO RENATHA,renatha.uwamahoro@example.com,ST357,Uwamahoro Pelagie,0788888888,MTN
+UWASE Justine,justine.uwase@example.com,ST358,Uwase Callixte,0733333333,AIRTEL
+UWAYO Malayika Queen,malayika.uwayo@example.com,ST359,Uwayo Domitille,0788888888,MTN
+UWIMANA Marie Deborah,marie.uwimana@example.com,ST360,Uwimana de Dieu,0733333333,AIRTEL
+UWINEZA Carine,carine.uwineza@example.com,ST361,Uwineza Chantal,0788888888,MTN
+UWINGABIRE ROSINE,rosine.uwingabire@example.com,ST362,Uwingabire Jean Claude,0733333333,AIRTEL
+AGASARO BLESSED NANCY,blessed.agasaro@example.com,ST363,Agasaro Jeanne d'Arc,0788888888,MTN
+AKAMANZI IBAMBE DORETTE,ibambe.akamanzi@example.com,ST364,Akamanzi Emmanuel,0733333333,AIRTEL
+ASHIMWE Delice,delice.ashimwe@example.com,ST365,Ashimwe Vestine,0788888888,MTN
+Byiringiro Chispa,chispa.byiringiro@example.com,ST366,Byiringiro Jean Baptiste,0733333333,AIRTEL
+DUKUZEMARIYA JANVIERE,janviere.dukuzemariya@example.com,ST367,Dukuzemariya Claudine,0788888888,MTN
+DUSHIME INGABIRE LUCKY DANIELLA,ingabire.dushime@example.com,ST368,Dushime Innocent,0733333333,AIRTEL
+GATABAZI TUYISHIME JACKY,tuyishime.gatabazi@example.com,ST369,Gatabazi Immaculee,0788888888,MTN
+GIHOZO LIZA,liza.gihozo@example.com,ST370,Gihozo Jean Bosco,0733333333,AIRTEL
+GIRITUZE NCUTI Nelson,ncuti.girituze@example.com,ST371,Girituze Esperance,0788888888,MTN
+HABAKWITONDA ILDEPHONSE,ildephonse.habakwitonda@example.com,ST372,Habakwitonda Patrick,0733333333,AIRTEL
+HASHAKINEZA Eric,eric.hashakineza@example.com,ST373,Hashakineza Consolée,0788888888,MTN
+HIRWA SIBOMANA GENTIL,sibomana.hirwa@example.com,ST374,Hirwa Eric,0733333333,AIRTEL
+IGIRANEZA Abel,abel.igiraneza@example.com,ST375,Igiraneza Beatha,0788888888,MTN
+INEZA KENIA,kenia.ineza@example.com,ST376,Ineza Damascene,0733333333,AIRTEL
+INGABIRE CYNTHIA,cynthia.ingabire@example.com,ST377,Ingabire Jacqueline,0788888888,MTN
+INGABIRE JEANNETTE,jeannette.ingabire@example.com,ST378,Ingabire Faustin,0733333333,AIRTEL
+IRAKOZE LUCKY BENITHA,lucky.irakoze@example.com,ST379,Irakoze Josiane,0788888888,MTN
+IRAKOZE MAMICO ORNELLA,mamico.irakoze@example.com,ST380,Irakoze Alphonse,0733333333,AIRTEL
+ISARO Oceane,oceane.isaro@example.com,ST381,Isaro Odette,0788888888,MTN
+ISHIMWE PHIONA,phiona.ishimwe@example.com,ST382,Ishimwe Celestin,0733333333,AIRTEL
+ISHIMWE BELYSE,belyse.ishimwe@example.com,ST383,Ishimwe Veneranda,0788888888,MTN
+ISHIMWE KETA CHRISTA Aneilla,keta.ishimwe@example.com,ST384,Ishimwe Theogene,0733333333,AIRTEL
+ISIMBI GAELLE,gaelle.isimbi@example.com,ST385,Mukamana Solange,0788888888,MTN
+MANISHIMWE Lin,lin.manishimwe@example.com,ST386,Manishimwe Venuste,0733333333,AIRTEL
+MAOMBI Annah,annah.maombi@example.com,ST387,Maombi Marie Claire,0788888888,MTN
+MPINGANZIMA UWASE Samiathi,uwase.mpinganzima@example.com,ST388,Mpinganzima Boniface,0733333333,AIRTEL
+MUDAHEMUKA NZIZA Bonnette,nziza.mudahemuka@example.com,ST389,Mudahemuka Angelique,0788888888,MTN
+MUKANGAMIJE Frida,frida.mukangamije@example.com,ST390,Mukangamije Fidele,0733333333,AIRTEL
+MUKAYIRANGWA JANVIERE,janviere.mukayirangwa@example.com,ST391,Mukayirangwa Alphonsine,0788888888,MTN
+MUNEZERO SANO SANDRA,sano.munezero@example.com,ST392,Munezero Augustin,0733333333,AIRTEL
+MUSHIMIYIMANA DIEU DONNE,dieu.mushimiyimana@example.com,ST393,Mushimiyimana Francine,0788888888,MTN
+MUTUYIMANA ANGE,ange.mutuyimana@example.com,ST394,Mutuyimana Sylvestre,0733333333,AIRTEL
+NIKOMEZE Joyce,joyce.nikomeze@example.com,ST395,Nikomeze Dative,0788888888,MTN
+NIRINGIYIMANA PAULIN,paulin.niringiyimana@example.com,ST396,Niringiyimana Narcisse,0733333333,AIRTEL
+NIYIGENA John,john.niyigena@example.com,ST397,Niyigena Pelagie,0788888888,MTN
+NIYIGENA UWASE Kenny,uwase.niyigena@example.com,ST398,Niyigena Callixte,0733333333,AIRTEL
+NIYOMUKIZA KENIA,kenia.niyomukiza@example.com,ST399,Niyomukiza Domitille,0788888888,MTN
+NSABUWERA NICOLE,nicole.nsabuwera@example.com,ST400,Nsabuwera de Dieu,0733333333,AIRTEL
+NTAGISANIMANA Jehovajireh,jehovajireh.ntagisanimana@example.com,ST401,Ntagisanimana Chantal,0788888888,MTN
+NYIRAHABIMANA Marie Gisele Kelia,marie.nyirahabimana@example.com,ST402,Nyirahabimana Jean Claude,0733333333,AIRTEL
+UMWARI AIME CONFIANCE,aime.umwari@example.com,ST403,Umwari Jeanne d'Arc,0788888888,MTN
+UWASE Beza Ornella,beza.uwase@example.com,ST404,Uwase Emmanuel,0733333333,AIRTEL
+UWASE CALINE,caline.uwase@example.com,ST405,Mukamana Vestine,0788888888,MTN
+UWERA Yvonne,yvonne.uwera@example.com,ST406,Uwera Jean Baptiste,0733333333,AIRTEL
+UWINEZA Cynthia,cynthia.uwineza@example.com,ST407,Uwineza Claudine,0788888888,MTN
+UWUMUREMYI FRANCOISE,francoise.uwumuremyi@example.com,ST408,Uwumuremyi Innocent,0733333333,AIRTEL
+ASHIMWE Ivan,ivan.ashimwe@example.com,ST409,Ashimwe Immaculee,0788888888,MTN
+AZABE SHIMWA FREUD,shimwa.azabe@example.com,ST410,Azabe Jean Bosco,0733333333,AIRTEL
+BYIRINGIRO Francisco Lucky Dianova,francisco.byiringiro@example.com,ST411,Byiringiro Esperance,0788888888,MTN
+DUSHIMIMANA Frank,frank.dushimimana@example.com,ST412,Dushimimana Patrick,0733333333,AIRTEL
+DUSINGIZIMANA Marie Louise,marie.dusingizimana@example.com,ST413,Dusingizimana Consolée,0788888888,MTN
+Hashimweyesu Genesta,genesta.hashimweyesu@example.com,ST414,Hashimweyesu Eric,0733333333,AIRTEL
+HIRWA UMUKUNZI Divine,umukunzi.hirwa@example.com,ST415,Hirwa Beatha,0788888888,MTN
+IMANISHIMWE Bonheur,bonheur.imanishimwe@example.com,ST416,Imanishimwe Damascene,0733333333,AIRTEL
+INGABIRE Caline,caline.ingabire@example.com,ST417,Ingabire Jacqueline,0788888888,MTN
+IRADUKUNDA Ange,ange.iradukunda@example.com,ST418,Iradukunda Faustin,0733333333,AIRTEL
+IRAKOZE JAMBO KEVINE MIREILLE,jambo.irakoze@example.com,ST419,Irakoze Josiane,0788888888,MTN
+IRAHARI NANCY,nancy.irahari@example.com,ST420,Irahari Alphonse,0733333333,AIRTEL
+IRASUBIZA MUGISHA Patience,mugisha.irasubiza@example.com,ST421,Irasubiza Odette,0788888888,MTN
+ISHIMWE Lea,lea.ishimwe@example.com,ST422,Ishimwe Celestin,0733333333,AIRTEL
+ISHIMWE PRINCE,prince.ishimwe2@example.com,ST423,Ishimwe Veneranda,0788888888,MTN
+ITANGINEZA FARADE,farade.itangineza@example.com,ST424,Itangineza Theogene,0733333333,AIRTEL
+ITANGISHAKA BOSCO,bosco.itangishaka@example.com,ST425,Itangishaka Solange,0788888888,MTN
+KAMANZI ODON BRIGHT,odon.kamanzi@example.com,ST426,Kamanzi Venuste,0733333333,AIRTEL
+Kayiranga Noa,noa.kayiranga@example.com,ST427,Kayiranga Marie Claire,0788888888,MTN
+MUGISHA Regis Kelly,regis.mugisha@example.com,ST428,Mugisha Boniface,0733333333,AIRTEL
+NDAYAMBAJE HORUSENGA Ketia,horusenga.ndayambaje@example.com,ST429,Ndayambaje Angelique,0788888888,MTN
+NIYISHOBORABYOSE Diane,diane.niyishoborabyose@example.com,ST430,Niyishoborabyose Fidele,0733333333,AIRTEL
+NIYOGAKIZA EDIGADI,edigadi.niyogakiza@example.com,ST431,Niyogakiza Alphonsine,0788888888,MTN
+NIYOGUSHIMWA Jackson,jackson.niyogushimwa@example.com,ST432,Niyogushimwa Augustin,0733333333,AIRTEL
+NIYOKWIZERA Fiston,fiston.niyokwizera@example.com,ST433,Niyokwizera Francine,0788888888,MTN
+NIYONAMBAZA Clarisse,clarisse.niyonambaza@example.com,ST434,Niyonambaza Sylvestre,0733333333,AIRTEL
+NIYONIZEYE Denyse,denyse.niyonizeye@example.com,ST435,Niyonizeye Dative,0788888888,MTN
+NIYONSENGA FRANCINE,francine.niyonsenga@example.com,ST436,Niyonsenga Narcisse,0733333333,AIRTEL
+NIYONSHIMA ADELAIDE,adelaide.niyonshima@example.com,ST437,Niyonshima Pelagie,0788888888,MTN
+SUGIRA Pacifique,pacifique.sugira2@example.com,ST438,Sugira Callixte,0733333333,AIRTEL
+UMUGWANEZA Nadia,nadia.umugwaneza@example.com,ST439,Umugwaneza Domitille,0788888888,MTN
+UMUHIRE JABIRO NELLYSE,jabiro.umuhire@example.com,ST440,Umuhire de Dieu,0733333333,AIRTEL
+UMUHUZA SANO Marie Ange,sano.umuhuza@example.com,ST441,Umuhuza Chantal,0788888888,MTN
+UMUNEZERO NSHUTI Kevin,nshuti.umunezero@example.com,ST442,Umunezero Jean Claude,0733333333,AIRTEL
+UNYUZWENAYESU CLEMENT,clement.unyuzwenayesu@example.com,ST443,Unyuzwenayesu Jeanne d'Arc,0788888888,MTN
+UWIMPUHWE ISIMBI Gisele,isimbi.uwimpuhwe@example.com,ST444,Uwimpuhwe Emmanuel,0733333333,AIRTEL
+YESUNIBYOSE AMINA,amina.yesunibyose@example.com,ST445,Yesunibyose Vestine,0788888888,MTN
+AGASARO Quevine,quevine.agasaro@example.com,ST446,Agasaro Jean Baptiste,0733333333,AIRTEL
+AKARIZA Huguette,huguette.akariza@example.com,ST447,Akariza Claudine,0788888888,MTN
+ALPHA Edith,edith.alpha@example.com,ST448,Alpha Innocent,0733333333,AIRTEL
+DUSHIMIRIMANA JEAN BAPTISTE,jean.dushimirimana@example.com,ST449,Dushimirimana Immaculee,0788888888,MTN
+GAKUNZI ALPHA,alpha.gakunzi@example.com,ST450,Gakunzi Jean Bosco,0733333333,AIRTEL
+GISUBIZO RIZA KERRIA,riza.gisubizo@example.com,ST451,Gisubizo Esperance,0788888888,MTN
+IDUKUNDA BOLINGO YA PENZA,bolingo.idukunda@example.com,ST452,Idukunda Patrick,0733333333,AIRTEL
+IMENA SIMBI Kevine,simbi.imena@example.com,ST453,Imena Consolée,0788888888,MTN
+IRADUKUNDA MARIE JEANNE,marie.iradukunda@example.com,ST454,Iradukunda Eric,0733333333,AIRTEL
+IRAKOZE BIENFAISANCE,bienfaisance.irakoze@example.com,ST455,Irakoze Beatha,0788888888,MTN
+IRASUBIZA Aime,aime.irasubiza@example.com,ST456,Irasubiza Damascene,0733333333,AIRTEL
+IRATUZI Hoziana,hoziana.iratuzi@example.com,ST457,Iratuzi Jacqueline,0788888888,MTN
+ISHIMWE KAMIKAZI BOAZ LAILA,kamikazi.ishimwe@example.com,ST458,Ishimwe Faustin,0733333333,AIRTEL
+ISIMBI JOYCE,joyce.isimbi@example.com,ST459,Mukamana Josiane,0788888888,MTN
+IZERE IZABAYO ALLY ALCADE,izabayo.izere@example.com,ST460,Izere Alphonse,0733333333,AIRTEL
+IZIBYOSE Aimee,aimee.izibyose@example.com,ST461,Izibyose Odette,0788888888,MTN
+KEZA JEAN BERTRAND,jean.keza@example.com,ST462,Keza Celestin,0733333333,AIRTEL
+KUZWA INGABIRE Fatuma,ingabire.kuzwa@example.com,ST463,Kuzwa Veneranda,0788888888,MTN
+MUGISHA OBED,obed.mugisha@example.com,ST464,Mugisha Theogene,0733333333,AIRTEL
+MUGISHA SALTON,salton.mugisha@example.com,ST465,Mugisha Solange,0788888888,MTN
+MUKESHIMANA Jeanette,jeanette.mukeshimana@example.com,ST466,Mukeshimana Venuste,0733333333,AIRTEL
+MUTUYIMANA SIMONIE,simonie.mutuyimana@example.com,ST467,Mutuyimana Marie Claire,0788888888,MTN
+MUYIZERE Peace Dallia,peace.muyizere@example.com,ST468,Muyizere Boniface,0733333333,AIRTEL
+NAGASARO Didacienne,didacienne.nagasaro@example.com,ST469,Nagasaro Angelique,0788888888,MTN
+NAYITURIKI Eline,eline.nayituriki@example.com,ST470,Nayituriki Fidele,0733333333,AIRTEL
+NDIKUMANA AGASARO Lorraine,agasaro.ndikumana@example.com,ST471,Ndikumana Alphonsine,0788888888,MTN
+NGARUKIYE Gentil,gentil.ngarukiye@example.com,ST472,Ngarukiye Augustin,0733333333,AIRTEL
+NGENZI VUMILIA Thierry,vumilia.ngenzi@example.com,ST473,Ngenzi Francine,0788888888,MTN
+NIYOKWIZERWA Gasaro,gasaro.niyokwizerwa@example.com,ST474,Niyokwizerwa Sylvestre,0733333333,AIRTEL
+NIYOMUHOZA Genevieve,genevieve.niyomuhoza@example.com,ST475,Niyomuhoza Dative,0788888888,MTN
+NIYONEMERA Agnes,agnes.niyonemera@example.com,ST476,Niyonemera Narcisse,0733333333,AIRTEL
+NSHUTI ISMAEL,ismael.nshuti@example.com,ST477,Nshuti Pelagie,0788888888,MTN
+RUKUNDO BENNY VICTOR,benny.rukundo@example.com,ST478,Rukundo Callixte,0733333333,AIRTEL
+RUKUNDO Fils,fils.rukundo@example.com,ST479,Rukundo Domitille,0788888888,MTN
+SHEMA DAVID,david.shema@example.com,ST480,Shema de Dieu,0733333333,AIRTEL
+TUYISENGE Teta Hyguette,teta.tuyisenge@example.com,ST481,Tuyisenge Chantal,0788888888,MTN
+UMUKUNDWA Shalom,shalom.umukundwa@example.com,ST482,Umukundwa Jean Claude,0733333333,AIRTEL
+UMURERWA DIEU MERCI FAIDA,dieu.umurerwa@example.com,ST483,Umurerwa Jeanne d'Arc,0788888888,MTN
+USANASE LILIANE,liliane.usanase@example.com,ST484,Usanase Emmanuel,0733333333,AIRTEL
+UWAMAHORO LOUISE,louise.uwamahoro@example.com,ST485,Uwamahoro Vestine,0788888888,MTN
+UWASE Belyse,belyse.uwase@example.com,ST486,Uwase Jean Baptiste,0733333333,AIRTEL
+UWASE Bonette,bonette.uwase@example.com,ST487,Mukamana Claudine,0788888888,MTN
+UWIMANISHATSE Louise,louise.uwimanishatse@example.com,ST488,Uwimanishatse Innocent,0733333333,AIRTEL
+BAYIZERE NIYOMUFASHA Bright,niyomufasha.bayizere@example.com,ST489,Bayizere Immaculee,0788888888,MTN
+DUSHIMIMANA Elie,elie.dushimimana@example.com,ST490,Dushimimana Jean Bosco,0733333333,AIRTEL
+GASANGWA Fred,fred.gasangwa@example.com,ST491,Gasangwa Esperance,0788888888,MTN
+GISUBIZO Alia,alia.gisubizo@example.com,ST492,Gisubizo Patrick,0733333333,AIRTEL
+IRAKOZE JOSIANE,josiane.irakoze@example.com,ST493,Irakoze Consolée,0788888888,MTN
+IRUMVA EMMY Gamelia,emmy.irumva@example.com,ST494,Irumva Eric,0733333333,AIRTEL
+ISIMBI ELYSE Mercie Bernadette,elyse.isimbi@example.com,ST495,Mukamana Beatha,0788888888,MTN
+KALIZA STACIA ISRAEL,stacia.kaliza@example.com,ST496,Kaliza Damascene,0733333333,AIRTEL
+KARANGWA KEVIN,kevin.karangwa@example.com,ST497,Karangwa Jacqueline,0788888888,MTN
+KARENGERA HIRWA Ryan,hirwa.karengera@example.com,ST498,Karengera Faustin,0733333333,AIRTEL
+MUGISHA FRED,fred.mugisha@example.com,ST499,Mugisha Josiane,0788888888,MTN
+MUHORAKEYE LEA,lea.muhorakeye@example.com,ST500,Muhorakeye Alphonse,0733333333,AIRTEL
+MUHORAKEYE M.Pascaline,mpascaline.muhorakeye@example.com,ST501,Muhorakeye Odette,0788888888,MTN
+MUKIZA ACHANTI DERRICK,achanti.mukiza@example.com,ST502,Mukiza Celestin,0733333333,AIRTEL
+MUNYANZIZA Marcellin,marcellin.munyanziza@example.com,ST503,Munyanziza Veneranda,0788888888,MTN
+MURARA Jean Felix,jean.murara@example.com,ST504,Murara Theogene,0733333333,AIRTEL
+MUTANGAMPUNDU HONETTE,honette.mutangampundu@example.com,ST505,Mutangampundu Solange,0788888888,MTN
+MWIZERA BYIRINGIRO Bethel,byiringiro.mwizera@example.com,ST506,Mwizera Venuste,0733333333,AIRTEL
+NDAHIRIWE Francois d'assise,francois.ndahiriwe@example.com,ST507,Ndahiriwe Marie Claire,0788888888,MTN
+NDUNGUTSE SCHADRACK,schadrack.ndungutse@example.com,ST508,Ndungutse Boniface,0733333333,AIRTEL
+NGABONZIZA INEZA KENIA,ineza.ngabonziza@example.com,ST509,Ngabonziza Angelique,0788888888,MTN
+NISINGIZWE Elvile,elvile.nisingizwe@example.com,ST510,Nisingizwe Fidele,0733333333,AIRTEL
+NIYIGENA HOPE,hope.niyigena@example.com,ST511,Niyigena Alphonsine,0788888888,MTN
+NIYITANGA MOISE,moise.niyitanga@example.com,ST512,Niyitanga Augustin,0733333333,AIRTEL
+NIYOBYOSE Ebenezel,ebenezel.niyobyose@example.com,ST513,Niyobyose Francine,0788888888,MTN
+NSANZIMFURA Junior,junior.nsanzimfura@example.com,ST514,Nsanzimfura Sylvestre,0733333333,AIRTEL
+NSHIMIYIMANA,nshimiyimana.student@example.com,ST515,Nshimiyimana Dative,0788888888,MTN
+NTAKIRUTIMANA DANIELLA,daniella.ntakirutimana@example.com,ST516,Ntakirutimana Narcisse,0733333333,AIRTEL
+SHEJA NSHUTI Bruno,nshuti.sheja@example.com,ST517,Sheja Pelagie,0788888888,MTN
+SHEMA Aime Emmanuel,aime.shema@example.com,ST518,Shema Callixte,0733333333,AIRTEL
+UMUGWANEZA Joyce,joyce.umugwaneza@example.com,ST519,Umugwaneza Domitille,0788888888,MTN
+UWASE Yvette,yvette.uwase@example.com,ST520,Uwase de Dieu,0733333333,AIRTEL
+UWITETERA Vivine,vivine.uwitetera@example.com,ST521,Uwitetera Chantal,0788888888,MTN
+BIZIMANA Frodouard,frodouard.bizimana@example.com,ST522,Bizimana Jean Claude,0733333333,AIRTEL
+BIZIMANA JEANNE D'ARC,jeanne.bizimana@example.com,ST523,Bizimana Jeanne d'Arc,0788888888,MTN
+DIEUMERCIE ANGE,ange.dieumercie@example.com,ST524,Dieumercie Emmanuel,0733333333,AIRTEL
+GANZA TUYIZERE Kevan,tuyizere.ganza@example.com,ST525,Ganza Vestine,0788888888,MTN
+HABIMANA IGIRIMPUHWE Faustina,igirimpuhwe.habimana@example.com,ST526,Habimana Jean Baptiste,0733333333,AIRTEL
+IGIRANEZA ISHIMWE PACIFIQUE,ishimwe.igiraneza@example.com,ST527,Igiraneza Claudine,0788888888,MTN
+IGIRANEZA BONHEUR,bonheur.igiraneza@example.com,ST528,Igiraneza Innocent,0733333333,AIRTEL
+IKIREZI Teta Vanessa,teta.ikirezi2@example.com,ST529,Ikirezi Immaculee,0788888888,MTN
+INEZA SHEMA Jean de la Croix,shema.ineza@example.com,ST530,Ineza Jean Bosco,0733333333,AIRTEL
+IRAKOZE UWASE Ernestine,uwase.irakoze2@example.com,ST531,Irakoze Esperance,0788888888,MTN
+IRANZI KARENZI Lucky,karenzi.iranzi@example.com,ST532,Iranzi Patrick,0733333333,AIRTEL
+Iratuzi Hope,hope.iratuzi@example.com,ST533,Iratuzi Consolée,0788888888,MTN
+IRUMVA BELYSE,belyse.irumva@example.com,ST534,Irumva Eric,0733333333,AIRTEL
+ISHIMWE AMIZERO Odile,amizero.ishimwe@example.com,ST535,Ishimwe Beatha,0788888888,MTN
+KIRENGA CHRIS LIBERE,chris.kirenga@example.com,ST536,Kirenga Damascene,0733333333,AIRTEL
+MITARI Evode,evode.mitari@example.com,ST537,Mitari Jacqueline,0788888888,MTN
+MUGIRANEZA JOSELYNE,joselyne.mugiraneza@example.com,ST538,Mugiraneza Faustin,0733333333,AIRTEL
+MUGISHA NZIZA Confiance,nziza.mugisha@example.com,ST539,Mugisha Josiane,0788888888,MTN
+MUGISHA Samuel Froi,samuel.mugisha@example.com,ST540,Mugisha Alphonse,0733333333,AIRTEL
+MUKANDAYISABA NTIYABINANIWE Jehovanis,ntiyabinaniwe.mukandayisaba@example.com,ST541,Mukandayisaba Odette,0788888888,MTN
+MUNEZERO EUSTACHE,eustache.munezero@example.com,ST542,Munezero Celestin,0733333333,AIRTEL
+MUTONI VELENTINE,velentine.mutoni@example.com,ST543,Mutoni Veneranda,0788888888,MTN
+MUTUYIMANA ERIC,eric.mutuyimana@example.com,ST544,Mutuyimana Theogene,0733333333,AIRTEL
+NDATIMANA Aimable,aimable.ndatimana@example.com,ST545,Ndatimana Solange,0788888888,MTN
+NDUWAYEZU PROTOGENE,protogene.nduwayezu@example.com,ST546,Nduwayezu Venuste,0733333333,AIRTEL
+NIWEMUKIZA Dominique,dominique.niwemukiza@example.com,ST547,Niwemukiza Marie Claire,0788888888,MTN
+NIYIGABA Gerald,gerald.niyigaba@example.com,ST548,Niyigaba Boniface,0733333333,AIRTEL
+NIYIGABA Patient,patient.niyigaba@example.com,ST549,Niyigaba Angelique,0788888888,MTN
+NIYOMURINZI Esther,esther.niyomurinzi@example.com,ST550,Niyomurinzi Fidele,0733333333,AIRTEL
+NIYONAGIRA VALENTINE,valentine.niyonagira@example.com,ST551,Niyonagira Alphonsine,0788888888,MTN
+NSENGIMANA HENRY JULES,henry.nsengimana@example.com,ST552,Nsengimana Augustin,0733333333,AIRTEL
+NSHIMYUMUKIZA Felicien,felicien.nshimyumukiza@example.com,ST553,Nshimyumukiza Francine,0788888888,MTN
+NYIRAMUGISHA EDISSA,edissa.nyiramugisha@example.com,ST554,Nyiramugisha Sylvestre,0733333333,AIRTEL
+SANGWA ANGE,ange.sangwa@example.com,ST555,Sangwa Dative,0788888888,MTN
+TUYISHIME Emmanuel,emmanuel.tuyishime@example.com,ST556,Tuyishime Narcisse,0733333333,AIRTEL
+TUYISHIME INNOCENT,innocent.tuyishime@example.com,ST557,Tuyishime Pelagie,0788888888,MTN
+UMUHIRE IGIHOZO Constance,igihozo.umuhire@example.com,ST558,Umuhire Callixte,0733333333,AIRTEL
+UMUTESI ALICE,alice.umutesi@example.com,ST559,Umutesi Domitille,0788888888,MTN
+UMWALI CARINE,carine.umwali@example.com,ST560,Umwali de Dieu,0733333333,AIRTEL
+UTUJE DIEU MERCI,dieu.utuje@example.com,ST561,Utuje Chantal,0788888888,MTN
+UWASE Kellia,kellia.uwase@example.com,ST562,Uwase Jean Claude,0733333333,AIRTEL
+UWIKUNDA CLAUDETTE,claudette.uwikunda@example.com,ST563,Uwikunda Jeanne d'Arc,0788888888,MTN
+UWIMANA PACIFIQUE,pacifique.uwimana@example.com,ST564,Uwimana Emmanuel,0733333333,AIRTEL
+UWIMPUHWE GISUBIZO Belyse,gisubizo.uwimpuhwe@example.com,ST565,Uwimpuhwe Vestine,0788888888,MTN
+UWINEZA CLEDO,cledo.uwineza@example.com,ST566,Uwineza Jean Baptiste,0733333333,AIRTEL
+UWIZERA Olive,olive.uwizera@example.com,ST567,Uwizera Claudine,0788888888,MTN
+UWIZEYIMANA JOYEUSE,joyeuse.uwizeyimana@example.com,ST568,Uwizeyimana Innocent,0733333333,AIRTEL
+AMANI CHRISTIAN,christian.amani@example.com,ST569,Amani Immaculee,0788888888,MTN
+DUSENGIMANA Patrick,patrick.dusengimana@example.com,ST570,Dusengimana Jean Bosco,0733333333,AIRTEL
+DUSHIMIYEYEZU Jean Baptiste,jean.dushimiyeyezu@example.com,ST571,Dushimiyeyezu Esperance,0788888888,MTN
+HAGENIMANA PAUL,paul.hagenimana@example.com,ST572,Hagenimana Patrick,0733333333,AIRTEL
+HAKIZIMANA GIDEON,gideon.hakizimana@example.com,ST573,Hakizimana Consolée,0788888888,MTN
+IGIRANEZA DIVINE,divine.igiraneza@example.com,ST574,Igiraneza Eric,0733333333,AIRTEL
+INEZA Aime Serge,aime.ineza@example.com,ST575,Mukamana Beatha,0788888888,MTN
+IRADUHA Chania,chania.iraduha@example.com,ST576,Iraduha Damascene,0733333333,AIRTEL
+IRADUKUNDA OLIVIER,olivier.iradukunda@example.com,ST577,Iradukunda Jacqueline,0788888888,MTN
+IRAGENA PEACE MELISSA,peace.iragena@example.com,ST578,Iragena Faustin,0733333333,AIRTEL
+IRANZI JEAN D'AMOUR,jean.iranzi@example.com,ST579,Iranzi Josiane,0788888888,MTN
+IRASOHOZA BENIGNE,benigne.irasohoza@example.com,ST580,Irasohoza Alphonse,0733333333,AIRTEL
+IRASOHOZA ERIC,eric.irasohoza@example.com,ST581,Irasohoza Odette,0788888888,MTN
+IRUMVA HIRWA Oberthe,hirwa.irumva@example.com,ST582,Irumva Celestin,0733333333,AIRTEL
+ISHIMWE Kevine,kevine.ishimwe@example.com,ST583,Ishimwe Veneranda,0788888888,MTN
+ISHOBORABYOSE DEBORAH,deborah.ishoborabyose@example.com,ST584,Ishoborabyose Theogene,0733333333,AIRTEL
+KAYITABA ANTOINE,antoine.kayitaba@example.com,ST585,Kayitaba Solange,0788888888,MTN
+MASENGESHO ESTHER,esther.masengesho@example.com,ST586,Masengesho Venuste,0733333333,AIRTEL
+MUGWANEZA Rafiki Honore,rafiki.mugwaneza@example.com,ST587,Mugwaneza Marie Claire,0788888888,MTN
+MUHORACYEYE Denyse,denyse.muhoracyeye@example.com,ST588,Muhoracyeye Boniface,0733333333,AIRTEL
+MUREKATETE IRADUKUNDA Berthilde,iradukunda.murekatete@example.com,ST589,Murekatete Angelique,0788888888,MTN
+MUTONI CHANIA,chania.mutoni@example.com,ST590,Mutoni Fidele,0733333333,AIRTEL
+MUTUYIMANA Anitha,anitha.mutuyimana@example.com,ST591,Mutuyimana Alphonsine,0788888888,MTN
+NDIKUMANA Alexis,alexis.ndikumana@example.com,ST592,Ndikumana Augustin,0733333333,AIRTEL
+NGENZI AIME,aime.ngenzi@example.com,ST593,Ngenzi Francine,0788888888,MTN
+NIYODUSENGA Ernestine,ernestine.niyodusenga@example.com,ST594,Niyodusenga Sylvestre,0733333333,AIRTEL
+NIYOMUFASHA ALICE,alice.niyomufasha@example.com,ST595,Niyomufasha Dative,0788888888,MTN
+Niyonsaba Solange,solange.niyonsaba@example.com,ST596,Niyonsaba Narcisse,0733333333,AIRTEL
+NIZEYIMANA REGIS,regis.nizeyimana@example.com,ST597,Nizeyimana Pelagie,0788888888,MTN
+NSHIMYUMUKIZA ELIE,elie.nshimyumukiza@example.com,ST598,Nshimyumukiza Callixte,0733333333,AIRTEL
+NTIHINYUKA IBYISHAKA PITIER,ibyishaka.ntihinyuka@example.com,ST599,Ntihinyuka Domitille,0788888888,MTN
+NYIRANEZA NSHUTI AIMEE BELLA,nshuti.nyiraneza@example.com,ST600,Nyiraneza de Dieu,0733333333,AIRTEL
+RWIBUTSO Leondrie Berita,leondrie.rwibutso@example.com,ST601,Rwibutso Chantal,0788888888,MTN
+SHIMWA GIFT CLARINDA,gift.shimwa@example.com,ST602,Shimwa Jean Claude,0733333333,AIRTEL
+SHYAKA Jean Irenee,jean.shyaka@example.com,ST603,Shyaka Jeanne d'Arc,0788888888,MTN
+TWIZERIMANA ENOCK,enock.twizerimana@example.com,ST604,Twizerimana Emmanuel,0733333333,AIRTEL
+UMUHOZA Cecile,cecile.umuhoza@example.com,ST605,Umuhoza Vestine,0788888888,MTN
+UMWARI Belise,belise.umwari@example.com,ST606,Umwari Jean Baptiste,0733333333,AIRTEL
+UWAMASENGESHO Divine,divine.uwamasengesho@example.com,ST607,Uwamasengesho Claudine,0788888888,MTN
+UWANYUZE KENNY,kenny.uwanyuze@example.com,ST608,Uwanyuze Innocent,0733333333,AIRTEL
+UWASE NSHUTI PEACE,nshuti.uwase@example.com,ST609,Mukamana Immaculee,0788888888,MTN
+UWIMANA Josiane,josiane.uwimana@example.com,ST610,Uwimana Jean Bosco,0733333333,AIRTEL
+UWIMPUHWE SOLANGE,solange.uwimpuhwe@example.com,ST611,Uwimpuhwe Esperance,0788888888,MTN
+UWINEZA Emelienne,emelienne.uwineza@example.com,ST612,Uwineza Patrick,0733333333,AIRTEL
+UWINEZA JULIENNE,julienne.uwineza@example.com,ST613,Uwineza Consolée,0788888888,MTN
+UWIZEYE MUGISHA REGIS,mugisha.uwizeye@example.com,ST614,Uwizeye Eric,0733333333,AIRTEL
+ABAYISENGA Christine,christine.abayisenga@example.com,ST615,Abayisenga Beatha,0788888888,MTN
+BIGIRIMANA ONELA,onela.bigirimana@example.com,ST616,Bigirimana Damascene,0733333333,AIRTEL
+BIRAYISHOBOKERA SIMPLICE,simplice.birayishobokera@example.com,ST617,Birayishobokera Jacqueline,0788888888,MTN
+DUHIRWE Gilbert,gilbert.duhirwe@example.com,ST618,Duhirwe Faustin,0733333333,AIRTEL
+FURAHA Jeanne d' Arc,jeanne.furaha@example.com,ST619,Furaha Josiane,0788888888,MTN
+HAGENIMANA Delphine,delphine.hagenimana@example.com,ST620,Hagenimana Alphonse,0733333333,AIRTEL
+HAMISI Blaise,blaise.hamisi@example.com,ST621,Hamisi Odette,0788888888,MTN
+IKUZE Richard,richard.ikuze@example.com,ST622,Ikuze Celestin,0733333333,AIRTEL
+IRADUKUNDA Henriette,henriette.iradukunda@example.com,ST623,Iradukunda Veneranda,0788888888,MTN
+IRADUKUNDA SHEMA Robert,shema.iradukunda2@example.com,ST624,Iradukunda Theogene,0733333333,AIRTEL
+IRANZINEZA Keilla,keilla.iranzineza@example.com,ST625,Iranzineza Solange,0788888888,MTN
+IRASUBIZA NGABO Chris,ngabo.irasubiza@example.com,ST626,Irasubiza Venuste,0733333333,AIRTEL
+ISHIMWE PATRICK,patrick.ishimwe@example.com,ST627,Ishimwe Marie Claire,0788888888,MTN
+ISIMBI KERIA,keria.isimbi@example.com,ST628,Isimbi Boniface,0733333333,AIRTEL
+IZABAYO Alice,alice.izabayo@example.com,ST629,Izabayo Angelique,0788888888,MTN
+MBONI NYIRATE Willy,nyirate.mboni@example.com,ST630,Mboni Fidele,0733333333,AIRTEL
+MUGISHA Aaron,aaron.mugisha@example.com,ST631,Mugisha Alphonsine,0788888888,MTN
+MUSHAMARIRWA LOUANGE,louange.mushamarirwa@example.com,ST632,Mushamarirwa Augustin,0733333333,AIRTEL
+MWIHOREZE ANGE Precieuse,ange.mwihoreze@example.com,ST633,Mwihoreze Francine,0788888888,MTN
+NIYOGUSHIMWA Julienne,julienne.niyogushimwa@example.com,ST634,Niyogushimwa Sylvestre,0733333333,AIRTEL
+NIYOMAHORO FAITH JOY,faith.niyomahoro@example.com,ST635,Niyomahoro Dative,0788888888,MTN
+NSHIMIYUMUKIZA Euphron,euphron.nshimiyumukiza@example.com,ST636,Nshimiyumukiza Narcisse,0733333333,AIRTEL
+TAMBIRIYO Bienfait,bienfait.tambiriyo@example.com,ST637,Tambiriyo Pelagie,0788888888,MTN
+TUYISABE EGIDIE,egidie.tuyisabe@example.com,ST638,Tuyisabe Callixte,0733333333,AIRTEL
+TWAHIRWA Dieudonne,dieudonne.twahirwa@example.com,ST639,Twahirwa Domitille,0788888888,MTN
+UMURERWA CELIA,celia.umurerwa@example.com,ST640,Umurerwa de Dieu,0733333333,AIRTEL
+UWASE VALENTINE,valentine.uwase@example.com,ST641,Mukamana Chantal,0788888888,MTN
+UWE ISHIMWE PRINCE BRUNO,ishimwe.uwe@example.com,ST642,Uwe Jean Claude,0733333333,AIRTEL
+UWINGABIRE VINCENT,vincent.uwingabire@example.com,ST643,Uwingabire Jeanne d'Arc,0788888888,MTN
+AGASARO COLOMBE,colombe.agasaro@example.com,ST644,Agasaro Emmanuel,0733333333,AIRTEL
+AKARABO Prayer Kellya,prayer.akarabo@example.com,ST645,Akarabo Vestine,0788888888,MTN
+ARADUKUNDA PROMESSE,promesse.aradukunda@example.com,ST646,Aradukunda Jean Baptiste,0733333333,AIRTEL
+ASANATWE Yvan,yvan.asanatwe@example.com,ST647,Asanatwe Claudine,0788888888,MTN
+ASHIMWE ANGE YVETTE,ange.ashimwe@example.com,ST648,Ashimwe Innocent,0733333333,AIRTEL
+BIKORIMANA Kelvin,kelvin.bikorimana@example.com,ST649,Bikorimana Immaculee,0788888888,MTN
+BYIRINGIRO Peace Leandre,peace.byiringiro@example.com,ST650,Byiringiro Jean Bosco,0733333333,AIRTEL
+GISUBIZO Aimee Confiance,aimee.gisubizo@example.com,ST651,Gisubizo Esperance,0788888888,MTN
+GWIZA Supreme,supreme.gwiza@example.com,ST652,Gwiza Patrick,0733333333,AIRTEL
+HAHIRWA BERNARD,bernard.hahirwa@example.com,ST653,Hahirwa Consolée,0788888888,MTN
+HIMBAZWA UJENEZA DUCHENNE,ujeneza.himbazwa@example.com,ST654,Himbazwa Eric,0733333333,AIRTEL
+HIRWA KARNOWISKW,karnowiskw.hirwa@example.com,ST655,Hirwa Beatha,0788888888,MTN
+IGIRIMBABAZI PAUL CLAUDEL,paul.igirimbabazi@example.com,ST656,Igirimbabazi Damascene,0733333333,AIRTEL
+IRADUKUNDA ADELPHINE,adelphine.iradukunda@example.com,ST657,Iradukunda Jacqueline,0788888888,MTN
+IRADUKUNDA UWASE Honorine,uwase.iradukunda@example.com,ST658,Iradukunda Faustin,0733333333,AIRTEL
+IRAKOZE Cedric,cedric.irakoze@example.com,ST659,Irakoze Josiane,0788888888,MTN
+IRAKOZE Florentine,florentine.irakoze@example.com,ST660,Irakoze Alphonse,0733333333,AIRTEL
+ISHIMWE Ange,ange.ishimwe@example.com,ST661,Ishimwe Odette,0788888888,MTN
+ISHIMWE Irene,irene.ishimwe@example.com,ST662,Ishimwe Celestin,0733333333,AIRTEL
+IYABONYUMUNTU Ntwari Christian,ntwari.iyabonyumuntu@example.com,ST663,Iyabonyumuntu Veneranda,0788888888,MTN
+IYAKAREMYE Pacifique,pacifique.iyakaremye@example.com,ST664,Iyakaremye Theogene,0733333333,AIRTEL
+KUBWIMANA IGIRANEZA Happy,igiraneza.kubwimana@example.com,ST665,Kubwimana Solange,0788888888,MTN
+MUBIHAME SHIMWA CHLOE,shimwa.mubihame@example.com,ST666,Mubihame Venuste,0733333333,AIRTEL
+MUGENI SANDRINE,sandrine.mugeni@example.com,ST667,Mugeni Marie Claire,0788888888,MTN
+MUGISHA Fred,fred.mugisha2@example.com,ST668,Mugisha Boniface,0733333333,AIRTEL
+MUGISHA GAD,gad.mugisha@example.com,ST669,Mugisha Angelique,0788888888,MTN
+MUGISHA LIVING HOPE,living.mugisha@example.com,ST670,Mugisha Fidele,0733333333,AIRTEL
+MUGISHA PATRICK,patrick.mugisha@example.com,ST671,Mugisha Alphonsine,0788888888,MTN
+MUHAWENIMANA YVONNE,yvonne.muhawenimana@example.com,ST672,Muhawenimana Augustin,0733333333,AIRTEL
+MUNYANA UWASE Shania,uwase.munyana@example.com,ST673,Munyana Francine,0788888888,MTN
+MUSABYEMARIYA Alice,alice.musabyemariya@example.com,ST674,Musabyemariya Sylvestre,0733333333,AIRTEL
+MUTONIWASE JOSELYNE,joselyne.mutoniwase@example.com,ST675,Mutoniwase Dative,0788888888,MTN
+NDAGIJIMANA Eric,eric.ndagijimana@example.com,ST676,Ndagijimana Narcisse,0733333333,AIRTEL
+NGARAMBE HENRIETTE,henriette.ngarambe@example.com,ST677,Ngarambe Pelagie,0788888888,MTN
+NGIRIYAMBONYE Zerubaberi,zerubaberi.ngiriyambonye@example.com,ST678,Ngiriyambonye Callixte,0733333333,AIRTEL
+NIYOGISUBIZO PAOLA,paola.niyogisubizo@example.com,ST679,Niyogisubizo Domitille,0788888888,MTN
+NIYONIZERA Honore,honore.niyonizera@example.com,ST680,Niyonizera de Dieu,0733333333,AIRTEL
+NIYONKURU Severe,severe.niyonkuru@example.com,ST681,Niyonkuru Chantal,0788888888,MTN
+NKIRANUYIMFURA Xavier,xavier.nkiranuyimfura@example.com,ST682,Nkiranuyimfura Jean Claude,0733333333,AIRTEL
+NTAKIRUTIMANA ALDERSON,alderson.ntakirutimana@example.com,ST683,Ntakirutimana Jeanne d'Arc,0788888888,MTN
+NTUKABUMWE BERNARD,bernard.ntukabumwe@example.com,ST684,Ntukabumwe Emmanuel,0733333333,AIRTEL
+NYIRIBAMBE Gloria,gloria.nyiribambe@example.com,ST685,Nyiribambe Vestine,0788888888,MTN
+NYISHIME AIME CESAR,aime.nyishime@example.com,ST686,Nyishime Jean Baptiste,0733333333,AIRTEL
+TETA NAVALEE KEVINE,navalee.teta@example.com,ST687,Teta Claudine,0788888888,MTN
+TURATSINZE Richard,richard.turatsinze@example.com,ST688,Turatsinze Innocent,0733333333,AIRTEL
+TUYISHIME Marie Odile,marie.tuyishime@example.com,ST689,Tuyishime Immaculee,0788888888,MTN
+UMUHIRE Nelly,nelly.umuhire@example.com,ST690,Umuhire Jean Bosco,0733333333,AIRTEL
+UMUTONIWASE ANGE NOELLA,ange.umutoniwase@example.com,ST691,Umutoniwase Esperance,0788888888,MTN
+UREBYENEZA JAPHET,japhet.urebyeneza@example.com,ST692,Urebyeneza Patrick,0733333333,AIRTEL

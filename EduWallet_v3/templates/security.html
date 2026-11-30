@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Verify your contact' if onboarding else 'Security' }} - EduWallet{% endblock %}
+{% block content %}
+{% set is_sms = channel == 'sms' %}
+<div class="mx-auto max-w-2xl space-y-6">
+  <div><h1 class="font-display text-3xl font-extrabold">{{ 'Verify your ' ~ ('phone number' if is_sms else 'e-mail address') if onboarding else 'Security' }}</h1>
+    <p class="mt-1 text-ink-500">{% if onboarding %}One last step. We use this to protect your account with one-time codes.{% else %}Manage how you prove it is really you.{% endif %}</p></div>
+
+  <section class="card">
+    <h2 class="font-display text-xl font-bold">{{ 'Phone number' if is_sms else 'E-mail address' }}
+      {% if verified %}<span class="badge b-completed ml-2">Verified</span>{% else %}<span class="badge b-pending ml-2">Not verified</span>{% endif %}</h2>
+    <form method="post" class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end" data-once>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="update_contact">
+      <label class="field flex-1">{{ 'Mobile number (MTN or Airtel)' if is_sms else 'E-mail' }}
+        <input class="input" name="contact" value="{{ dest or '' }}" {{ 'inputmode=tel' if is_sms else 'type=email' }} required></label>
+      <button class="btn-ghost" type="submit">Save</button>
+    </form>
+    {% if dest and not verified %}
+    <div class="mt-5 border-t border-ink-100 pt-5">
+      <form method="post" class="inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="send_code"><button class="btn-primary btn-sm">Send me a code</button></form>
+      <form method="post" class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end" data-once>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="confirm_code">
+        <label class="field flex-1">6-digit code<input class="input font-mono tracking-widest" name="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required></label>
+        <button class="btn-sun" type="submit">Verify</button>
+      </form>
+    </div>
+    {% endif %}
+  </section>
+
+  {% if not onboarding %}
+  <section class="card">
+    <h2 class="font-display text-xl font-bold">Two-step login <span class="badge {{ 'b-completed' if current_user.two_factor else 'b-rejected' }} ml-2">{{ 'On' if current_user.two_factor else 'Off' }}</span></h2>
+    <p class="mt-1 text-sm text-ink-500">When on, signing in needs your password <b>and</b> a one-time code sent to your {{ 'phone' if is_sms else 'e-mail' }}. It is off by default.</p>
+    <form method="post" class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end" data-once>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="action" value="{{ 'disable_2fa' if current_user.two_factor else 'enable_2fa' }}">
+      <label class="field flex-1">Confirm with your password<input class="input" type="password" name="password" required autocomplete="current-password"></label>
+      <button class="{{ 'btn-danger' if current_user.two_factor else 'btn-primary' }}" type="submit" {{ '' if current_user.two_factor or verified else 'disabled' }}>{{ 'Turn off' if current_user.two_factor else 'Turn on' }}</button>
+    </form>
+    {% if not verified and not current_user.two_factor %}<p class="hint">Verify your {{ 'phone number' if is_sms else 'e-mail' }} above to turn this on.</p>{% endif %}
+  </section>
+  <a href="{{ url_for('change_password') }}" class="btn-ghost">Change password</a>
+  {% endif %}
+</div>
+{% endblock %}

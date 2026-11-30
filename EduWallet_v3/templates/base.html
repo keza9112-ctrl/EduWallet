@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="csrf-token" content="{{ csrf_token() }}">
+<meta name="poll" content="{{ '1' if current_user else '0' }}">
+<title>{% block title %}EduWallet{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { ink: {50:'#F2F6FA',100:'#E3EBF3',200:'#C5D3E2',500:'#5B7691',700:'#17385A',800:'#0F2D4D',900:'#0A2540'},
+            sun: '#FAD201', sky: '#00A1DE', leaf: '#1AA064' },
+  fontFamily: { display: ['"Bricolage Grotesque"','system-ui','sans-serif'], sans: ['Figtree','system-ui','sans-serif'] } } } }
+</script>
+<link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+{% block head %}{% endblock %}
+</head>
+<body class="flex min-h-screen flex-col bg-ink-50 font-sans text-ink-900 antialiased">
+{% include "_nav.html" %}
+<main class="{% block main_class %}mx-auto w-full max-w-7xl flex-1 px-4 pb-12 pt-24 sm:px-6{% endblock %}">
+  {% with msgs = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in msgs if cat not in ('success','devcode') %}
+      <div class="alert alert-{{ cat }}" role="alert">{{ msg }}</div>
+    {% endfor %}
+    {% for cat, msg in msgs if cat == 'devcode' %}
+      <div class="alert alert-dev">Development mode &middot; your code is <b class="font-mono text-lg tracking-widest">{{ msg }}</b><br><span class="text-xs">Set EDUWALLET_DEV_SHOW_OTP=0 in production so codes are only delivered by e-mail/SMS.</span></div>
+    {% endfor %}
+    <script id="flash-popups" type="application/json">{{ msgs|selectattr(0,'equalto','success')|map(attribute=1)|list|tojson }}</script>
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+{% include "_footer.html" %}
+<div id="popup-root" aria-live="assertive"></div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

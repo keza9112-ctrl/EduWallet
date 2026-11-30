@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Our Mission - EduWallet{% endblock %}
+{% block content %}
+<article class="mx-auto max-w-3xl">
+  <h1 class="font-display text-4xl font-extrabold">Our mission</h1>
+  <p class="mt-4 text-lg text-ink-700">To give every student a safe, simple way to hold and spend school money, and to give every parent confidence about where it goes.</p>
+  <div class="mt-8 space-y-6 leading-relaxed text-ink-700">
+    <p><b>Safety first.</b> Cash gets lost, borrowed and stolen. A wallet tied to the student&rsquo;s name, protected by a password and optional one-time codes, keeps money where it belongs.</p>
+    <p><b>Transparency for families.</b> Parents deposit with MTN Rwanda or Airtel Rwanda and see every movement. When a student requests money, the parent is told and the student knows it was seen.</p>
+    <p><b>Habits that last.</b> Students who watch their own balance learn to save, plan and ask responsibly. We want that discipline to start at school.</p>
+    <p><b>Honest pricing.</b> A flat 5% service fee on deposits pays for the platform. It is shown before you pay and on every receipt.</p>
+  </div>
+  <a href="{{ url_for('contact') }}" class="btn-primary mt-8">Talk to us</a>
+</article>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Import list - EduWallet{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-3xl">
+  <h1 class="font-display text-3xl font-extrabold">Import students and parents</h1>
+  <p class="mt-2 text-ink-700">Each row creates the student <b>and</b> the parent account together, and links the parent's MTN/Airtel number to the student's wallet. Parents with the same number are linked to all their children.</p>
+  <div class="card mt-5 text-sm text-ink-700">
+    <p class="font-semibold">Columns (first row = headers)</p>
+    <p class="mt-1"><code>student_name</code>, <code>student_email</code> (optional), <code>student_code</code> (optional), <code>parent_name</code>, <code>parent_phone</code>, <code>parent_network</code> (optional: MTN or Airtel)</p>
+    <p class="mt-3">Usernames are the full names. The first password is the first name + 123 (for example <b>Aline123</b>). Everyone must change it at first login.</p>
+    <a class="btn-ghost btn-sm mt-3" href="{{ url_for('import_template') }}">{{ icon('download','w-4 h-4') }} Download template</a>
+  </div>
+  <form method="post" enctype="multipart/form-data" class="card mt-5 space-y-4" data-once>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label class="field">Upload Excel (.xlsx) or CSV file<input class="input" type="file" name="file" accept=".xlsx,.csv,.txt"></label>
+    <p class="text-center text-sm text-ink-500">or paste the list (with the header row)</p>
+    <label class="field"><textarea class="input font-mono text-sm" name="pasted" rows="6" placeholder="student_name,parent_name,parent_phone&#10;Uwase Aline,Mukamana Chantal,0788123456"></textarea></label>
+    <button class="btn-primary" type="submit">{{ icon('upload','w-4 h-4') }} Create accounts</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% from "_icons.html" import icon, logo %}
+{% if app_shell %}
+  {% set links = [('dashboard','Dashboard'),('transactions','Transactions')] %}
+  {% if current_user.role=='admin' %}{% set links = links + [('users','Users'),('import_list','Import list'),('messages','Messages')] %}{% endif %}
+{% else %}
+  {% set links = [('landing','Home'),('mission','Our Mission'),('contact','Contact Us')] %}
+{% endif %}
+<header id="topbar" class="topbar {{ 'topbar-solid' if app_shell or request.endpoint not in ['landing'] else '' }}">
+  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
+    <a href="{{ url_for('dashboard') if app_shell else url_for('landing') }}" class="flex items-center gap-2.5 font-display text-xl font-bold text-white">
+      {{ logo() }}<span>Edu<span class="text-sun">Wallet</span></span>
+    </a>
+    <nav class="hidden items-center gap-1 md:flex" aria-label="Main">
+      {% for ep, label in links %}
+        <a href="{{ url_for(ep) }}" class="navlink {{ 'is-active' if request.endpoint==ep else '' }}">{{ label }}</a>
+      {% endfor %}
+    </nav>
+    <div class="flex items-center gap-2">
+      {% if current_user %}
+        <a href="{{ url_for('notifications') }}" class="relative rounded-full p-2 text-white/90 transition hover:bg-white/10" aria-label="Notifications">
+          {{ icon('bell','w-6 h-6') }}
+          <span id="bell-badge" class="absolute -right-0.5 -top-0.5 min-w-[1.15rem] rounded-full bg-sun px-1 text-center text-[11px] font-bold leading-[1.15rem] text-ink-900 {{ '' if unread_count else 'hidden' }}">{{ unread_count }}</span>
+        </a>
+      {% endif %}
+      {% if app_shell %}
+        <div class="relative hidden md:block">
+          <button type="button" id="usermenu-btn" class="flex items-center gap-2 rounded-full bg-white/10 py-1 pl-1 pr-3 text-sm text-white transition hover:bg-white/20">
+            <span class="grid h-7 w-7 place-items-center rounded-full bg-sun font-bold text-ink-900">{{ current_user.full_name[0]|upper }}</span>
+            <span class="max-w-[9rem] truncate">{{ current_user.full_name }}</span>
+          </button>
+          <div id="usermenu" class="menu hidden">
+            <div class="px-4 py-2 text-xs text-slate-500">Signed in as <b class="text-ink-800">{{ current_user.role|title }}</b></div>
+            <a href="{{ url_for('security') }}">Security &amp; 2-step login</a>
+            <a href="{{ url_for('change_password') }}">Change password</a>
+            <form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button>Sign out</button></form>
+          </div>
+        </div>
+      {% elif current_user %}
+        <a href="{{ url_for('dashboard') }}" class="btn-sun hidden md:inline-flex">Dashboard</a>
+      {% else %}
+        <a href="{{ url_for('login') }}" class="btn-sun hidden md:inline-flex">Login</a>
+      {% endif %}
+      <button type="button" id="nav-toggle" class="rounded-lg p-2 text-white md:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="burger"><i></i><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="mobile-menu md:hidden" aria-hidden="true">
+    <div class="mx-auto max-w-7xl space-y-1 px-4 pb-5 pt-2">
+      {% for ep, label in links %}<a href="{{ url_for(ep) }}" class="block rounded-lg px-3 py-2.5 text-white/90 hover:bg-white/10 {{ 'bg-white/10 font-semibold' if request.endpoint==ep else '' }}">{{ label }}</a>{% endfor %}
+      {% if app_shell %}
+        <a href="{{ url_for('security') }}" class="block rounded-lg px-3 py-2.5 text-white/90 hover:bg-white/10">Security &amp; 2-step login</a>
+        <a href="{{ url_for('change_password') }}" class="block rounded-lg px-3 py-2.5 text-white/90 hover:bg-white/10">Change password</a>
+        <form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn-sun mt-2 w-full">Sign out ({{ current_user.full_name.split()[0] }})</button></form>
+      {% elif current_user %}<a href="{{ url_for('dashboard') }}" class="btn-sun mt-2 w-full">Dashboard</a>
+      {% else %}<a href="{{ url_for('login') }}" class="btn-sun mt-2 w-full">Login</a>{% endif %}
+    </div>
+  </div>
+</header>

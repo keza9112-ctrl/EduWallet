@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Platform Admin - EduWallet{% endblock %}
+{% block content %}
+<div class="mb-8">
+  <p class="text-sm font-semibold uppercase tracking-wide text-sky">Platform owner</p>
+  <h1 class="font-display text-3xl font-extrabold">All schools</h1>
+  <p class="text-ink-500 mt-1">Create schools and their admin / patron accounts. Each school runs its own EduWallet instance of users.</p>
+</div>
+
+<div class="grid gap-4 sm:grid-cols-3 mb-8">
+  <div class="card"><p class="text-xs uppercase text-ink-500">Schools</p><p class="text-2xl font-bold">{{ totals.schools }}</p></div>
+  <div class="card"><p class="text-xs uppercase text-ink-500">Users</p><p class="text-2xl font-bold">{{ totals.users }}</p></div>
+  <div class="card"><p class="text-xs uppercase text-ink-500">Deposit volume</p><p class="text-2xl font-bold">{{ money(totals.volume) }}</p></div>
+</div>
+
+<div class="grid lg:grid-cols-2 gap-6 mb-10">
+  <section class="card">
+    <h2 class="font-display text-xl font-bold mb-4">Add a new school</h2>
+    <form method="post" action="{{ url_for('create_school') }}" class="space-y-3" data-once>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label class="field">School name<input class="input" name="name" required placeholder="e.g. Lycée de Kigali"></label>
+      <div class="grid grid-cols-2 gap-3">
+        <label class="field">Short code<input class="input" name="code" required placeholder="LDK" maxlength="12"></label>
+        <label class="field">District<input class="input" name="district" placeholder="Nyarugenge"></label>
+      </div>
+      <p class="text-xs font-semibold text-ink-500 pt-2">School admin (temporary password)</p>
+      <div class="grid grid-cols-2 gap-3">
+        <label class="field">Admin full name<input class="input" name="admin_name" value="School Administrator"></label>
+        <label class="field">Admin username<input class="input" name="admin_username" value="admin"></label>
+      </div>
+      <label class="field">Admin temp password<input class="input" name="admin_password" value="Admin123"></label>
+      <p class="text-xs font-semibold text-ink-500 pt-2">School patron (temporary password)</p>
+      <div class="grid grid-cols-2 gap-3">
+        <label class="field">Patron full name<input class="input" name="patron_name" value="School Patron"></label>
+        <label class="field">Patron username<input class="input" name="patron_username" value="patron"></label>
+      </div>
+      <label class="field">Patron temp password<input class="input" name="patron_password" value="Patron123"></label>
+      <button class="btn-primary w-full" type="submit">Create school + accounts</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="font-display text-xl font-bold mb-4">How multi-school login works</h2>
+    <ul class="text-sm text-ink-700 space-y-2 list-disc pl-5">
+      <li>Parents, students, patrons and school admins <b>search their school</b> on the login page before entering credentials.</li>
+      <li>Usernames are unique <em>per school</em>, so two schools can both have an account named <code>admin</code>.</li>
+      <li>You (superadmin) log in with username <code>superadmin</code> and no school selected.</li>
+      <li>New school admins and patrons must change their temporary password on first login.</li>
+      <li>Each school admin then imports students/parents and runs the same EduWallet workflows.</li>
+    </ul>
+  </section>
+</div>
+
+<section class="card overflow-hidden !p-0">
+  <div class="px-6 py-4 border-b border-ink-100">
+    <h2 class="font-display text-xl font-bold">Registered schools</h2>
+  </div>
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead class="bg-ink-50 text-ink-500 text-left">
+        <tr>
+          <th class="px-4 py-3">Name</th>
+          <th class="px-4 py-3">Code</th>
+          <th class="px-4 py-3">District</th>
+          <th class="px-4 py-3">Students</th>
+          <th class="px-4 py-3">Parents</th>
+          <th class="px-4 py-3">Status</th>
+          <th class="px-4 py-3"></th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-ink-100">
+        {% for s in schools %}
+        <tr>
+          <td class="px-4 py-3 font-medium">{{ s.name }}</td>
+          <td class="px-4 py-3 font-mono text-xs">{{ s.code }}</td>
+          <td class="px-4 py-3">{{ s.district or '—' }}</td>
+          <td class="px-4 py-3">{{ s.students }}</td>
+          <td class="px-4 py-3">{{ s.parents }}</td>
+          <td class="px-4 py-3">
+            <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-semibold {{ 'bg-leaf/15 text-leaf' if s.active else 'bg-ink-100 text-ink-500' }}">
+              {{ 'Active' if s.active else 'Inactive' }}
+            </span>
+          </td>
+          <td class="px-4 py-3">
+            <form method="post" action="{{ url_for('toggle_school', sid=s.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button class="text-xs font-semibold text-sky">{{ 'Deactivate' if s.active else 'Activate' }}</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="px-4 py-10 text-center text-ink-400">No schools yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

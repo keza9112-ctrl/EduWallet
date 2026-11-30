@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Parent dashboard - EduWallet{% endblock %}
+{% block content %}
+<h1 class="font-display text-3xl font-extrabold">Hello, {{ current_user.full_name.split()[0] }}</h1>
+{% if not student %}
+  <div class="alert alert-warn mt-5">No student is linked to your account yet. Please contact the school administrator.</div>
+{% else %}
+  {% if kids|length > 1 %}
+  <div class="mt-4 flex flex-wrap gap-2" role="tablist">
+    {% for k in kids %}<a href="{{ url_for('dashboard', student=k.id) }}" class="rounded-full border px-4 py-1.5 text-sm font-semibold {{ 'bg-ink-900 text-white border-ink-900' if k.id==student.id else 'bg-white border-ink-200' }}">{{ k.full_name }}</a>{% endfor %}
+  </div>{% endif %}
+  <div class="mt-5 grid gap-6 lg:grid-cols-5">
+    <div class="wallet-hero lg:col-span-2">
+      <p class="text-sm text-white/70">Wallet balance</p>
+      <p class="mt-1 font-display text-4xl font-extrabold">{{ money(student.balance) }}</p>
+      <p class="mt-6 text-white/90">{{ student.full_name }}</p><p class="text-sm text-white/60">{{ student.student_code }}</p>
+    </div>
+    <section class="card lg:col-span-3">
+      <h2 class="font-display text-xl font-bold">Deposit with mobile money</h2>
+      <form method="post" action="{{ url_for('deposit') }}" class="mt-4 space-y-4" data-once>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="student_id" value="{{ student.id }}">
+        <fieldset><legend class="field">Pay with</legend>
+          <div class="mt-2 grid gap-3 sm:grid-cols-2">
+            <label class="provider"><input type="radio" name="provider" value="MTN" required {{ 'checked' if current_user.network=='MTN' }}><span class="box"><span class="dot" style="background:#FFCC00"></span>MTN Rwanda</span></label>
+            <label class="provider"><input type="radio" name="provider" value="AIRTEL" required {{ 'checked' if current_user.network=='AIRTEL' }}><span class="box"><span class="dot" style="background:#E40000"></span>Airtel Rwanda</span></label>
+          </div></fieldset>
+        <label class="field">Mobile money number
+          <input class="input" id="deposit-phone" name="phone" inputmode="tel" required value="{{ current_user.phone or '' }}"
+                 {% if current_user.network=='MTN' %}data-mtn="{{ current_user.phone }}"{% elif current_user.network=='AIRTEL' %}data-airtel="{{ current_user.phone }}"{% endif %}>
+          <span class="hint block">The number must belong to the wallet you picked (MTN: 078/079, Airtel: 072/073).</span></label>
+        <label class="field">Amount to pay (RWF)
+          <input class="input" id="deposit-amount" name="amount" inputmode="numeric" required placeholder="e.g. 10000" data-fee="{{ fee_pct|pct }}"></label>
+        <div class="flex flex-wrap gap-2">{% for q in (2000,5000,10000,20000) %}<button type="button" class="btn-ghost btn-sm" data-quick="{{ q }}">{{ '{:,}'.format(q) }}</button>{% endfor %}</div>
+        <div id="fee-preview" class="hidden rounded-xl bg-ink-50 p-4 text-sm">
+          <div class="flex justify-between"><span>You pay</span><b id="fp-gross"></b></div>
+          <div class="flex justify-between text-ink-500"><span>Service fee ({{ fee_pct|pct }}%)</span><span id="fp-fee"></span></div>
+          <div class="mt-1 flex justify-between border-t border-ink-100 pt-2 text-base"><span>{{ student.full_name.split()[0] }} receives</span><b id="fp-net" class="text-leaf"></b></div>
+        </div>
+        <label class="field">Note (optional)<input class="input" name="note" maxlength="200"></label>
+        <button class="btn-sun w-full sm:w-auto" type="submit">Pay and deposit</button>
+      </form>
+    </section>
+  </div>
+  <section class="card mt-6"><div class="mb-3 flex items-center justify-between"><h2 class="font-display text-xl font-bold">Recent activity</h2><a class="text-sm font-semibold text-sky hover:underline" href="{{ url_for('transactions') }}">View all</a></div>
+    {% set show_student = false %}{% include "_tx_table.html" %}</section>
+{% endif %}
+{% endblock %}

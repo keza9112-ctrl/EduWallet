@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Admin dashboard - EduWallet{% endblock %}
+{% block head %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>{% endblock %}
+{% block content %}
+<div class="flex flex-wrap items-center justify-between gap-3"><h1 class="font-display text-3xl font-extrabold">Admin dashboard</h1>
+  <div class="flex flex-wrap gap-2"><a class="btn-sun btn-sm" href="{{ url_for('import_list') }}">Import student list</a><a class="btn-ghost btn-sm" href="{{ url_for('users') }}">Manage users</a>
+  <a class="btn-ghost btn-sm" href="{{ url_for('messages') }}">Messages{% if s.unread_messages %} ({{ s.unread_messages }}){% endif %}</a></div></div>
+
+<div class="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+  <div class="kpi" style="background:#0A2540;color:#fff;border-color:#0A2540"><span style="color:#FAD201">Service fees earned</span><b>{{ money(s.fees_total) }}</b><span style="color:#ffffffb0">{{ money(s.fees_month) }} this month &middot; {{ money(s.fees_week) }} this week</span></div>
+  <div class="kpi"><span>Money held in wallets</span><b>{{ money(s.float) }}</b><span>{{ s.students }} students &middot; {{ s.parents }} parents</span></div>
+  <div class="kpi"><span>Deposits (7 days)</span><b>{{ money(s.dep_week) }}</b><span>{{ money(s.dep_today) }} today</span></div>
+  <div class="kpi"><span>Paid out (7 days)</span><b>{{ money(s.wd_week) }}</b><span>{{ s.pending }} request(s) waiting</span></div>
+</div>
+
+<div class="mt-5 grid gap-4 lg:grid-cols-3">
+  <section class="card lg:col-span-2"><h2 class="font-display text-xl font-bold">Last 14 days</h2><div class="relative mt-3 h-64"><canvas id="mainChart"></canvas></div></section>
+  <section class="card"><h2 class="font-display text-xl font-bold">What the numbers say</h2>
+    <ul class="mt-3 space-y-2 text-sm">
+      {% for kind, text in s.insights %}<li class="flex gap-2 rounded-xl p-2.5 {{ {'good':'bg-green-50 text-green-900','warn':'bg-amber-50 text-amber-900','info':'bg-sky-50 text-sky-900'}[kind] }}"><span aria-hidden="true">{{ {'good':'&#9650;','warn':'&#9888;','info':'&#8505;'}[kind]|safe }}</span><span>{{ text }}</span></li>
+      {% else %}<li class="text-ink-500">Insights appear once there is activity.</li>{% endfor %}
+    </ul>
+    {% if s.providers %}<h3 class="mt-5 text-sm font-semibold">Mobile wallet use</h3>
+      <div class="mt-2 space-y-2">{% set tot = s.providers|sum(attribute='total') or 1 %}{% for p in s.providers %}
+        <div><div class="flex justify-between text-xs"><span>{{ 'MTN Rwanda' if p.provider=='MTN' else 'Airtel Rwanda' }}</span><span>{{ money(p.total) }}</span></div>
+        <div class="h-2 overflow-hidden rounded-full bg-ink-100"><div class="h-full rounded-full" style="width:{{ (p.total/tot*100)|round }}%;background:{{ '#FFCC00' if p.provider=='MTN' else '#E40000' }}"></div></div></div>{% endfor %}</div>{% endif %}
+  </section>
+</div>
+
+<div class="mt-5 grid gap-4 lg:grid-cols-3">
+  <section class="card lg:col-span-2" id="backup">
+    <h2 class="font-display text-xl font-bold">Backup the whole system</h2>
+    <p class="mt-1 text-sm text-ink-500">Last backup: <b>{{ s.last_backup|dt if s.last_backup else 'never' }}</b>. Backups hold personal data, so store them somewhere private.</p>
+    <div class="mt-4 flex flex-wrap gap-2">
+      <form method="post" action="{{ url_for('backup', kind='db') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn-primary btn-sm">Download full backup (.db)</button></form>
+      <form method="post" action="{{ url_for('backup', kind='csv') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn-ghost btn-sm">Export all tables (CSV zip)</button></form>
+      <form method="post" action="{{ url_for('backup', kind='save') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn-ghost btn-sm">Save a copy on the server</button></form>
+    </div>
+    <p class="hint mt-3">To restore: stop the app, replace <code>eduwallet.db</code> with the backup file and start it again.</p>
+  </section>
+  <section class="card"><h2 class="font-display text-xl font-bold">Service fee</h2>
+    <p class="mt-1 text-sm text-ink-500">Charged on every deposit. The student receives the rest.</p>
+    <form method="post" action="{{ url_for('set_fee') }}" class="mt-3 flex items-end gap-2" data-once><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label class="field flex-1">Percent<input class="input" name="percent" value="{{ fee|pct }}" inputmode="decimal" required></label><button class="btn-primary">Save</button></form>
+  </section>
+</div>
+
+<section class="card mt-5"><div class="mb-3 flex items-center justify-between"><h2 class="font-display text-xl font-bold">Latest transactions</h2><a class="text-sm font-semibold text-sky hover:underline" href="{{ url_for('transactions') }}">View all</a></div>{% set transactions = recent %}{% include "_tx_table.html" %}</section>
+{% endblock %}
+{% block scripts %}
+<script>
+(function(){ if(!window.Chart) return; const s={{ series|tojson }};
+new Chart(document.getElementById('mainChart'),{data:{labels:s.labels,datasets:[
+ {type:'bar',label:'Deposits',data:s.deposits,backgroundColor:'#1AA064',borderRadius:4},
+ {type:'bar',label:'Withdrawals',data:s.withdrawals,backgroundColor:'#FAD201',borderRadius:4},
+ {type:'line',label:'Service fee',data:s.fees,borderColor:'#0A2540',backgroundColor:'#0A2540',tension:.3,pointRadius:3}]},
+ options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}},scales:{y:{beginAtZero:true,ticks:{callback:v=>v>=1000?v/1000+'k':v}}}}});})();
+</script>
+{% endblock %}

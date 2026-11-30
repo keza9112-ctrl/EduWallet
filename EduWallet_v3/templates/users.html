@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Users - EduWallet{% endblock %}
+{% block content %}
+<div class="flex flex-wrap items-center justify-between gap-3"><h1 class="font-display text-3xl font-extrabold">Users</h1><a class="btn-sun btn-sm" href="{{ url_for('import_list') }}">Import a full list</a></div>
+<div class="mt-5 grid gap-4 lg:grid-cols-2">
+  <details class="card" open><summary class="cursor-pointer font-display text-lg font-bold">Add one student with parent</summary>
+    <form method="post" class="mt-4 grid gap-3 sm:grid-cols-2" data-once><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="form" value="student">
+      <label class="field">Student full names<input class="input" name="student_name" required></label>
+      <label class="field">Student e-mail<input class="input" type="email" name="student_email"></label>
+      <label class="field">Parent full names<input class="input" name="parent_name" required></label>
+      <label class="field">Parent MTN/Airtel number<input class="input" name="parent_phone" inputmode="tel" required placeholder="0788123456"></label>
+      <div class="sm:col-span-2"><button class="btn-primary" type="submit">Create both accounts</button><span class="hint ml-2">Password = first name + 123</span></div></form></details>
+  <details class="card"><summary class="cursor-pointer font-display text-lg font-bold">Add staff (patron / admin)</summary>
+    <form method="post" class="mt-4 grid gap-3 sm:grid-cols-2" data-once><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="form" value="staff">
+      <label class="field">Full names<input class="input" name="full_name" required></label>
+      <label class="field">Role<select class="input" name="role"><option value="patron">Patron</option><option value="admin">Admin</option></select></label>
+      <label class="field sm:col-span-2">E-mail (optional)<input class="input" type="email" name="email"></label>
+      <div class="sm:col-span-2"><button class="btn-primary" type="submit">Create account</button></div></form></details>
+</div>
+<form method="get" class="mt-6 flex flex-wrap gap-2"><input class="input !mt-0 max-w-xs" name="q" value="{{ q }}" placeholder="Search name, username, phone, code">
+  <select class="input !mt-0 max-w-[10rem]" name="role" onchange="this.form.submit()"><option value="">All roles</option>{% for r in ('student','parent','patron','admin') %}<option value="{{ r }}" {{ 'selected' if r==role }}>{{ r|title }}</option>{% endfor %}</select><button class="btn-ghost btn-sm">Search</button></form>
+<div class="mt-3 flex flex-wrap items-end gap-3">
+  <form method="post" action="{{ url_for('delete_all_students') }}" class="flex flex-wrap items-end gap-2"
+        onsubmit="return confirm('This permanently deletes ALL students and their wallets in this school. Continue?');">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label class="field !mb-0">Confirm delete all students
+      <input class="input !mt-0" name="confirm" placeholder="Type DELETE ALL" required autocomplete="off">
+    </label>
+    <button class="btn-danger btn-sm" type="submit">Delete all students</button>
+  </form>
+</div>
+<section class="card mt-4 !p-3"><div class="overflow-x-auto"><table class="tbl">
+  <thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Contact</th><th>Linked to</th><th>Last login</th><th>Status</th><th></th></tr></thead><tbody>
+  {% for u in rows %}<tr>
+    <td>{{ u.full_name }}{% if u.student_code %}<br><span class="text-xs text-ink-500">{{ u.student_code }}</span>{% endif %}</td><td class="font-mono text-xs">{{ u.username }}</td><td>{{ u.role|title }}</td>
+    <td class="text-xs">{% if u.phone %}<span class="chip {{ 'chip-mtn' if u.network=='MTN' else 'chip-airtel' }}">{{ u.network }}</span> {{ u.phone }} {{ '&#10003;'|safe if u.phone_verified }}{% endif %}{% if u.email %}<br>{{ u.email }} {{ '&#10003;'|safe if u.email_verified }}{% endif %}</td>
+    <td class="text-xs">{{ u.parent_name or u.children or '-' }}</td><td class="whitespace-nowrap text-xs">{{ u.last_login_at|dt if u.last_login_at else 'Never' }}</td>
+    <td><span class="badge {{ 'b-completed' if u.active else 'b-rejected' }}">{{ 'Active' if u.active else 'Disabled' }}</span></td>
+    <td class="whitespace-nowrap text-right">
+      <form method="post" action="{{ url_for('reset_password', uid=u.id) }}" class="inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn-ghost btn-sm" onclick="return confirm('Reset this password to first name + 123?')">Reset password</button></form>
+      {% if u.id != current_user.id %}<form method="post" action="{{ url_for('toggle_user', uid=u.id) }}" class="inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn-ghost btn-sm">{{ 'Disable' if u.active else 'Enable' }}</button></form>{% endif %}
+      {% if u.role == 'student' %}<form method="post" action="{{ url_for('delete_student', uid=u.id) }}" class="inline" onsubmit="return confirm('Permanently delete {{ u.full_name }} and their wallet?');"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn-danger btn-sm" type="submit">Delete</button></form>{% endif %}</td></tr>
+  {% else %}<tr><td colspan="8" class="py-8 text-center text-ink-500">No users found.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

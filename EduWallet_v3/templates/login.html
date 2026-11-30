@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Login - EduWallet{% endblock %}
+{% block content %}
+<section class="mx-auto mt-6 w-full max-w-md">
+  <div class="card !p-7">
+    <h1 class="font-display text-3xl font-extrabold">Welcome back</h1>
+    <p class="mt-1 text-ink-500">Search your school, then sign in with your username and password.</p>
+    <form method="post" class="mt-6 space-y-4" data-once id="login-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="school_id" id="school_id" value="">
+
+      <label class="field">Your school
+        <input class="input" type="search" id="school-search" placeholder="Type school name or code…" autocomplete="off" list="school-list">
+        <datalist id="school-list">
+          {% for s in schools %}
+          <option value="{{ s.name }}" data-id="{{ s.id }}" data-code="{{ s.code }}">{{ s.code }}{% if s.district %} · {{ s.district }}{% endif %}</option>
+          {% endfor %}
+        </datalist>
+        <p class="hint mt-1" id="school-hint">Select your school from the list to avoid login errors.</p>
+      </label>
+
+      <label class="field">Username (your full name)
+        <input class="input" name="username" required autocomplete="username" autocapitalize="none">
+      </label>
+      <label class="field">Password
+        <input class="input" type="password" name="password" required autocomplete="current-password">
+      </label>
+      <button class="btn-primary w-full" type="submit">Login</button>
+    </form>
+    <p class="hint mt-4">First time? Password is your first name + 123. You will change it right after login.
+      Platform owner: use username <b>superadmin</b> without selecting a school.</p>
+  </div>
+</section>
+<script>
+(function(){
+  const search = document.getElementById('school-search');
+  const hidden = document.getElementById('school_id');
+  const list = document.getElementById('school-list');
+  const schools = {};
+  Array.from(list.options).forEach(o => { schools[o.value.toLowerCase()] = o.dataset.id; schools[o.dataset.code.toLowerCase()] = o.dataset.id; });
+  function resolve() {
+    const v = (search.value || '').trim().toLowerCase();
+    hidden.value = schools[v] || '';
+    // also match partial option text
+    if (!hidden.value) {
+      for (const o of list.options) {
+        if (o.value.toLowerCase() === v || o.dataset.code.toLowerCase() === v) { hidden.value = o.dataset.id; break; }
+      }
+    }
+  }
+  search.addEventListener('change', resolve);
+  search.addEventListener('blur', resolve);
+  document.getElementById('login-form').addEventListener('submit', resolve);
+})();
+</script>
+{% endblock %}
