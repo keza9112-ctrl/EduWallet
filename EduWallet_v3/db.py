@@ -479,27 +479,10 @@ def init_db():
     count_row = conn.execute("SELECT COUNT(*) AS c FROM users").fetchone()
     count = count_row["c"] if isinstance(count_row, dict) else count_row[0]
     if count == 0:
-        cur = conn.execute(
-            "INSERT INTO schools(name,code,district,created_at) VALUES(?,?,?,?)",
-            ("EduWallet School", "EWS", "Kigali", now()),
-        )
-        if USE_PG:
-            school_id = conn.execute("SELECT lastval() AS id").fetchone()["id"]
-        else:
-            school_id = cur.lastrowid
-
+        # Only platform owner — no demo school. Superadmin creates schools from the dashboard.
         conn.execute(
             """INSERT INTO users(full_name,username,password_hash,role,school_id,must_change_password,created_at)
                VALUES(?,?,?,?,NULL,0,?)""",
             ("EduWallet Founder", "superadmin", generate_password_hash("keza123"), "superadmin", now()),
         )
-        for name, username, pwd, role in [
-            ("School Administrator", "admin", "admin123", "admin"),
-            ("School Patron", "patron", "patron123", "patron"),
-        ]:
-            conn.execute(
-                """INSERT INTO users(full_name,username,password_hash,role,school_id,must_change_password,created_at)
-                   VALUES(?,?,?,?,?,0,?)""",
-                (name, username, generate_password_hash(pwd), role, school_id, now()),
-            )
     conn.close()
