@@ -30,7 +30,7 @@ app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax",
                   PERMANENT_SESSION_LIFETIME=timedelta(hours=8), MAX_CONTENT_LENGTH=5 * 1024 * 1024)
 app.teardown_appcontext(close_db)
 
-PUBLIC_ENDPOINTS = {"landing", "mission", "contact", "login", "login_otp", "forgot_password", "reset_password", "static"}
+PUBLIC_ENDPOINTS = {"landing", "mission", "contact", "login", "login_otp", "forgot_password", "password_reset", "static"}
 ONBOARDING_ENDPOINTS = {"change_password", "verify_contact", "logout", "static", "api_unseen", "api_seen"}
 REQUIRE_CONTACT_VERIFY = os.environ.get("EDUWALLET_REQUIRE_CONTACT_VERIFY", "1") == "1"
 MAX_FAILED, LOCK_MINUTES = 5, 10
@@ -326,7 +326,7 @@ def forgot_password():
         if sent:
             session["reset_uid"] = user["id"]
             session["reset_started"] = now()
-            return redirect(url_for("reset_password"))
+            return redirect(url_for("password_reset"))
     conn = db()
     schools = conn.execute(
         "SELECT id, name, code, district FROM schools WHERE active=1 ORDER BY name"
@@ -335,7 +335,7 @@ def forgot_password():
 
 
 @app.route("/reset-password", methods=["GET", "POST"])
-def reset_password():
+def password_reset():
     """Enter the OTP code and choose a new password."""
     uid = session.get("reset_uid")
     started = session.get("reset_started")
