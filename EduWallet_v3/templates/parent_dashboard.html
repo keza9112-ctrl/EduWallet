@@ -22,8 +22,8 @@
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="student_id" value="{{ student.id }}">
         <fieldset><legend class="field">Pay with</legend>
           <div class="mt-2 grid gap-3 sm:grid-cols-2">
-            <label class="provider"><input type="radio" name="provider" value="MTN" required {{ 'checked' if current_user.network=='MTN' }}><span class="box"><span class="dot" style="background:#FFCC00"></span>MTN Rwanda</span></label>
-            <label class="provider"><input type="radio" name="provider" value="AIRTEL" required {{ 'checked' if current_user.network=='AIRTEL' }}><span class="box"><span class="dot" style="background:#E40000"></span>Airtel Rwanda</span></label>
+            <label class="provider"><input type="radio" name="provider" value="MTN" required {{ 'checked' if current_user.network=='MTN' }}><span class="box"><img src="{{ url_for('static', filename='img/mtn.png') }}" alt="MTN" class="provider-logo"> MTN Rwanda</span></label>
+            <label class="provider"><input type="radio" name="provider" value="AIRTEL" required {{ 'checked' if current_user.network=='AIRTEL' }}><span class="box"><img src="{{ url_for('static', filename='img/airtel.png') }}" alt="Airtel" class="provider-logo"> Airtel Rwanda</span></label>
           </div></fieldset>
         <label class="field">Mobile money number
           <input class="input" id="deposit-phone" name="phone" inputmode="tel" required value="{{ current_user.phone or '' }}"
