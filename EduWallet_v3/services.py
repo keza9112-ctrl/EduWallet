@@ -194,7 +194,72 @@ def deliver(channel, destination, subject, text):
 
 
 def _send_sms_via_provider(destination, text):
-    raise NotImplementedError("Connect your SMS provider (e.g. Africa's Talking, Twilio, a Rwandan bulk-SMS gateway) here.")
+    """Send SMS via the configured provider. Currently supports Africa's Talking."""
+    provider = (os.environ.get("EDUWALLET_SMS_PROVIDER") or "console").strip().lower()
+    if provider in ("africas_talking", "africastalking", "at"):
+        return _send_sms_africas_talking(destination, text)
+    log.warning("Unknown SMS provider %r — SMS not sent", provider)
+    return False
+
+
+def _send_sms_africas_talking(destination, text):
+    """Send one SMS through Africa's Talking (sandbox or live)."""
+    import json
+    from urllib import request as urlrequest
+    from urllib.error import HTTPError, URLError
+
+    username = os.environ.get("EDUWALLET_AT_USERNAME", "").strip()
+    api_key = os.environ.get("EDUWALLET_AT_API_KEY", "").strip()
+    env = (os.environ.get("EDUWALLET_AT_ENV") or "sandbox").strip().lower()
+    sender_id = os.environ.get("EDUWALLET_AT_SENDER_ID", "").strip()  # optional shortcode / sender ID
+
+    if not username or not api_key:
+        log.error("Africa's Talking: EDUWALLET_AT_USERNAME or EDUWALLET_AT_API_KEY is missing")
+        return False
+
+    # Normalise Rwanda numbers to +250...
+    phone = re.sub(r"\D", "", destination or "")
+    if phone.startswith("0") and len(phone) == 10:
+        phone = "250" + phone[1:]
+    if not phone.startswith("+"):
+        phone = "+" + phone
+
+    if env == "sandbox":
+        url = "https://api.sandbox.africastalking.com/version1/messaging"
+    else:
+        url = "https://api.africastalking.com/version1/messaging"
+
+    data = {
+        "username": username,
+        "to": phone,
+        "message": text,
+    }
+    if sender_id:
+        data["from"] = sender_id
+
+    body = "&".join(f"{k}={urlrequest.quote(str(v))}" for k, v in data.items()).encode("utf-8")
+    req = urlrequest.Request(url, data=body, method="POST")
+    req.add_header("Accept", "application/json")
+    req.add_header("Content-Type", "application/x-www-form-urlencoded")
+    req.add_header("apiKey", api_key)
+
+    try:
+        with urlrequest.urlopen(req, timeout=15) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+        # Success shape: {"SMSMessageData": {"Recipients": [{"statusCode": 101, ...}]}}
+        recipients = (payload.get("SMSMessageData") or {}).get("Recipients") or []
+        if recipients and int(recipients[0].get("statusCode", 0)) in (100, 101, 102):
+            log.info("Africa's Talking SMS OK to %s", phone)
+            return True
+        log.warning("Africa's Talking unexpected response for %s: %s", phone, payload)
+        return False
+    except HTTPError as e:
+        err_body = e.read().decode("utf-8", errors="replace")
+        log.error("Africa's Talking HTTP %s: %s", e.code, err_body)
+        return False
+    except (URLError, Exception) as e:
+        log.exception("Africa's Talking request failed: %s", e)
+        return False
 
 
 def send_otp(conn, user, purpose, channel, destination):
@@ -256,7 +321,7 @@ def log_sms(conn, phone, body, purpose="", related_user_id=None):
     try:
         if os.environ.get("EDUWALLET_SMS_PROVIDER", "console") != "console":
             _send_sms_via_provider(phone, body)
-            conn.execute("UPDATE sms_log SET delivered=1 WHERE id=last_insert_rowid()")
+            conn.execute("UPDATE sms_log SET delivered=1 WHERE id=(SELECT MAX(id) FROM sms_log)")
         else:
             log.info("SMS to %s [%s]: %s", phone, purpose, body)
     except Exception as e:

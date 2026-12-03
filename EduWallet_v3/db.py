@@ -224,8 +224,10 @@ CREATE INDEX IF NOT EXISTS idx_tx_completed ON transactions(completed_at);
 CREATE TABLE IF NOT EXISTS notifications (
   id SERIAL PRIMARY KEY,
   user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  kind TEXT,
   title TEXT NOT NULL,
   body TEXT,
+  tx_id INTEGER,
   link TEXT,
   seen_at TEXT,
   created_at TEXT NOT NULL
@@ -256,6 +258,17 @@ CREATE TABLE IF NOT EXISTS audit_log (
   action TEXT NOT NULL,
   detail TEXT,
   created_at TEXT NOT NULL
+);
+
+
+CREATE TABLE IF NOT EXISTS sms_log (
+  id SERIAL PRIMARY KEY,
+  phone TEXT NOT NULL,
+  body TEXT,
+  purpose TEXT,
+  related_user_id INTEGER REFERENCES users(id),
+  created_at TEXT NOT NULL,
+  delivered INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS contact_messages (
@@ -349,8 +362,10 @@ CREATE INDEX IF NOT EXISTS idx_tx_completed ON transactions(completed_at);
 CREATE TABLE IF NOT EXISTS notifications (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  kind TEXT,
   title TEXT NOT NULL,
   body TEXT,
+  tx_id INTEGER,
   link TEXT,
   seen_at TEXT,
   created_at TEXT NOT NULL
@@ -381,6 +396,17 @@ CREATE TABLE IF NOT EXISTS audit_log (
   action TEXT NOT NULL,
   detail TEXT,
   created_at TEXT NOT NULL
+);
+
+
+CREATE TABLE IF NOT EXISTS sms_log (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  phone TEXT NOT NULL,
+  body TEXT,
+  purpose TEXT,
+  related_user_id INTEGER REFERENCES users(id),
+  created_at TEXT NOT NULL,
+  delivered INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS contact_messages (
@@ -432,6 +458,18 @@ def init_db():
     conn = connect()
     schema = PG_SCHEMA if USE_PG else SQLITE_SCHEMA
     conn.executescript(schema)
+
+    # Light migrations for existing Neon databases
+    if USE_PG:
+        for stmt in [
+            "ALTER TABLE notifications ADD COLUMN IF NOT EXISTS kind TEXT",
+            "ALTER TABLE notifications ADD COLUMN IF NOT EXISTS tx_id INTEGER",
+            "ALTER TABLE notifications ADD COLUMN IF NOT EXISTS link TEXT",
+        ]:
+            try:
+                conn.execute(stmt)
+            except Exception:
+                pass
 
     # Seed fee setting
     if get_setting(conn, "fee_percent") is None:
