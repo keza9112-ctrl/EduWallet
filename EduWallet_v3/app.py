@@ -987,17 +987,28 @@ def superadmin_dashboard():
         """SELECT s.*,
            (SELECT COUNT(*) FROM users u WHERE u.school_id=s.id AND u.role='student' AND u.active=1) AS students,
            (SELECT COUNT(*) FROM users u WHERE u.school_id=s.id AND u.role='parent' AND u.active=1) AS parents,
-           (SELECT COUNT(*) FROM users u WHERE u.school_id=s.id AND u.role='admin' AND u.active=1) AS admins
+           (SELECT COUNT(*) FROM users u WHERE u.school_id=s.id AND u.role='admin' AND u.active=1) AS admins,
+           (SELECT COUNT(*) FROM users u WHERE u.school_id=s.id AND u.role='patron' AND u.active=1) AS patrons
            FROM schools s ORDER BY s.name"""
+    ).fetchall()
+    patrons = conn.execute(
+        """SELECT u.id, u.full_name, u.username, u.email, u.phone, u.network,
+                  u.active, u.last_login_at, u.created_at,
+                  s.name AS school_name, s.code AS school_code
+           FROM users u
+           LEFT JOIN schools s ON s.id = u.school_id
+           WHERE u.role = 'patron'
+           ORDER BY s.name, u.full_name"""
     ).fetchall()
     totals = {
         "schools": len(schools),
         "users": conn.execute("SELECT COUNT(*) FROM users WHERE role!='superadmin'").fetchone()[0],
+        "patrons": len(patrons),
         "volume": conn.execute(
             "SELECT COALESCE(SUM(gross_amount),0) FROM transactions WHERE status='completed' AND kind='deposit'"
         ).fetchone()[0],
     }
-    return render_template("superadmin.html", schools=schools, totals=totals)
+    return render_template("superadmin.html", schools=schools, patrons=patrons, totals=totals)
 
 
 @app.route("/superadmin/schools", methods=["POST"])

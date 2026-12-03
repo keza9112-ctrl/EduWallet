@@ -1,6 +1,73 @@
 {% extends "base.html" %}
 {% from "_icons.html" import icon %}
-{% block title %}Platform Admin - EduWallet{% endblock %}
+{% block title %}Platform Admin - EduWallet
+<section class="card overflow-hidden !p-0 mt-8">
+  <div class="px-6 py-4 border-b border-ink-100 flex items-center justify-between">
+    <h2 class="font-display text-xl font-bold">All Patrons</h2>
+    <span class="text-sm text-ink-500">{{ totals.patrons }} total</span>
+  </div>
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead class="bg-ink-50 text-ink-500 text-left">
+        <tr>
+          <th class="px-4 py-3">Name</th>
+          <th class="px-4 py-3">Username</th>
+          <th class="px-4 py-3">School</th>
+          <th class="px-4 py-3">Phone</th>
+          <th class="px-4 py-3">Email</th>
+          <th class="px-4 py-3">Network</th>
+          <th class="px-4 py-3">Status</th>
+          <th class="px-4 py-3">Last login</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-ink-100">
+        {% for p in patrons %}
+        <tr>
+          <td class="px-4 py-3 font-medium">{{ p.full_name }}</td>
+          <td class="px-4 py-3 font-mono text-xs">{{ p.username }}</td>
+          <td class="px-4 py-3">
+            {% if p.school_name %}
+              {{ p.school_name }}
+              <span class="text-ink-400 text-xs">({{ p.school_code }})</span>
+            {% else %}
+              —
+            {% endif %}
+          </td>
+          <td class="px-4 py-3">
+            {% if p.phone %}
+              <a href="tel:{{ p.phone }}" class="text-sky font-medium">{{ p.phone }}</a>
+            {% else %}
+              <span class="text-ink-400">—</span>
+            {% endif %}
+          </td>
+          <td class="px-4 py-3">
+            {% if p.email %}
+              <a href="mailto:{{ p.email }}" class="text-sky font-medium">{{ p.email }}</a>
+            {% else %}
+              <span class="text-ink-400">—</span>
+            {% endif %}
+          </td>
+          <td class="px-4 py-3">{{ p.network or '—' }}</td>
+          <td class="px-4 py-3">
+            <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-semibold {{ 'bg-leaf/15 text-leaf' if p.active else 'bg-ink-100 text-ink-500' }}">
+              {{ 'Active' if p.active else 'Inactive' }}
+            </span>
+          </td>
+          <td class="px-4 py-3 text-ink-500 text-xs">
+            {{ p.last_login_at[0:16] if p.last_login_at else 'Never' }}
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="8" class="px-4 py-10 text-center text-ink-400">No patrons registered yet.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+{% endblock %}
 {% block content %}
 <div class="mb-8">
   <p class="text-sm font-semibold uppercase tracking-wide text-sky">Platform owner</p>
@@ -65,6 +132,7 @@
           <th class="px-4 py-3">District</th>
           <th class="px-4 py-3">Students</th>
           <th class="px-4 py-3">Parents</th>
+          <th class="px-4 py-3">Patrons</th>
           <th class="px-4 py-3">Status</th>
           <th class="px-4 py-3"></th>
         </tr>
@@ -77,6 +145,7 @@
           <td class="px-4 py-3">{{ s.district or '—' }}</td>
           <td class="px-4 py-3">{{ s.students }}</td>
           <td class="px-4 py-3">{{ s.parents }}</td>
+          <td class="px-4 py-3">{{ s.patrons }}</td>
           <td class="px-4 py-3">
             <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-semibold {{ 'bg-leaf/15 text-leaf' if s.active else 'bg-ink-100 text-ink-500' }}">
               {{ 'Active' if s.active else 'Inactive' }}
@@ -90,7 +159,7 @@
           </td>
         </tr>
         {% else %}
-        <tr><td colspan="7" class="px-4 py-10 text-center text-ink-400">No schools yet.</td></tr>
+        <tr><td colspan="8" class="px-4 py-10 text-center text-ink-400">No schools yet.</td></tr>
         {% endfor %}
       </tbody>
     </table>
