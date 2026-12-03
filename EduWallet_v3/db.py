@@ -75,9 +75,12 @@ class CompatCursor:
             self.lastrowid = cur.lastrowid
         elif USE_PG and sql and sql.strip().upper().startswith("INSERT"):
             try:
-                row = conn.execute("SELECT lastval() AS id").fetchone()
-                if row:
-                    self.lastrowid = row["id"]
+                # Use raw connection to avoid recursion
+                with self._conn._raw.cursor() as c:
+                    c.execute("SELECT lastval()")
+                    row = c.fetchone()
+                    if row:
+                        self.lastrowid = row[0]
             except Exception:
                 pass
 
@@ -98,8 +101,14 @@ class CompatCursor:
 
 def connect(path=None):
     if USE_PG:
-        # Neon requires SSL
-        conn = psycopg.connect(DATABASE_URL, row_factory=dict_row, autocommit=True)
+        # Clean connection string for compatibility
+        url = DATABASE_URL
+        # Remove channel_binding if present (can cause issues with some clients)
+        if "channel_binding=" in url:
+            import re
+            url = re.sub(r'[&?]channel_binding=[^&]*', '', url)
+            url = url.replace('?&', '?').rstrip('?&')
+        conn = psycopg.connect(url, row_factory=dict_row, autocommit=True)
         return CompatConnection(conn)
     else:
         conn = sqlite3.connect(path or DB_PATH, isolation_level=None)

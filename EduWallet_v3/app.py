@@ -1137,7 +1137,11 @@ app.register_error_handler(403, lambda e: _err(403, "You do not have permission 
 app.register_error_handler(404, lambda e: _err(404, "We could not find the page you were looking for."))
 app.register_error_handler(413, lambda e: _err(413, "That file is too large (maximum 5 MB)."))
 
-init_db()
+try:
+    init_db()
+except Exception as e:
+    import logging
+    logging.getLogger("eduwallet").exception("init_db failed: %s", e)
 
 if __name__ == "__main__":
     app.run(debug=os.environ.get("EDUWALLET_DEBUG", "0") == "1", host=os.environ.get("EDUWALLET_HOST", "127.0.0.1"), port=5000)
