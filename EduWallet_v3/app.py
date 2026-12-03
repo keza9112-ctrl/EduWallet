@@ -30,7 +30,7 @@ app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax",
                   PERMANENT_SESSION_LIFETIME=timedelta(hours=8), MAX_CONTENT_LENGTH=5 * 1024 * 1024)
 app.teardown_appcontext(close_db)
 
-PUBLIC_ENDPOINTS = {"landing", "mission", "contact", "login", "login_otp", "static"}
+PUBLIC_ENDPOINTS = {"landing", "mission", "contact", "login", "login_otp", "forgot_password", "reset_password", "static"}
 ONBOARDING_ENDPOINTS = {"change_password", "verify_contact", "logout", "static", "api_unseen", "api_seen"}
 REQUIRE_CONTACT_VERIFY = os.environ.get("EDUWALLET_REQUIRE_CONTACT_VERIFY", "1") == "1"
 MAX_FAILED, LOCK_MINUTES = 5, 10
@@ -281,6 +281,123 @@ def login_otp():
                 return complete_login(user)
             flash(msg, "error")
     return render_template("otp.html", destination=sv.mask_phone(dest) if channel == "sms" else sv.mask_email(dest), channel=channel)
+
+
+
+@app.route("/forgot-password", methods=["GET", "POST"])
+def forgot_password():
+    """Request a password-reset code by email (or phone for parents)."""
+    if current_user():
+        return redirect(url_for("dashboard"))
+    if request.method == "POST":
+        username = sv.norm_username(request.form.get("username", ""))
+        school_id = request.form.get("school_id", type=int)
+        conn = db()
+        if school_id:
+            user = conn.execute(
+                "SELECT * FROM users WHERE username=? AND school_id=? AND active=1",
+                (username, school_id),
+            ).fetchone()
+        else:
+            user = conn.execute(
+                "SELECT * FROM users WHERE username=? AND school_id IS NULL AND role='superadmin' AND active=1",
+                (username,),
+            ).fetchone()
+        if not user:
+            # Don't reveal whether the account exists
+            flash("If that account exists, a reset code has been sent.", "info")
+            return redirect(url_for("forgot_password"))
+
+        # Prefer email, fall back to phone for parents
+        channel, dest = None, None
+        if user["email"]:
+            channel, dest = "email", user["email"]
+        elif user["role"] == "parent" and user["phone"]:
+            channel, dest = "sms", user["phone"]
+
+        if not channel:
+            flash("This account has no email or phone on file. Contact your school admin.", "error")
+            return redirect(url_for("forgot_password"))
+
+        sent, msg, dev = sv.send_otp(conn, user, "reset", channel, dest)
+        flash(msg, "info" if sent else "error")
+        if dev:
+            flash(f"DEV code: {dev}", "devcode")
+        if sent:
+            session["reset_uid"] = user["id"]
+            session["reset_started"] = now()
+            return redirect(url_for("reset_password"))
+    conn = db()
+    schools = conn.execute(
+        "SELECT id, name, code, district FROM schools WHERE active=1 ORDER BY name"
+    ).fetchall()
+    return render_template("forgot_password.html", schools=schools)
+
+
+@app.route("/reset-password", methods=["GET", "POST"])
+def reset_password():
+    """Enter the OTP code and choose a new password."""
+    uid = session.get("reset_uid")
+    started = session.get("reset_started")
+    if not uid or not started:
+        flash("Start the password reset from the login page.", "error")
+        return redirect(url_for("forgot_password"))
+    # Expire the reset session after 15 minutes
+    if started < (datetime.strptime(now(), "%Y-%m-%d %H:%M:%S") - timedelta(minutes=15)).strftime("%Y-%m-%d %H:%M:%S"):
+        session.pop("reset_uid", None)
+        session.pop("reset_started", None)
+        flash("The reset session expired. Please request a new code.", "error")
+        return redirect(url_for("forgot_password"))
+
+    conn = db()
+    user = conn.execute("SELECT * FROM users WHERE id=? AND active=1", (uid,)).fetchone()
+    if not user:
+        session.pop("reset_uid", None)
+        return redirect(url_for("forgot_password"))
+
+    channel, dest, _ = channel_for(user)
+    # Prefer the channel we actually have contact info for
+    if user["email"]:
+        channel, dest = "email", user["email"]
+    elif user["role"] == "parent" and user["phone"]:
+        channel, dest = "sms", user["phone"]
+
+    if request.method == "POST":
+        action = request.form.get("action")
+        if action == "resend":
+            sent, msg, dev = sv.send_otp(conn, user, "reset", channel, dest)
+            flash(msg, "info" if sent else "error")
+            if dev:
+                flash(f"DEV code: {dev}", "devcode")
+        else:
+            code = request.form.get("code", "")
+            new = request.form.get("new_password", "")
+            confirm = request.form.get("confirm_password", "")
+            good, msg, _d = sv.verify_otp(conn, uid, "reset", code)
+            if not good:
+                flash(msg, "error")
+            elif new != confirm:
+                flash("The new passwords do not match.", "error")
+            else:
+                err = sv.validate_new_password(new, user["full_name"])
+                if err:
+                    flash(err, "error")
+                else:
+                    conn.execute(
+                        "UPDATE users SET password_hash=?, must_change_password=0, failed_attempts=0, locked_until=NULL WHERE id=?",
+                        (generate_password_hash(new), uid),
+                    )
+                    audit(conn, uid, "password_reset_self")
+                    session.pop("reset_uid", None)
+                    session.pop("reset_started", None)
+                    ok("Password updated", "You can now log in with your new password.")
+                    return redirect(url_for("login"))
+
+    return render_template(
+        "reset_password.html",
+        destination=sv.mask_phone(dest) if channel == "sms" else sv.mask_email(dest),
+        channel=channel,
+    )
 
 
 @app.route("/logout", methods=["POST"])
