@@ -1049,7 +1049,10 @@ def create_school():
             f"{name} is ready. Admin login: {admin_user} / {admin_pass} · Patron: {patron_user} / {patron_pass}. "
             "They must change these passwords on first login.",
         )
-    except sqlite3.IntegrityError:
+    except Exception as _e:
+        if 'unique' not in str(_e).lower() and 'duplicate' not in str(_e).lower() and 'IntegrityError' not in type(_e).__name__:
+            raise
+        # unique violation
         flash("A school with that name or code already exists, or those usernames are taken for another school.", "error")
     return redirect(url_for("superadmin_dashboard"))
 
