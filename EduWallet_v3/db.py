@@ -42,8 +42,10 @@ class CompatConnection:
 
     def execute(self, sql, params=None):
         sql = _convert_placeholders(sql)
-        # Handle SQLite-style INSERT OR IGNORE / ON CONFLICT that already exist
         if USE_PG:
+            sql_stripped = sql.strip().upper()
+            if sql_stripped.startswith("INSERT") and "RETURNING" not in sql_stripped:
+                sql = sql.rstrip().rstrip(";") + " RETURNING id"
             cur = self._raw.execute(sql, params or ())
             return CompatCursor(cur, self, sql)
         else:
@@ -73,14 +75,11 @@ class CompatCursor:
         self.lastrowid = None
         if not USE_PG and hasattr(cur, "lastrowid"):
             self.lastrowid = cur.lastrowid
-        elif USE_PG and sql and sql.strip().upper().startswith("INSERT"):
+        elif USE_PG and sql and "RETURNING" in (sql or "").upper():
             try:
-                # Use raw connection to avoid recursion
-                with self._conn._raw.cursor() as c:
-                    c.execute("SELECT lastval()")
-                    row = c.fetchone()
-                    if row:
-                        self.lastrowid = row[0]
+                row = cur.fetchone()
+                if row:
+                    self.lastrowid = row["id"] if isinstance(row, dict) else row[0]
             except Exception:
                 pass
 

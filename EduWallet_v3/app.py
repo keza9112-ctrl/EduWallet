@@ -1060,6 +1060,33 @@ def create_school():
     return redirect(url_for("superadmin_dashboard"))
 
 
+
+@app.route("/superadmin/schools/<int:sid>")
+@roles_required("superadmin")
+def school_detail(sid):
+    """View one school with its admin, patron and basic stats."""
+    conn = db()
+    school = conn.execute("SELECT * FROM schools WHERE id=?", (sid,)).fetchone()
+    if not school:
+        flash("School not found.", "error")
+        return redirect(url_for("superadmin_dashboard"))
+    staff = conn.execute(
+        """SELECT id, full_name, username, role, email, phone, network, active,
+                  last_login_at, created_at, must_change_password
+           FROM users
+           WHERE school_id=? AND role IN ('admin','patron')
+           ORDER BY role, full_name""",
+        (sid,),
+    ).fetchall()
+    stats = {
+        "students": conn.execute("SELECT COUNT(*) AS c FROM users WHERE school_id=? AND role='student' AND active=1", (sid,)).fetchone()["c"],
+        "parents": conn.execute("SELECT COUNT(*) AS c FROM users WHERE school_id=? AND role='parent' AND active=1", (sid,)).fetchone()["c"],
+        "patrons": conn.execute("SELECT COUNT(*) AS c FROM users WHERE school_id=? AND role='patron' AND active=1", (sid,)).fetchone()["c"],
+        "admins": conn.execute("SELECT COUNT(*) AS c FROM users WHERE school_id=? AND role='admin' AND active=1", (sid,)).fetchone()["c"],
+    }
+    return render_template("school_detail.html", school=school, staff=staff, stats=stats)
+
+
 @app.route("/superadmin/schools/<int:sid>/toggle", methods=["POST"])
 @roles_required("superadmin")
 def toggle_school(sid):

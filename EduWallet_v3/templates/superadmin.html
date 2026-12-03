@@ -140,7 +140,9 @@
       <tbody class="divide-y divide-ink-100">
         {% for s in schools %}
         <tr>
-          <td class="px-4 py-3 font-medium">{{ s.name }}</td>
+          <td class="px-4 py-3 font-medium">
+            <a href="{{ url_for('school_detail', sid=s.id) }}" class="text-sky hover:underline">{{ s.name }}</a>
+          </td>
           <td class="px-4 py-3 font-mono text-xs">{{ s.code }}</td>
           <td class="px-4 py-3">{{ s.district or '—' }}</td>
           <td class="px-4 py-3">{{ s.students }}</td>
