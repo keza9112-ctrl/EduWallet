@@ -455,7 +455,13 @@ def _days_back(n):
 
 
 def _sum(conn, sql, *args):
-    return conn.execute(sql, args).fetchone()[0] or 0
+    # Works with both tuple rows (SQLite) and dict rows (Postgres)
+    row = conn.execute(sql, args).fetchone()
+    if row is None:
+        return 0
+    if isinstance(row, dict):
+        return next(iter(row.values())) or 0
+    return row[0] or 0
 
 
 def daily_series(conn, days):

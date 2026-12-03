@@ -65,7 +65,8 @@ def inject():
     user = current_user()
     unread = 0
     if user:
-        unread = db().execute("SELECT COUNT(*) FROM notifications WHERE user_id=? AND seen_at IS NULL", (user["id"],)).fetchone()[0]
+        row = db().execute("SELECT COUNT(*) AS c FROM notifications WHERE user_id=? AND seen_at IS NULL", (user["id"],)).fetchone()
+        unread = row["c"] if row else 0
     return {"now_year": now()[:4], "current_user": user, "money": sv.money, "csrf_token": csrf_token, "unread_count": unread,
             "app_shell": bool(user) and request.endpoint not in PUBLIC_ENDPOINTS,
             "fee_pct": sv.fee_percent(db()) if user else None, "mask_phone": sv.mask_phone, "mask_email": sv.mask_email}
@@ -563,7 +564,8 @@ def dashboard():
         return render_template("parent_dashboard.html", kids=kids, student=student, transactions=txs)
     if role == "student":
         balance = conn.execute("SELECT balance FROM wallets WHERE user_id=?", (user["id"],)).fetchone()["balance"]
-        reserved = conn.execute("SELECT COALESCE(SUM(gross_amount),0) FROM transactions WHERE wallet_user_id=? AND kind='withdrawal' AND status='pending'", (user["id"],)).fetchone()[0]
+        r = conn.execute("SELECT COALESCE(SUM(gross_amount),0) AS s FROM transactions WHERE wallet_user_id=? AND kind='withdrawal' AND status='pending'", (user["id"],)).fetchone()
+        reserved = r["s"] if r else 0
         info = conn.execute("SELECT s.student_code, p.full_name parent_name FROM students s LEFT JOIN users p ON p.id=s.parent_id WHERE s.user_id=?", (user["id"],)).fetchone()
         txs = conn.execute(TX_SELECT + " WHERE t.wallet_user_id=? ORDER BY t.id DESC LIMIT 8", (user["id"],)).fetchall()
         return render_template("student_dashboard.html", balance=balance, reserved=reserved, info=info, transactions=txs)
@@ -668,7 +670,8 @@ def request_withdrawal():
         return redirect(url_for("dashboard"))
     with tx(conn):
         balance = conn.execute("SELECT balance FROM wallets WHERE user_id=?", (user["id"],)).fetchone()["balance"]
-        reserved = conn.execute("SELECT COALESCE(SUM(gross_amount),0) FROM transactions WHERE wallet_user_id=? AND kind='withdrawal' AND status='pending'", (user["id"],)).fetchone()[0]
+        r = conn.execute("SELECT COALESCE(SUM(gross_amount),0) AS s FROM transactions WHERE wallet_user_id=? AND kind='withdrawal' AND status='pending'", (user["id"],)).fetchone()
+        reserved = r["s"] if r else 0
         if amount > balance - reserved:
             flash(f"You can request at most {sv.money(max(balance - reserved, 0))} (other pending requests are reserved).", "error")
             return redirect(url_for("dashboard"))
@@ -1002,11 +1005,11 @@ def superadmin_dashboard():
     ).fetchall()
     totals = {
         "schools": len(schools),
-        "users": conn.execute("SELECT COUNT(*) FROM users WHERE role!='superadmin'").fetchone()[0],
+        "users": conn.execute("SELECT COUNT(*) AS c FROM users WHERE role!='superadmin'").fetchone()["c"],
         "patrons": len(patrons),
         "volume": conn.execute(
-            "SELECT COALESCE(SUM(gross_amount),0) FROM transactions WHERE status='completed' AND kind='deposit'"
-        ).fetchone()[0],
+            "SELECT COALESCE(SUM(gross_amount),0) AS s FROM transactions WHERE status='completed' AND kind='deposit'"
+        ).fetchone()["s"],
     }
     return render_template("superadmin.html", schools=schools, patrons=patrons, totals=totals)
 
