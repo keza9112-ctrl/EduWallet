@@ -649,12 +649,14 @@ def patron_week(conn):
                SUM(CASE WHEN t.kind='withdrawal' THEN t.net_amount ELSE 0 END) withdrawn
         FROM transactions t JOIN users u ON u.id=t.wallet_user_id JOIN students s ON s.user_id=u.id
         WHERE {wt}
-        GROUP BY t.wallet_user_id ORDER BY n DESC, volume DESC LIMIT 5""", (start,))]
+        GROUP BY t.wallet_user_id, u.full_name, s.student_code
+        ORDER BY n DESC, volume DESC LIMIT 5""", (start,))]
     w["top_parents"] = [dict(r) for r in conn.execute(f"""
         SELECT u.full_name, u.network, COUNT(*) n, SUM(t.gross_amount) total
         FROM transactions t JOIN users u ON u.id=t.actor_user_id
         WHERE t.kind='deposit' AND {wt}
-        GROUP BY t.actor_user_id ORDER BY n DESC, total DESC LIMIT 5""", (start,))]
+        GROUP BY t.actor_user_id, u.full_name, u.network
+        ORDER BY n DESC, total DESC LIMIT 5""", (start,))]
     series = daily_series(conn, 7)
     w["series"] = series
     if any(series["deposits"]) or any(series["withdrawals"]):
