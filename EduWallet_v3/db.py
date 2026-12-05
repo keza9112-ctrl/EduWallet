@@ -27,10 +27,13 @@ def now():
 
 
 def _convert_placeholders(sql):
-    """Convert SQLite-style ? placeholders to psycopg %s."""
+    """Convert SQLite-style ? placeholders to psycopg %s.
+    Also escape literal % (e.g. LIKE 'backup%') so psycopg does not treat them as placeholders.
+    """
     if not USE_PG:
         return sql
-    # Simple replacement — safe because we control all queries
+    # Escape existing % first, then convert ?
+    sql = sql.replace("%", "%%")
     return sql.replace("?", "%s")
 
 
