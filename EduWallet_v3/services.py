@@ -420,8 +420,17 @@ def template_csv():
 
 
 def _next_student_code(conn):
-    row = conn.execute("SELECT MAX(CAST(SUBSTR(student_code,5) AS INTEGER)) FROM students WHERE student_code LIKE 'STU-%'").fetchone()
-    return f"STU-{(row[0] or 0) + 1:04d}"
+    rows = conn.execute(
+        "SELECT student_code FROM students WHERE student_code LIKE 'STU-%'"
+    ).fetchall()
+    max_n = 0
+    for r in rows:
+        code = r["student_code"] if isinstance(r, dict) else r[0]
+        try:
+            max_n = max(max_n, int(str(code).replace("STU-", "")))
+        except (TypeError, ValueError):
+            pass
+    return f"STU-{max_n + 1:04d}"
 
 
 def create_student_with_parent(conn, *, student_name, parent_name, parent_phone, student_email=None,
@@ -460,7 +469,14 @@ def create_student_with_parent(conn, *, student_name, parent_name, parent_phone,
             (parent_name, make_username(conn, parent_name, school_id), generate_password_hash(default_password(parent_name)),
              school_id, phone, detect_network(phone), now()),
         )
-        parent = conn.execute("SELECT * FROM users WHERE id=?", (cur.lastrowid,)).fetchone()
+        pid = cur.lastrowid
+        if not pid:
+            parent = conn.execute(
+                "SELECT * FROM users WHERE role='parent' AND phone=? AND school_id=? ORDER BY id DESC LIMIT 1",
+                (phone, school_id),
+            ).fetchone()
+        else:
+            parent = conn.execute("SELECT * FROM users WHERE id=?", (pid,)).fetchone()
         parent_created = True
     dup = conn.execute(
         """SELECT 1 FROM users u JOIN students s ON s.user_id=u.id
@@ -479,6 +495,14 @@ def create_student_with_parent(conn, *, student_name, parent_name, parent_phone,
          school_id, email, now()),
     )
     sid = cur.lastrowid
+    if not sid:
+        row = conn.execute(
+            "SELECT id FROM users WHERE role='student' AND lower(full_name)=lower(?) AND school_id=? ORDER BY id DESC LIMIT 1",
+            (student_name, school_id),
+        ).fetchone()
+        sid = row["id"] if row else None
+    if not sid:
+        raise ValueError("Could not create student account. Please try again.")
     conn.execute("INSERT INTO students(user_id,student_code,parent_id) VALUES(?,?,?)", (sid, code, parent["id"]))
     conn.execute("INSERT INTO wallets(user_id,balance) VALUES(?,0)", (sid,))
     student = conn.execute("SELECT * FROM users WHERE id=?", (sid,)).fetchone()
@@ -533,8 +557,8 @@ def daily_series(conn, days):
     labels = _days_back(days)
     start = labels[0]
     dep, wd, fee = ({d: 0 for d in labels} for _ in range(3))
-    for r in conn.execute("""SELECT substr(completed_at,1,10) d, kind, SUM(gross_amount) gross, SUM(net_amount) net, SUM(fee_amount) fee
-                             FROM transactions WHERE status='completed' AND substr(completed_at,1,10)>=? GROUP BY d, kind""", (start,)):
+    for r in conn.execute("""SELECT LEFT(completed_at,10) d, kind, SUM(gross_amount) gross, SUM(net_amount) net, SUM(fee_amount) fee
+                             FROM transactions WHERE status='completed' AND LEFT(completed_at,10)>=? GROUP BY d, kind""", (start,)):
         if r["kind"] == "deposit":
             dep[r["d"]], fee[r["d"]] = r["gross"], r["fee"]
         else:
@@ -561,16 +585,16 @@ def admin_stats(conn):
         "float": _sum(conn, "SELECT COALESCE(SUM(balance),0) FROM wallets"),
         "pending": _sum(conn, "SELECT COUNT(*) FROM transactions WHERE status='pending'"),
         "fees_total": _sum(conn, "SELECT COALESCE(SUM(fee_amount),0) FROM transactions WHERE status='completed'"),
-        "fees_month": _sum(conn, "SELECT COALESCE(SUM(fee_amount),0) FROM transactions WHERE status='completed' AND substr(completed_at,1,7)=?", month),
-        "fees_week": _sum(conn, "SELECT COALESCE(SUM(fee_amount),0) FROM transactions WHERE status='completed' AND substr(completed_at,1,10)>=?", wk),
-        "dep_today": _sum(conn, "SELECT COALESCE(SUM(gross_amount),0) FROM transactions WHERE kind='deposit' AND status='completed' AND substr(completed_at,1,10)=?", today),
-        "dep_week": _sum(conn, "SELECT COALESCE(SUM(gross_amount),0) FROM transactions WHERE kind='deposit' AND status='completed' AND substr(completed_at,1,10)>=?", wk),
-        "wd_week": _sum(conn, "SELECT COALESCE(SUM(net_amount),0) FROM transactions WHERE kind='withdrawal' AND status='completed' AND substr(completed_at,1,10)>=?", wk),
+        "fees_month": _sum(conn, "SELECT COALESCE(SUM(fee_amount),0) FROM transactions WHERE status='completed' AND LEFT(completed_at,7)=?", month),
+        "fees_week": _sum(conn, "SELECT COALESCE(SUM(fee_amount),0) FROM transactions WHERE status='completed' AND LEFT(completed_at,10)>=?", wk),
+        "dep_today": _sum(conn, "SELECT COALESCE(SUM(gross_amount),0) FROM transactions WHERE kind='deposit' AND status='completed' AND LEFT(completed_at,10)=?", today),
+        "dep_week": _sum(conn, "SELECT COALESCE(SUM(gross_amount),0) FROM transactions WHERE kind='deposit' AND status='completed' AND LEFT(completed_at,10)>=?", wk),
+        "wd_week": _sum(conn, "SELECT COALESCE(SUM(net_amount),0) FROM transactions WHERE kind='withdrawal' AND status='completed' AND LEFT(completed_at,10)>=?", wk),
         "never_logged_in": _sum(conn, "SELECT COUNT(*) FROM users WHERE role IN ('student','parent') AND last_login_at IS NULL AND active=1"),
         "unread_messages": _sum(conn, "SELECT COUNT(*) FROM contact_messages WHERE handled=0"),
     }
     prev_dep = _sum(conn, """SELECT COALESCE(SUM(gross_amount),0) FROM transactions WHERE kind='deposit' AND status='completed'
-                             AND substr(completed_at,1,10)>=? AND substr(completed_at,1,10)<?""", prev_wk, wk)
+                             AND LEFT(completed_at,10)>=? AND LEFT(completed_at,10)<?""", prev_wk, wk)
     providers = [dict(r) for r in conn.execute("""SELECT provider, COUNT(*) n, SUM(gross_amount) total FROM transactions
                  WHERE kind='deposit' AND status='completed' AND provider IS NOT NULL GROUP BY provider""")]
     last_backup = conn.execute("SELECT created_at FROM audit_log WHERE action LIKE 'backup%' ORDER BY id DESC LIMIT 1").fetchone()
@@ -606,15 +630,15 @@ def admin_stats(conn):
 
 def patron_week(conn):
     start = _days_back(7)[0]
-    where = "status='completed' AND substr(completed_at,1,10)>=?"
-    wt = "t.status='completed' AND substr(t.completed_at,1,10)>=?"
+    where = "status='completed' AND LEFT(completed_at,10)>=?"
+    wt = "t.status='completed' AND LEFT(t.completed_at,10)>=?"
     w = {
         "deposit_count": _sum(conn, f"SELECT COUNT(*) FROM transactions WHERE kind='deposit' AND {where}", start),
         "deposit_total": _sum(conn, f"SELECT COALESCE(SUM(gross_amount),0) FROM transactions WHERE kind='deposit' AND {where}", start),
         "deposit_net": _sum(conn, f"SELECT COALESCE(SUM(net_amount),0) FROM transactions WHERE kind='deposit' AND {where}", start),
         "withdrawal_count": _sum(conn, f"SELECT COUNT(*) FROM transactions WHERE kind='withdrawal' AND {where}", start),
         "withdrawal_total": _sum(conn, f"SELECT COALESCE(SUM(net_amount),0) FROM transactions WHERE kind='withdrawal' AND {where}", start),
-        "rejected": _sum(conn, "SELECT COUNT(*) FROM transactions WHERE status='rejected' AND substr(reviewed_at,1,10)>=?", start),
+        "rejected": _sum(conn, "SELECT COUNT(*) FROM transactions WHERE status='rejected' AND LEFT(reviewed_at,10)>=?", start),
         "active_students": _sum(conn, f"SELECT COUNT(DISTINCT wallet_user_id) FROM transactions WHERE {where}", start),
         "active_parents": _sum(conn, f"SELECT COUNT(DISTINCT actor_user_id) FROM transactions WHERE kind='deposit' AND {where}", start),
     }
