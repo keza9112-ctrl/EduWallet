@@ -47,7 +47,17 @@ class CompatConnection:
         sql = _convert_placeholders(sql)
         if USE_PG:
             sql_stripped = sql.strip().upper()
-            if sql_stripped.startswith("INSERT") and "RETURNING" not in sql_stripped:
+            # Only tables with a serial "id" primary key support RETURNING id
+            tables_with_id = (
+                "INTO SCHOOLS", "INTO USERS", "INTO TRANSACTIONS",
+                "INTO NOTIFICATIONS", "INTO OTP_CODES", "INTO AUDIT_LOG",
+                "INTO CONTACT_MESSAGES", "INTO SMS_LOG",
+            )
+            if (
+                sql_stripped.startswith("INSERT")
+                and "RETURNING" not in sql_stripped
+                and any(t in sql_stripped for t in tables_with_id)
+            ):
                 sql = sql.rstrip().rstrip(";") + " RETURNING id"
             cur = self._raw.execute(sql, params or ())
             return CompatCursor(cur, self, sql)
