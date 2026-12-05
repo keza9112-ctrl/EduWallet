@@ -595,7 +595,7 @@ def admin_stats(conn):
     }
     prev_dep = _sum(conn, """SELECT COALESCE(SUM(gross_amount),0) FROM transactions WHERE kind='deposit' AND status='completed'
                              AND LEFT(completed_at,10)>=? AND LEFT(completed_at,10)<?""", prev_wk, wk)
-    providers = [dict(r) for r in conn.execute("""SELECT provider, COUNT(*) n, SUM(gross_amount) total FROM transactions
+    providers = [_as_dict(r) for r in conn.execute("""SELECT provider, COUNT(*) n, SUM(gross_amount) total FROM transactions
                  WHERE kind='deposit' AND status='completed' AND provider IS NOT NULL GROUP BY provider""")]
     last_backup = conn.execute("SELECT created_at FROM audit_log WHERE action LIKE 'backup%' ORDER BY id DESC LIMIT 1").fetchone()
     s["last_backup"] = last_backup["created_at"] if last_backup else None
@@ -628,6 +628,17 @@ def admin_stats(conn):
     return s
 
 
+def _as_dict(r):
+    if r is None:
+        return {}
+    if isinstance(r, dict):
+        return dict(r)
+    try:
+        return dict(r)
+    except Exception:
+        return {}
+
+
 def patron_week(conn):
     start = _days_back(7)[0]
     where = "status='completed' AND LEFT(completed_at,10)>=?"
@@ -644,14 +655,14 @@ def patron_week(conn):
     }
     reviewed = w["withdrawal_count"] + w["rejected"]
     w["approval_rate"] = round(w["withdrawal_count"] / reviewed * 100) if reviewed else None
-    w["top_students"] = [dict(r) for r in conn.execute(f"""
+    w["top_students"] = [_as_dict(r) for r in conn.execute(f"""
         SELECT u.full_name, s.student_code, COUNT(*) n, SUM(t.net_amount) volume,
                SUM(CASE WHEN t.kind='withdrawal' THEN t.net_amount ELSE 0 END) withdrawn
         FROM transactions t JOIN users u ON u.id=t.wallet_user_id JOIN students s ON s.user_id=u.id
         WHERE {wt}
         GROUP BY t.wallet_user_id, u.full_name, s.student_code
         ORDER BY n DESC, volume DESC LIMIT 5""", (start,))]
-    w["top_parents"] = [dict(r) for r in conn.execute(f"""
+    w["top_parents"] = [_as_dict(r) for r in conn.execute(f"""
         SELECT u.full_name, u.network, COUNT(*) n, SUM(t.gross_amount) total
         FROM transactions t JOIN users u ON u.id=t.actor_user_id
         WHERE t.kind='deposit' AND {wt}

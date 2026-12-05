@@ -570,24 +570,46 @@ def dashboard():
         txs = conn.execute(TX_SELECT + " WHERE t.wallet_user_id=? ORDER BY t.id DESC LIMIT 8", (user["id"],)).fetchall()
         return render_template("student_dashboard.html", balance=balance, reserved=reserved, info=info, transactions=txs)
     school_id = user["school_id"]
-    pending_sql = TX_SELECT.replace("u.full_name student_name", "u.full_name student_name, s.student_code, w.balance wallet_balance")
-    pending_sql = pending_sql.replace("FROM transactions t", "FROM transactions t JOIN students s ON s.user_id=t.wallet_user_id JOIN wallets w ON w.user_id=t.wallet_user_id")
-    pending_sql += " WHERE t.status='pending'"
-    args = []
-    if school_id:
-        pending_sql += " AND u.school_id=?"
-        args.append(school_id)
-    pending_sql += " ORDER BY t.id"
-    pending = conn.execute(pending_sql, args).fetchall()
-    students_q = """SELECT u.id, u.full_name, s.student_code, s.external_phones FROM students s
-                    JOIN users u ON u.id=s.user_id WHERE u.active=1"""
-    sargs = []
-    if school_id:
-        students_q += " AND u.school_id=?"
-        sargs.append(school_id)
-    students_q += " ORDER BY u.full_name"
-    students = conn.execute(students_q, sargs).fetchall()
-    return render_template("patron_dashboard.html", pending=pending, w=sv.patron_week(conn), students=students)
+    try:
+        pending_sql = TX_SELECT.replace("u.full_name student_name", "u.full_name student_name, s.student_code, w.balance wallet_balance")
+        pending_sql = pending_sql.replace("FROM transactions t", "FROM transactions t JOIN students s ON s.user_id=t.wallet_user_id JOIN wallets w ON w.user_id=t.wallet_user_id")
+        pending_sql += " WHERE t.status='pending'"
+        args = []
+        if school_id:
+            pending_sql += " AND u.school_id=?"
+            args.append(school_id)
+        pending_sql += " ORDER BY t.id"
+        pending = conn.execute(pending_sql, args).fetchall()
+        students_q = """SELECT u.id, u.full_name, s.student_code, s.external_phones FROM students s
+                        JOIN users u ON u.id=s.user_id WHERE u.active=1"""
+        sargs = []
+        if school_id:
+            students_q += " AND u.school_id=?"
+            sargs.append(school_id)
+        students_q += " ORDER BY u.full_name"
+        students = conn.execute(students_q, sargs).fetchall()
+        try:
+            week = sv.patron_week(conn)
+        except Exception:
+            app.logger.exception("patron_week failed")
+            week = {
+                "deposit_count": 0, "deposit_total": 0, "deposit_net": 0,
+                "withdrawal_count": 0, "withdrawal_total": 0, "rejected": 0,
+                "active_students": 0, "active_parents": 0, "approval_rate": None,
+                "top_students": [], "top_parents": [], "series": {"labels": [], "deposits": [], "withdrawals": [], "fees": []},
+                "busiest_day": None, "avg_tx": 0, "start": "", "end": "",
+            }
+        return render_template("patron_dashboard.html", pending=pending, w=week, students=students)
+    except Exception:
+        app.logger.exception("patron dashboard failed")
+        flash("Some dashboard data could not be loaded. You can still use the menu.", "error")
+        return render_template("patron_dashboard.html", pending=[], w={
+            "deposit_count": 0, "deposit_total": 0, "deposit_net": 0,
+            "withdrawal_count": 0, "withdrawal_total": 0, "rejected": 0,
+            "active_students": 0, "active_parents": 0, "approval_rate": None,
+            "top_students": [], "top_parents": [], "series": {"labels": [], "deposits": [], "withdrawals": [], "fees": []},
+            "busiest_day": None, "avg_tx": 0, "start": "", "end": "",
+        }, students=[])
 
 
 @app.route("/transactions")
