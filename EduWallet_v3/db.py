@@ -270,6 +270,37 @@ CREATE TABLE IF NOT EXISTS otp_codes (
 );
 CREATE INDEX IF NOT EXISTS idx_otp_user ON otp_codes(user_id, purpose);
 
+
+CREATE TABLE IF NOT EXISTS school_items (
+  id SERIAL PRIMARY KEY,
+  school_id INTEGER NOT NULL REFERENCES schools(id) ON DELETE CASCADE,
+  name TEXT NOT NULL,
+  category TEXT NOT NULL DEFAULT 'other',
+  description TEXT,
+  price INTEGER NOT NULL CHECK(price >= 0),
+  active INTEGER NOT NULL DEFAULT 1,
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_school_items_school ON school_items(school_id);
+
+CREATE TABLE IF NOT EXISTS school_purchases (
+  id SERIAL PRIMARY KEY,
+  school_id INTEGER NOT NULL REFERENCES schools(id),
+  item_id INTEGER REFERENCES school_items(id),
+  item_name TEXT NOT NULL,
+  category TEXT,
+  student_id INTEGER NOT NULL REFERENCES students(user_id),
+  buyer_id INTEGER NOT NULL REFERENCES users(id),
+  quantity INTEGER NOT NULL DEFAULT 1 CHECK(quantity > 0),
+  unit_price INTEGER NOT NULL,
+  total_amount INTEGER NOT NULL CHECK(total_amount >= 0),
+  status TEXT NOT NULL DEFAULT 'completed',
+  note TEXT,
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_purchases_school ON school_purchases(school_id, id DESC);
+CREATE INDEX IF NOT EXISTS idx_purchases_student ON school_purchases(student_id);
+
 CREATE TABLE IF NOT EXISTS settings (
   key TEXT PRIMARY KEY,
   value TEXT NOT NULL
@@ -418,6 +449,37 @@ CREATE TABLE IF NOT EXISTS otp_codes (
   created_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_otp_user ON otp_codes(user_id, purpose);
+
+
+CREATE TABLE IF NOT EXISTS school_items (
+  id SERIAL PRIMARY KEY,
+  school_id INTEGER NOT NULL REFERENCES schools(id) ON DELETE CASCADE,
+  name TEXT NOT NULL,
+  category TEXT NOT NULL DEFAULT 'other',
+  description TEXT,
+  price INTEGER NOT NULL CHECK(price >= 0),
+  active INTEGER NOT NULL DEFAULT 1,
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_school_items_school ON school_items(school_id);
+
+CREATE TABLE IF NOT EXISTS school_purchases (
+  id SERIAL PRIMARY KEY,
+  school_id INTEGER NOT NULL REFERENCES schools(id),
+  item_id INTEGER REFERENCES school_items(id),
+  item_name TEXT NOT NULL,
+  category TEXT,
+  student_id INTEGER NOT NULL REFERENCES students(user_id),
+  buyer_id INTEGER NOT NULL REFERENCES users(id),
+  quantity INTEGER NOT NULL DEFAULT 1 CHECK(quantity > 0),
+  unit_price INTEGER NOT NULL,
+  total_amount INTEGER NOT NULL CHECK(total_amount >= 0),
+  status TEXT NOT NULL DEFAULT 'completed',
+  note TEXT,
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_purchases_school ON school_purchases(school_id, id DESC);
+CREATE INDEX IF NOT EXISTS idx_purchases_student ON school_purchases(student_id);
 
 CREATE TABLE IF NOT EXISTS settings (
   key TEXT PRIMARY KEY,

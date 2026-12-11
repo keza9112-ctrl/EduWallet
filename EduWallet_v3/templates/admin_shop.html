@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}Shop catalogue · EduWallet{% endblock %}
+{% block content %}
+<div class="flex flex-wrap items-end justify-between gap-3 mb-6">
+  <div>
+    <h1 class="font-display text-3xl font-extrabold">School catalogue</h1>
+    <p class="text-ink-500 mt-1">School fees, syllabuses, uniforms and other items parents can pay from the wallet.</p>
+  </div>
+  <a href="{{ url_for('shop') }}" class="btn-ghost">View shop</a>
+</div>
+
+<section class="card mb-8">
+  <h2 class="font-display text-xl font-bold">Add item</h2>
+  <form method="post" class="mt-4 grid gap-3 sm:grid-cols-2" data-once>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="form" value="add">
+    <label class="field">Name<input class="input" name="name" required placeholder="e.g. Term 1 school fees"></label>
+    <label class="field">Category
+      <select class="input" name="category">
+        {% for val, label in categories %}
+        <option value="{{ val }}">{{ label }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="field">Price (RWF)<input class="input" name="price" inputmode="numeric" required placeholder="e.g. 50000"></label>
+    <label class="field">Description (optional)<input class="input" name="description" maxlength="300"></label>
+    <div class="sm:col-span-2"><button class="btn-primary" type="submit">Add to catalogue</button></div>
+  </form>
+</section>
+
+<section class="card overflow-hidden !p-0 mb-8">
+  <div class="px-6 py-4 border-b border-ink-100"><h2 class="font-display text-xl font-bold">Catalogue</h2></div>
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead class="bg-ink-50 text-ink-500 text-left">
+        <tr>
+          <th class="px-4 py-3">Name</th>
+          <th class="px-4 py-3">Category</th>
+          <th class="px-4 py-3">Price</th>
+          <th class="px-4 py-3">Status</th>
+          <th class="px-4 py-3"></th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-ink-100">
+        {% for it in items %}
+        <tr>
+          <td class="px-4 py-3 font-medium">{{ it.name }}
+            {% if it.description %}<div class="text-xs text-ink-500">{{ it.description }}</div>{% endif %}
+          </td>
+          <td class="px-4 py-3">{{ it.category }}</td>
+          <td class="px-4 py-3">{{ money(it.price) }}</td>
+          <td class="px-4 py-3">
+            <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-semibold {{ 'bg-leaf/15 text-leaf' if it.active else 'bg-ink-100 text-ink-500' }}">
+              {{ 'Active' if it.active else 'Hidden' }}
+            </span>
+          </td>
+          <td class="px-4 py-3 space-x-1">
+            <form method="post" class="inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <input type="hidden" name="form" value="toggle"><input type="hidden" name="item_id" value="{{ it.id }}">
+              <button class="btn-ghost btn-sm" type="submit">{{ 'Hide' if it.active else 'Show' }}</button>
+            </form>
+            <form method="post" class="inline" onsubmit="return confirm('Delete this item?');">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <input type="hidden" name="form" value="delete"><input type="hidden" name="item_id" value="{{ it.id }}">
+              <button class="btn-danger btn-sm" type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="px-4 py-10 text-center text-ink-400">No items yet. Add school fees or syllabuses above.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card overflow-hidden !p-0">
+  <div class="px-6 py-4 border-b border-ink-100"><h2 class="font-display text-xl font-bold">Recent payments</h2></div>
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead class="bg-ink-50 text-ink-500 text-left">
+        <tr>
+          <th class="px-4 py-3">When</th>
+          <th class="px-4 py-3">Student</th>
+          <th class="px-4 py-3">Item</th>
+          <th class="px-4 py-3">Qty</th>
+          <th class="px-4 py-3">Total</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-ink-100">
+        {% for p in purchases %}
+        <tr>
+          <td class="px-4 py-3 text-xs">{{ p.created_at[0:16] }}</td>
+          <td class="px-4 py-3">{{ p.student_name }} <span class="font-mono text-xs">({{ p.student_code }})</span></td>
+          <td class="px-4 py-3">{{ p.item_name }}</td>
+          <td class="px-4 py-3">{{ p.quantity }}</td>
+          <td class="px-4 py-3 font-semibold">{{ money(p.total_amount) }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="px-4 py-10 text-center text-ink-400">No purchases yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

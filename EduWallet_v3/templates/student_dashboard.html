@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block title %}My wallet - EduWallet{% endblock %}
 {% block content %}
+<div class="mb-4"><a href="{{ url_for('shop') }}" class="btn-primary">School shop</a></div>
 <h1 class="font-display text-3xl font-extrabold">Hello, {{ current_user.full_name.split()[0] }}</h1>
 <div class="mt-5 grid gap-6 lg:grid-cols-5">
   <div class="wallet-hero lg:col-span-2">

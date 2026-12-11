@@ -2,6 +2,8 @@
 {% block title %}Admin dashboard - EduWallet{% endblock %}
 {% block head %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>{% endblock %}
 {% block content %}
+<div class="mb-4"><a href="{{ url_for('admin_shop') }}" class="btn-primary">School fees &amp; shop catalogue</a>
+<a href="{{ url_for('shop') }}" class="btn-ghost ml-2">View shop</a></div>
 <div class="flex flex-wrap items-center justify-between gap-3"><h1 class="font-display text-3xl font-extrabold">Admin dashboard</h1>
   <div class="flex flex-wrap gap-2"><a class="btn-sun btn-sm" href="{{ url_for('import_list') }}">Import student list</a><a class="btn-ghost btn-sm" href="{{ url_for('users') }}">Manage users</a>
   <a class="btn-ghost btn-sm" href="{{ url_for('messages') }}">Messages{% if s.unread_messages %} ({{ s.unread_messages }}){% endif %}</a></div></div>

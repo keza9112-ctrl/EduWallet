@@ -1092,6 +1092,215 @@ def messages():
     return render_template("messages.html", rows=db().execute("SELECT * FROM contact_messages ORDER BY handled, id DESC LIMIT 200").fetchall())
 
 
+
+# ------------------------------------------------------------------ school shop (fees, syllabus, items)
+SHOP_CATEGORIES = [
+    ("fees", "School fees"),
+    ("syllabus", "Syllabus / books"),
+    ("uniform", "Uniform"),
+    ("supplies", "School supplies"),
+    ("other", "Other"),
+]
+
+
+@app.route("/shop")
+@login_required
+def shop():
+    """Parent/student: browse and buy school items from the student wallet."""
+    user, conn = current_user(), db()
+    if user["role"] not in ("parent", "student", "admin"):
+        flash("Only parents, students or school admins can open the school shop.", "error")
+        return redirect(url_for("dashboard"))
+    school_id = user["school_id"]
+    if not school_id:
+        flash("No school is linked to your account.", "error")
+        return redirect(url_for("dashboard"))
+
+    kids = []
+    selected = None
+    if user["role"] == "parent":
+        kids = children_of(conn, user["id"])
+        sel = request.args.get("student", type=int)
+        selected = next((k for k in kids if k["id"] == sel), kids[0] if kids else None)
+    elif user["role"] == "student":
+        row = conn.execute(
+            "SELECT u.id, u.full_name, s.student_code, w.balance FROM users u JOIN students s ON s.user_id=u.id JOIN wallets w ON w.user_id=u.id WHERE u.id=?",
+            (user["id"],),
+        ).fetchone()
+        selected = row
+        kids = [row] if row else []
+    else:
+        # admin browsing
+        selected = None
+
+    items = conn.execute(
+        """SELECT * FROM school_items WHERE school_id=? AND active=1 ORDER BY category, name""",
+        (school_id,),
+    ).fetchall()
+    by_cat = {}
+    for it in items:
+        by_cat.setdefault(it["category"] or "other", []).append(it)
+
+    recent = []
+    if selected:
+        recent = conn.execute(
+            """SELECT * FROM school_purchases WHERE student_id=? ORDER BY id DESC LIMIT 15""",
+            (selected["id"],),
+        ).fetchall()
+
+    return render_template(
+        "shop.html",
+        kids=kids,
+        student=selected,
+        by_cat=by_cat,
+        categories=SHOP_CATEGORIES,
+        recent=recent,
+    )
+
+
+@app.route("/shop/buy", methods=["POST"])
+@login_required
+def shop_buy():
+    user, conn = current_user(), db()
+    if user["role"] not in ("parent", "student"):
+        flash("Only a parent or student can pay from a wallet.", "error")
+        return redirect(url_for("shop"))
+    item_id = request.form.get("item_id", type=int)
+    qty = request.form.get("quantity", type=int) or 1
+    student_id = request.form.get("student_id", type=int)
+    note = (request.form.get("note") or "").strip()[:200]
+    if qty < 1 or qty > 50:
+        flash("Quantity must be between 1 and 50.", "error")
+        return redirect(url_for("shop"))
+
+    item = conn.execute(
+        "SELECT * FROM school_items WHERE id=? AND active=1", (item_id,)
+    ).fetchone()
+    if not item or item["school_id"] != user["school_id"]:
+        flash("That item is not available.", "error")
+        return redirect(url_for("shop"))
+
+    if user["role"] == "student":
+        student_id = user["id"]
+    else:
+        # parent must own the student
+        kids = children_of(conn, user["id"])
+        if not any(k["id"] == student_id for k in kids):
+            flash("You can only pay for your own children.", "error")
+            return redirect(url_for("shop"))
+
+    total = int(item["price"]) * qty
+    try:
+        with tx(conn):
+            bal = conn.execute(
+                "SELECT balance FROM wallets WHERE user_id=?", (student_id,)
+            ).fetchone()
+            if not bal or bal["balance"] < total:
+                flash(
+                    f"Not enough balance. Need {sv.money(total)}, available {sv.money(bal['balance'] if bal else 0)}.",
+                    "error",
+                )
+                return redirect(url_for("shop", student=student_id))
+            conn.execute(
+                "UPDATE wallets SET balance=balance-? WHERE user_id=?",
+                (total, student_id),
+            )
+            conn.execute(
+                """INSERT INTO school_purchases(
+                    school_id,item_id,item_name,category,student_id,buyer_id,
+                    quantity,unit_price,total_amount,status,note,created_at)
+                   VALUES(?,?,?,?,?,?,?,?,?,'completed',?,?)""",
+                (
+                    item["school_id"], item["id"], item["name"], item["category"],
+                    student_id, user["id"], qty, item["price"], total, note or None, now(),
+                ),
+            )
+            audit(conn, user["id"], "shop_purchase", f"{item['name']} x{qty} = {total}")
+            # notify student
+            st = conn.execute("SELECT full_name FROM users WHERE id=?", (student_id,)).fetchone()
+            sv.notify(
+                conn, student_id, "purchase",
+                "School purchase",
+                f"{item['name']} × {qty} ({sv.money(total)}) was paid from your wallet.",
+            )
+        ok("Payment successful", f"Paid {sv.money(total)} for {item['name']} × {qty}.")
+    except Exception:
+        app.logger.exception("shop_buy failed")
+        flash("Payment could not be completed. Try again.", "error")
+    return redirect(url_for("shop", student=student_id))
+
+
+@app.route("/admin/shop", methods=["GET", "POST"])
+@roles_required("admin")
+def admin_shop():
+    """School admin manages fees, syllabuses and other sellable items."""
+    conn, admin = db(), current_user()
+    school_id = admin["school_id"]
+    if not school_id:
+        flash("Your account is not linked to a school.", "error")
+        return redirect(url_for("dashboard"))
+
+    if request.method == "POST":
+        form = request.form.get("form")
+        try:
+            if form == "add":
+                name = " ".join((request.form.get("name") or "").split())
+                category = (request.form.get("category") or "other").strip()
+                if category not in dict(SHOP_CATEGORIES):
+                    category = "other"
+                desc = (request.form.get("description") or "").strip()[:300]
+                price = sv.parse_amount(request.form.get("price"), minimum=0)
+                if len(name) < 2:
+                    raise ValueError("Item name is required.")
+                conn.execute(
+                    """INSERT INTO school_items(school_id,name,category,description,price,active,created_at)
+                       VALUES(?,?,?,?,?,1,?)""",
+                    (school_id, name, category, desc or None, price, now()),
+                )
+                audit(conn, admin["id"], "shop_item_add", name)
+                ok("Item added", f"{name} — {sv.money(price)}")
+            elif form == "toggle":
+                iid = request.form.get("item_id", type=int)
+                conn.execute(
+                    "UPDATE school_items SET active=1-active WHERE id=? AND school_id=?",
+                    (iid, school_id),
+                )
+                ok("Updated", "Item visibility changed.")
+            elif form == "delete":
+                iid = request.form.get("item_id", type=int)
+                conn.execute(
+                    "DELETE FROM school_items WHERE id=? AND school_id=?",
+                    (iid, school_id),
+                )
+                ok("Removed", "Item deleted from the catalogue.")
+        except ValueError as e:
+            flash(str(e), "error")
+        except Exception:
+            app.logger.exception("admin_shop")
+            flash("Could not save the item.", "error")
+        return redirect(url_for("admin_shop"))
+
+    items = conn.execute(
+        "SELECT * FROM school_items WHERE school_id=? ORDER BY active DESC, category, name",
+        (school_id,),
+    ).fetchall()
+    purchases = conn.execute(
+        """SELECT p.*, u.full_name student_name, s.student_code
+           FROM school_purchases p
+           JOIN users u ON u.id=p.student_id
+           LEFT JOIN students s ON s.user_id=p.student_id
+           WHERE p.school_id=?
+           ORDER BY p.id DESC LIMIT 50""",
+        (school_id,),
+    ).fetchall()
+    return render_template(
+        "admin_shop.html",
+        items=items,
+        purchases=purchases,
+        categories=SHOP_CATEGORIES,
+    )
+
+
 # ------------------------------------------------------------------ superadmin (platform owner) — points 18 & 19
 @app.route("/superadmin")
 @roles_required("superadmin")
