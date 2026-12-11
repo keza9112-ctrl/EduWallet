@@ -251,6 +251,7 @@ CREATE TABLE IF NOT EXISTS otp_codes (
   id SERIAL PRIMARY KEY,
   user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   purpose TEXT NOT NULL,
+  channel TEXT,
   code_hash TEXT NOT NULL,
   destination TEXT NOT NULL,
   attempts INTEGER NOT NULL DEFAULT 0,
@@ -390,6 +391,7 @@ CREATE TABLE IF NOT EXISTS otp_codes (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   purpose TEXT NOT NULL,
+  channel TEXT,
   code_hash TEXT NOT NULL,
   destination TEXT NOT NULL,
   attempts INTEGER NOT NULL DEFAULT 0,
@@ -479,6 +481,7 @@ def init_db():
         for stmt in [
             "ALTER TABLE notifications ADD COLUMN IF NOT EXISTS kind TEXT",
             "ALTER TABLE contact_messages ADD COLUMN IF NOT EXISTS handled INTEGER DEFAULT 0",
+            "ALTER TABLE otp_codes ADD COLUMN IF NOT EXISTS channel TEXT",
             "ALTER TABLE notifications ADD COLUMN IF NOT EXISTS tx_id INTEGER",
             "ALTER TABLE notifications ADD COLUMN IF NOT EXISTS link TEXT",
         ]:

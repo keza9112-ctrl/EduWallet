@@ -805,7 +805,8 @@ def users():
                 if form == "student":
                     student, code, parent, parent_created = sv.create_student_with_parent(
                         conn, student_name=request.form.get("student_name", ""), parent_name=request.form.get("parent_name", ""),
-                        parent_phone=request.form.get("parent_phone", ""), student_email=request.form.get("student_email"))
+                        parent_phone=request.form.get("parent_phone", ""), student_email=request.form.get("student_email"),
+                        school_id=admin.get("school_id"))
                     audit(conn, admin["id"], "create_student", student["username"])
                     ok("Accounts created", f"Student '{student['username']}' (password {sv.default_password(student['full_name'])}) "
                        + (f"and parent '{parent['username']}' (password {sv.default_password(parent['full_name'])}) were created." if parent_created
@@ -815,21 +816,37 @@ def users():
                     email = request.form.get("email", "").strip().lower() or None
                     if len(name) < 3 or role not in ("admin", "patron") or (email and not sv.EMAIL_RE.match(email)):
                         raise ValueError("Enter the full name, a role and (optionally) a valid e-mail address.")
-                    conn.execute("INSERT INTO users(full_name,username,password_hash,role,email,must_change_password,created_at) VALUES(?,?,?,?,?,1,?)",
-                                 (name, sv.make_username(conn, name), generate_password_hash(sv.default_password(name)), role, email, now()))
+                    conn.execute(
+                        """INSERT INTO users(full_name,username,password_hash,role,school_id,email,must_change_password,created_at)
+                           VALUES(?,?,?,?,?,?,1,?)""",
+                        (name, sv.make_username(conn, name, admin.get("school_id")), generate_password_hash(sv.default_password(name)),
+                         role, admin.get("school_id"), email, now()),
+                    )
                     audit(conn, admin["id"], "create_staff", name)
                     ok("Account created", f"{name} can sign in with the username '{sv.norm_username(name)}' and password {sv.default_password(name)}.")
             return redirect(url_for("users"))
         except ValueError as e:
             flash(str(e), "error")
     role, q = request.args.get("role", ""), request.args.get("q", "").strip()
-    sql, args = """SELECT u.*, s.student_code, p.full_name parent_name,
-                   (SELECT GROUP_CONCAT(c.full_name, ', ') FROM students cs JOIN users c ON c.id=cs.user_id WHERE cs.parent_id=u.id) children
-                   FROM users u LEFT JOIN students s ON s.user_id=u.id LEFT JOIN users p ON p.id=s.parent_id WHERE 1=1""", []
+    # Postgres: string_agg; avoid SQLite GROUP_CONCAT
+    sql = """SELECT u.*, s.student_code, p.full_name AS parent_name,
+                    (SELECT string_agg(c.full_name, ', ')
+                     FROM students cs JOIN users c ON c.id=cs.user_id
+                     WHERE cs.parent_id=u.id) AS children
+             FROM users u
+             LEFT JOIN students s ON s.user_id=u.id
+             LEFT JOIN users p ON p.id=s.parent_id
+             WHERE u.role != 'superadmin'"""
+    args = []
+    if admin.get("school_id"):
+        sql += " AND u.school_id=?"
+        args.append(admin["school_id"])
     if role in ("admin", "parent", "student", "patron"):
-        sql, args = sql + " AND u.role=?", args + [role]
+        sql += " AND u.role=?"
+        args.append(role)
     if q:
-        sql, args = sql + " AND (u.full_name LIKE ? OR u.username LIKE ? OR u.phone LIKE ? OR s.student_code LIKE ?)", args + [f"%{q}%"] * 4
+        sql += " AND (u.full_name LIKE ? OR u.username LIKE ? OR COALESCE(u.phone,'') LIKE ? OR COALESCE(s.student_code,'') LIKE ?)"
+        args.extend([f"%{q}%"] * 4)
     rows = conn.execute(sql + " ORDER BY u.id DESC LIMIT 300", args).fetchall()
     return render_template("users.html", rows=rows, role=role, q=q)
 
