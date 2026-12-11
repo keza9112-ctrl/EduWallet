@@ -487,6 +487,24 @@ def init_db():
             except Exception:
                 pass
 
+    # Migrate existing students: username = student_code (lowercase)
+    try:
+        rows = conn.execute(
+            """SELECT u.id, s.student_code FROM users u
+               JOIN students s ON s.user_id = u.id
+               WHERE u.role = 'student'"""
+        ).fetchall()
+        for r in rows:
+            code = (r["student_code"] if isinstance(r, dict) else r[1]) or ""
+            code = str(code).strip().lower()
+            if code:
+                try:
+                    conn.execute("UPDATE users SET username=? WHERE id=?", (code, r["id"] if isinstance(r, dict) else r[0]))
+                except Exception:
+                    pass
+    except Exception:
+        pass
+
     # Seed fee setting
     if get_setting(conn, "fee_percent") is None:
         set_setting(conn, "fee_percent", "5")

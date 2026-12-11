@@ -488,10 +488,16 @@ def create_student_with_parent(conn, *, student_name, parent_name, parent_phone,
     if code and conn.execute("SELECT 1 FROM students WHERE student_code=?", (code,)).fetchone():
         raise ValueError(f"Student code {code} already exists.")
     code = code or _next_student_code(conn)
+    # Students log in with their student code (e.g. STU-0001), not their name
+    student_username = code.lower()
+    if conn.execute(
+        "SELECT 1 FROM users WHERE username=? AND school_id=?", (student_username, school_id)
+    ).fetchone():
+        raise ValueError(f"Student code {code} is already used as a login username.")
     cur = conn.execute(
         """INSERT INTO users(full_name,username,password_hash,role,school_id,email,must_change_password,created_at)
            VALUES(?,?,?,'student',?,?,1,?)""",
-        (student_name, make_username(conn, student_name, school_id), generate_password_hash(default_password(student_name)),
+        (student_name, student_username, generate_password_hash(default_password(student_name)),
          school_id, email, now()),
     )
     sid = cur.lastrowid

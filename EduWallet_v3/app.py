@@ -209,7 +209,12 @@ def login():
         "SELECT id, name, code, district FROM schools WHERE active=1 ORDER BY name"
     ).fetchall()
     if request.method == "POST":
-        username = sv.norm_username(request.form.get("username"))
+        raw_username = (request.form.get("username") or "").strip()
+        username = sv.norm_username(raw_username)
+        # Student codes like STU-0001 — keep as lowercase code for login
+        code_login = raw_username.upper().replace(" ", "")
+        if code_login.startswith("STU-"):
+            username = code_login.lower()
         password = request.form.get("password", "")
         school_id = request.form.get("school_id", type=int)
         # Superadmin has no school — allow login without school selection
@@ -217,6 +222,15 @@ def login():
             user = conn.execute(
                 "SELECT * FROM users WHERE username=? AND school_id=?", (username, school_id)
             ).fetchone()
+            # Also allow login by student_code for students
+            if not user and code_login:
+                user = conn.execute(
+                    """SELECT u.* FROM users u
+                       JOIN students s ON s.user_id = u.id
+                       WHERE u.school_id=? AND u.role='student'
+                         AND upper(replace(s.student_code, ' ', '')) = ?""",
+                    (school_id, code_login),
+                ).fetchone()
         else:
             # Try superadmin first (school_id IS NULL)
             user = conn.execute(
