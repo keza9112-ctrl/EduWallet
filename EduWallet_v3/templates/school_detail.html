@@ -12,6 +12,11 @@
       {{ 'Active' if school.active else 'Inactive' }}
     </span>
   </p>
+  <form method="post" action="{{ url_for('enter_school', sid=school.id) }}" class="mt-4">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit" class="btn-primary">Enter this school as admin</button>
+    <span class="hint ml-2">Work inside the school to help the local admin. You can exit anytime.</span>
+  </form>
 </div>
 
 <div class="grid gap-4 sm:grid-cols-4 mb-8">

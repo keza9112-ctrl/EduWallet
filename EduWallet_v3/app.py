@@ -40,8 +40,12 @@ MAX_FAILED, LOCK_MINUTES = 5, 10
 def current_user():
     if "_user" not in g:
         g._user = None
-        if "user_id" in session:
-            g._user = db().execute("SELECT * FROM users WHERE id=? AND active=1", (session["user_id"],)).fetchone()
+        uid = session.get("user_id")
+        # Superadmin assisting a school admin
+        if session.get("assist_uid") and session.get("real_superadmin_id"):
+            uid = session.get("assist_uid")
+        if uid:
+            g._user = db().execute("SELECT * FROM users WHERE id=? AND active=1", (uid,)).fetchone()
     return g._user
 
 
@@ -69,7 +73,9 @@ def inject():
         unread = row["c"] if row else 0
     return {"now_year": now()[:4], "current_user": user, "money": sv.money, "csrf_token": csrf_token, "unread_count": unread,
             "app_shell": bool(user) and request.endpoint not in PUBLIC_ENDPOINTS,
-            "fee_pct": sv.fee_percent(db()) if user else None, "mask_phone": sv.mask_phone, "mask_email": sv.mask_email}
+            "fee_pct": sv.fee_percent(db()) if user else None, "mask_phone": sv.mask_phone, "mask_email": sv.mask_email,
+            "assist_school_name": session.get("assist_school_name"),
+            "is_assisting": bool(session.get("assist_uid") and session.get("real_superadmin_id"))}
 
 
 @app.template_filter("dt")
@@ -485,7 +491,10 @@ def _security(onboarding):
             elif destination != dest:
                 flash("Your contact changed after the code was sent. Request a new code.", "error")
             else:
-                conn.execute("UPDATE users SET %s=1 WHERE id=?" % ("phone_verified" if channel == "sms" else "email_verified"), (user["id"],))
+                if channel == "sms":
+                    conn.execute("UPDATE users SET phone_verified=1 WHERE id=?", (user["id"],))
+                else:
+                    conn.execute("UPDATE users SET email_verified=1 WHERE id=?", (user["id"],))
                 audit(conn, user["id"], "contact_verified", channel)
                 ok("Verified", "Your " + ("phone number" if channel == "sms" else "e-mail address") + " is now verified.")
                 return redirect(url_for("dashboard") if onboarding else back)
@@ -566,9 +575,25 @@ def dashboard():
     if role == "superadmin":
         return redirect(url_for("superadmin_dashboard"))
     if role == "admin":
-        stats = sv.admin_stats(conn)
-        recent = conn.execute(TX_SELECT + " ORDER BY t.id DESC LIMIT 8").fetchall()
-        return render_template("admin_dashboard.html", s=stats, recent=recent, series=sv.daily_series(conn, 14),
+        try:
+            stats = sv.admin_stats(conn)
+        except Exception:
+            app.logger.exception("admin_stats failed")
+            stats = {
+                "students": 0, "parents": 0, "users": 0, "float": 0, "pending": 0,
+                "fees_total": 0, "fees_month": 0, "fees_week": 0, "dep_today": 0, "dep_week": 0,
+                "wd_week": 0, "never_logged_in": 0, "unread_messages": 0, "last_backup": None,
+                "insights": [("warn", "Some statistics could not be loaded.")], "providers": [],
+            }
+        try:
+            recent = conn.execute(TX_SELECT + " ORDER BY t.id DESC LIMIT 8").fetchall()
+        except Exception:
+            recent = []
+        try:
+            series = sv.daily_series(conn, 14)
+        except Exception:
+            series = {"labels": [], "deposits": [], "withdrawals": [], "fees": []}
+        return render_template("admin_dashboard.html", s=stats, recent=recent, series=series,
                                fee=sv.fee_percent(conn))
     if role == "parent":
         kids = children_of(conn, user["id"])
@@ -1096,6 +1121,56 @@ def create_school():
     return redirect(url_for("superadmin_dashboard"))
 
 
+
+
+@app.route("/superadmin/schools/<int:sid>/enter", methods=["POST"])
+@roles_required("superadmin")
+def enter_school(sid):
+    if session.get("assist_uid"):
+        flash("Exit the current school first.", "error")
+        return redirect(url_for("dashboard"))
+    """Superadmin enters a school as its admin to assist."""
+    conn = db()
+    school = conn.execute("SELECT * FROM schools WHERE id=?", (sid,)).fetchone()
+    if not school:
+        flash("School not found.", "error")
+        return redirect(url_for("superadmin_dashboard"))
+    admin = conn.execute(
+        "SELECT * FROM users WHERE school_id=? AND role='admin' AND active=1 ORDER BY id LIMIT 1",
+        (sid,),
+    ).fetchone()
+    if not admin:
+        flash("This school has no active admin account yet.", "error")
+        return redirect(url_for("school_detail", sid=sid))
+    # Remember real superadmin
+    session["real_superadmin_id"] = session.get("user_id")
+    session["assist_uid"] = admin["id"]
+    session["assist_school_id"] = sid
+    session["assist_school_name"] = school["name"]
+    audit(conn, session["real_superadmin_id"], "enter_school", f"{school['name']} as {admin['username']}")
+    # Clear cached user
+    if hasattr(g, "_user"):
+        g.pop("_user", None)
+    ok("Assisting school", f"You are now working as admin of {school['name']}. Use Exit school when finished.")
+    return redirect(url_for("dashboard"))
+
+
+@app.route("/superadmin/exit-school", methods=["POST"])
+@login_required
+def exit_school():
+    """Leave school assist mode and return to superadmin."""
+    real_id = session.pop("real_superadmin_id", None)
+    session.pop("assist_uid", None)
+    session.pop("assist_school_id", None)
+    name = session.pop("assist_school_name", None)
+    if real_id:
+        session["user_id"] = real_id
+        if hasattr(g, "_user"):
+            g.pop("_user", None)
+        audit(db(), real_id, "exit_school", name or "")
+        ok("Exited school", "You are back on the superadmin account.")
+        return redirect(url_for("superadmin_dashboard"))
+    return redirect(url_for("dashboard"))
 
 @app.route("/superadmin/schools/<int:sid>")
 @roles_required("superadmin")

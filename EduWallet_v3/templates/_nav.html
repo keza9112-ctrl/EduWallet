@@ -1,3 +1,12 @@
+{% if is_assisting %}
+<div class="bg-sun/30 border-b border-sun px-4 py-2 text-sm flex flex-wrap items-center justify-between gap-2">
+  <span>You are assisting <b>{{ assist_school_name }}</b> as school admin.</span>
+  <form method="post" action="{{ url_for('exit_school') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit" class="btn-ghost btn-sm font-semibold">Exit school</button>
+  </form>
+</div>
+{% endif %}
 {% from "_icons.html" import icon, logo %}
 {% if app_shell %}
   {% set links = [('dashboard','Dashboard'),('transactions','Transactions')] %}
