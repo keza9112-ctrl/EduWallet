@@ -142,8 +142,19 @@ def ok(title, body=""):
 
 
 def children_of(conn, parent_id):
-    return conn.execute("""SELECT u.id, u.full_name, s.student_code, w.balance FROM students s
-        JOIN users u ON u.id=s.user_id JOIN wallets w ON w.user_id=u.id WHERE s.parent_id=? AND u.active=1 ORDER BY u.full_name""", (parent_id,)).fetchall()
+    return conn.execute(
+        """SELECT DISTINCT u.id, u.full_name, s.student_code, w.balance
+           FROM students s
+           JOIN users u ON u.id=s.user_id
+           JOIN wallets w ON w.user_id=u.id
+           WHERE u.active=1 AND (
+             s.parent_id=?
+             OR EXISTS (SELECT 1 FROM student_guardians g WHERE g.student_id=s.user_id AND g.parent_id=?)
+           )
+           ORDER BY u.full_name""",
+        (parent_id, parent_id),
+    ).fetchall()
+
 
 
 TX_SELECT = """SELECT t.*, u.full_name student_name, a.full_name actor_name FROM transactions t
@@ -219,7 +230,7 @@ def login():
         username = sv.norm_username(raw_username)
         # Student codes like STU-0001 — keep as lowercase code for login
         code_login = raw_username.upper().replace(" ", "")
-        if code_login.startswith("STU-"):
+        if code_login.startswith("STU-") or code_login.startswith("PR-") or code_login.startswith("PRR-"):
             username = code_login.lower()
         password = request.form.get("password", "")
         school_id = request.form.get("school_id", type=int)
@@ -808,9 +819,23 @@ def users():
                         parent_phone=request.form.get("parent_phone", ""), student_email=request.form.get("student_email"),
                         school_id=admin.get("school_id"))
                     audit(conn, admin["id"], "create_student", student["username"])
-                    ok("Accounts created", f"Student '{student['username']}' (password {sv.default_password(student['full_name'])}) "
-                       + (f"and parent '{parent['username']}' (password {sv.default_password(parent['full_name'])}) were created." if parent_created
-                          else f"was linked to the existing parent '{parent['username']}'.") + " Both must change the password at first login.")
+                    ok("Accounts created",
+                       f"Student login: {student['username'].upper()} (password {sv.default_password(student['full_name'])}). "
+                       + (f"Parent login: {parent['username'].upper()} (password {sv.default_password(parent['full_name'])})."
+                          if parent_created else f"Linked to existing parent {parent['username'].upper()}.")
+                       + " They must change password at first login.")
+                elif form == "second_parent":
+                    parent, parent_created, scode = sv.create_additional_parent(
+                        conn,
+                        parent_name=request.form.get("parent_name", ""),
+                        parent_phone=request.form.get("parent_phone", ""),
+                        student_user_id=request.form.get("student_id", type=int),
+                        school_id=admin.get("school_id"),
+                    )
+                    audit(conn, admin["id"], "add_parent", parent["username"])
+                    ok("Parent linked",
+                       f"{'Created' if parent_created else 'Linked'} parent login {parent['username'].upper()} "
+                       f"(password {sv.default_password(parent['full_name'])}) for student {scode}.")
                 else:
                     name, role = " ".join(request.form.get("full_name", "").split()), request.form.get("role")
                     email = request.form.get("email", "").strip().lower() or None
@@ -848,7 +873,15 @@ def users():
         sql += " AND (u.full_name LIKE ? OR u.username LIKE ? OR COALESCE(u.phone,'') LIKE ? OR COALESCE(s.student_code,'') LIKE ?)"
         args.extend([f"%{q}%"] * 4)
     rows = conn.execute(sql + " ORDER BY u.id DESC LIMIT 300", args).fetchall()
-    return render_template("users.html", rows=rows, role=role, q=q)
+    students = conn.execute(
+        """SELECT u.id, u.full_name, s.student_code FROM users u
+           JOIN students s ON s.user_id=u.id
+           WHERE u.active=1 AND u.role='student'"""
+        + (" AND u.school_id=?" if admin.get("school_id") else "")
+        + " ORDER BY u.full_name",
+        ([admin["school_id"]] if admin.get("school_id") else []),
+    ).fetchall()
+    return render_template("users.html", rows=rows, role=role, q=q, students=students)
 
 
 @app.route("/admin/users/<int:uid>/toggle", methods=["POST"])

@@ -9,7 +9,23 @@
       <label class="field">Student e-mail<input class="input" type="email" name="student_email"></label>
       <label class="field">Parent full names<input class="input" name="parent_name" required></label>
       <label class="field">Parent MTN/Airtel number<input class="input" name="parent_phone" inputmode="tel" required placeholder="0788123456"></label>
-      <div class="sm:col-span-2"><button class="btn-primary" type="submit">Create both accounts</button><span class="hint ml-2">Password = first name + 123</span></div></form></details>
+      <div class="sm:col-span-2"><button class="btn-primary" type="submit">Create both accounts</button><span class="hint ml-2">Student STU-#### · Parent PR-#### · Password = first name + 123</span></div></form></details>
+<details class="card mt-4"><summary class="cursor-pointer font-semibold">Add second parent (other phone)</summary>
+    <form method="post" class="mt-4 grid gap-3 sm:grid-cols-2" data-once>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="form" value="second_parent">
+      <label class="field sm:col-span-2">Link to student
+        <select class="input" name="student_id" required>
+          <option value="">Select student…</option>
+          {% for s in students or [] %}
+          <option value="{{ s.id }}">{{ s.full_name }} ({{ s.student_code }})</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label class="field">Second parent full names<input class="input" name="parent_name" required></label>
+      <label class="field">Phone (MTN/Airtel)<input class="input" name="parent_phone" inputmode="tel" required placeholder="0788123456"></label>
+      <div class="sm:col-span-2"><button class="btn-primary" type="submit">Register &amp; link parent</button>
+        <span class="hint ml-2">Login code will be PRR-#### (same number as the student)</span></div>
+    </form></details>
   <details class="card"><summary class="cursor-pointer font-display text-lg font-bold">Add staff (patron / admin)</summary>
     <form method="post" class="mt-4 grid gap-3 sm:grid-cols-2" data-once><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="form" value="staff">
       <label class="field">Full names<input class="input" name="full_name" required></label>

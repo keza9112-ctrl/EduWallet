@@ -204,6 +204,15 @@ CREATE TABLE IF NOT EXISTS students (
   UNIQUE(student_code)
 );
 CREATE INDEX IF NOT EXISTS idx_students_parent ON students(parent_id);
+CREATE TABLE IF NOT EXISTS student_guardians (
+  student_id INTEGER NOT NULL REFERENCES students(user_id) ON DELETE CASCADE,
+  parent_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  is_primary INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL,
+  PRIMARY KEY (student_id, parent_id)
+);
+CREATE INDEX IF NOT EXISTS idx_guardians_parent ON student_guardians(parent_id);
+
 
 CREATE TABLE IF NOT EXISTS wallets (
   user_id INTEGER PRIMARY KEY REFERENCES students(user_id) ON DELETE CASCADE,
@@ -344,6 +353,15 @@ CREATE TABLE IF NOT EXISTS students (
   UNIQUE(student_code)
 );
 CREATE INDEX IF NOT EXISTS idx_students_parent ON students(parent_id);
+CREATE TABLE IF NOT EXISTS student_guardians (
+  student_id INTEGER NOT NULL REFERENCES students(user_id) ON DELETE CASCADE,
+  parent_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  is_primary INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL,
+  PRIMARY KEY (student_id, parent_id)
+);
+CREATE INDEX IF NOT EXISTS idx_guardians_parent ON student_guardians(parent_id);
+
 
 CREATE TABLE IF NOT EXISTS wallets (
   user_id INTEGER PRIMARY KEY REFERENCES students(user_id) ON DELETE CASCADE,

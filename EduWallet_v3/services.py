@@ -433,10 +433,26 @@ def _next_student_code(conn):
     return f"STU-{max_n + 1:04d}"
 
 
+def _num_from_student_code(code):
+    """STU-0001 -> 0001"""
+    code = (code or "").upper().replace(" ", "")
+    if code.startswith("STU-"):
+        return code[4:]
+    digits = "".join(ch for ch in code if ch.isdigit())
+    return digits.zfill(4) if digits else "0000"
+
+
+def parent_code_for_student(conn, student_code, secondary=False):
+    """Primary parent PR-0001, second parent PRR-0001 (same number as student)."""
+    num = _num_from_student_code(student_code)
+    prefix = "PRR" if secondary else "PR"
+    return f"{prefix}-{num}"
+
+
 def create_student_with_parent(conn, *, student_name, parent_name, parent_phone, student_email=None,
                                student_code=None, created_by=None, school_id=None):
     """Creates the student account (+ wallet) and the parent account together (or links an existing parent
-    with the same phone number). Raises ValueError with a readable reason when the row is not acceptable."""
+    with the same phone number). Parent login code is PR-#### matching the student STU-####."""
     student_name, parent_name = " ".join(student_name.split()), " ".join(parent_name.split())
     if len(student_name) < 3 or len(parent_name) < 3:
         raise ValueError("Student name and parent name are required (full names).")
@@ -447,26 +463,29 @@ def create_student_with_parent(conn, *, student_name, parent_name, parent_phone,
     if email and not EMAIL_RE.match(email):
         raise ValueError(f"'{student_email}' is not a valid e-mail address.")
     code = (student_code or "").strip().upper() or None
+    if code and conn.execute("SELECT 1 FROM students WHERE student_code=?", (code,)).fetchone():
+        raise ValueError(f"Student code {code} already exists.")
+    code = code or _next_student_code(conn)
 
-    # Match existing parent by school + name + phone (same phone + different name = new parent)
     if school_id:
         parent = conn.execute(
-            """SELECT * FROM users WHERE role='parent' AND school_id=?
-               AND lower(full_name)=lower(?) AND phone=?""",
-            (school_id, parent_name, phone),
+            "SELECT * FROM users WHERE role='parent' AND school_id=? AND phone=?",
+            (school_id, phone),
         ).fetchone()
     else:
         parent = conn.execute(
-            """SELECT * FROM users WHERE role='parent' AND school_id IS NULL
-               AND lower(full_name)=lower(?) AND phone=?""",
-            (parent_name, phone),
+            "SELECT * FROM users WHERE role='parent' AND school_id IS NULL AND phone=?",
+            (phone,),
         ).fetchone()
     parent_created = False
     if parent is None:
+        pcode = parent_code_for_student(conn, code, secondary=False).lower()
+        if conn.execute("SELECT 1 FROM users WHERE username=? AND school_id=?", (pcode, school_id)).fetchone():
+            pcode = make_username(conn, pcode, school_id)
         cur = conn.execute(
             """INSERT INTO users(full_name,username,password_hash,role,school_id,phone,network,must_change_password,created_at)
                VALUES(?,?,?,'parent',?,?,?,1,?)""",
-            (parent_name, make_username(conn, parent_name, school_id), generate_password_hash(default_password(parent_name)),
+            (parent_name, pcode, generate_password_hash(default_password(parent_name)),
              school_id, phone, detect_network(phone), now()),
         )
         pid = cur.lastrowid
@@ -478,6 +497,7 @@ def create_student_with_parent(conn, *, student_name, parent_name, parent_phone,
         else:
             parent = conn.execute("SELECT * FROM users WHERE id=?", (pid,)).fetchone()
         parent_created = True
+
     dup = conn.execute(
         """SELECT 1 FROM users u JOIN students s ON s.user_id=u.id
            WHERE u.role='student' AND lower(u.full_name)=lower(?) AND s.parent_id=?""",
@@ -485,10 +505,7 @@ def create_student_with_parent(conn, *, student_name, parent_name, parent_phone,
     ).fetchone()
     if dup:
         raise ValueError("This student is already registered under the same parent.")
-    if code and conn.execute("SELECT 1 FROM students WHERE student_code=?", (code,)).fetchone():
-        raise ValueError(f"Student code {code} already exists.")
-    code = code or _next_student_code(conn)
-    # Students log in with their student code (e.g. STU-0001), not their name
+
     student_username = code.lower()
     if conn.execute(
         "SELECT 1 FROM users WHERE username=? AND school_id=?", (student_username, school_id)
@@ -511,8 +528,72 @@ def create_student_with_parent(conn, *, student_name, parent_name, parent_phone,
         raise ValueError("Could not create student account. Please try again.")
     conn.execute("INSERT INTO students(user_id,student_code,parent_id) VALUES(?,?,?)", (sid, code, parent["id"]))
     conn.execute("INSERT INTO wallets(user_id,balance) VALUES(?,0)", (sid,))
+    try:
+        conn.execute(
+            "INSERT INTO student_guardians(student_id,parent_id,is_primary,created_at) VALUES(?,?,1,?)",
+            (sid, parent["id"], now()),
+        )
+    except Exception:
+        pass
     student = conn.execute("SELECT * FROM users WHERE id=?", (sid,)).fetchone()
     return student, code, parent, parent_created
+
+
+def create_additional_parent(conn, *, parent_name, parent_phone, student_user_id, school_id=None):
+    """Register a second parent (PRR-####) and link them to an existing student."""
+    parent_name = " ".join((parent_name or "").split())
+    if len(parent_name) < 3:
+        raise ValueError("Parent full name is required.")
+    phone = normalize_phone(parent_phone)
+    if not phone:
+        raise ValueError(f"'{parent_phone}' is not a valid MTN or Airtel Rwanda number.")
+    st = conn.execute(
+        """SELECT s.user_id, s.student_code, s.parent_id, u.school_id
+           FROM students s JOIN users u ON u.id=s.user_id WHERE s.user_id=?""",
+        (student_user_id,),
+    ).fetchone()
+    if not st:
+        raise ValueError("Student not found.")
+    school_id = school_id or st["school_id"]
+    existing = conn.execute(
+        "SELECT * FROM users WHERE role='parent' AND school_id=? AND phone=?",
+        (school_id, phone),
+    ).fetchone()
+    if existing:
+        parent = existing
+        parent_created = False
+    else:
+        pcode = parent_code_for_student(conn, st["student_code"], secondary=True).lower()
+        if conn.execute("SELECT 1 FROM users WHERE username=? AND school_id=?", (pcode, school_id)).fetchone():
+            pcode = make_username(conn, pcode, school_id)
+        cur = conn.execute(
+            """INSERT INTO users(full_name,username,password_hash,role,school_id,phone,network,must_change_password,created_at)
+               VALUES(?,?,?,'parent',?,?,?,1,?)""",
+            (parent_name, pcode, generate_password_hash(default_password(parent_name)),
+             school_id, phone, detect_network(phone), now()),
+        )
+        pid = cur.lastrowid
+        if not pid:
+            parent = conn.execute(
+                "SELECT * FROM users WHERE role='parent' AND phone=? AND school_id=? ORDER BY id DESC LIMIT 1",
+                (phone, school_id),
+            ).fetchone()
+        else:
+            parent = conn.execute("SELECT * FROM users WHERE id=?", (pid,)).fetchone()
+        parent_created = True
+    link = conn.execute(
+        "SELECT 1 FROM student_guardians WHERE student_id=? AND parent_id=?",
+        (student_user_id, parent["id"]),
+    ).fetchone()
+    if not link:
+        conn.execute(
+            "INSERT INTO student_guardians(student_id,parent_id,is_primary,created_at) VALUES(?,?,0,?)",
+            (student_user_id, parent["id"], now()),
+        )
+    if not st["parent_id"]:
+        conn.execute("UPDATE students SET parent_id=? WHERE user_id=?", (parent["id"], student_user_id))
+    return parent, parent_created, st["student_code"]
+
 
 
 def import_accounts(conn, rows, admin_id, school_id=None):
