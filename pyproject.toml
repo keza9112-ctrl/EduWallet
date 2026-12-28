@@ -1,0 +1,8 @@
+[project]
+name = "eduwallet"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = ["flask", "openpyxl"]
+
+[dependency-groups]
+dev = ["workers-py", "workers-runtime-sdk"]
