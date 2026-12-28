@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "eduwallet",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+
+  // The Flask app runs inside this container; the Worker forwards requests to it.
+  "containers": [
+    {
+      "class_name": "EduWalletContainer",
+      "image": "./Dockerfile",
+      "max_instances": 1
+    }
+  ],
+  "durable_objects": {
+    "bindings": [{ "class_name": "EduWalletContainer", "name": "EDUWALLET" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["EduWalletContainer"] }]
+}
