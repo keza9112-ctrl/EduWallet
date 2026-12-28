@@ -2,7 +2,15 @@
 name = "eduwallet"
 version = "0.1.0"
 requires-python = ">=3.13"
-dependencies = ["flask", "openpyxl", "gunicorn", "psycopg[binary]"]
+dependencies = [
+  "Flask>=3.0,<4.0",
+  "openpyxl>=3.1",
+  "gunicorn>=22.0",
+  "psycopg[binary]>=3.1",
+]
 
 [dependency-groups]
-dev = ["workers-py>=1.9", "workers-runtime-sdk"]
+dev = [
+  "workers-py>=1.9",
+  "workers-runtime-sdk",
+]
