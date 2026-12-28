@@ -1,0 +1,9 @@
+{
+  "name": "EduWallet",
+  "short_name": "EduWallet",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#0A2540",
+  "theme_color": "#0A2540",
+  "description": "School wallet for parents and students"
+}

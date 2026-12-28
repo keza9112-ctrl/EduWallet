@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Login') }} · EduWallet{% endblock %}
+{% block content %}
+<div class="mb-4 text-right text-sm">
+  <span class="text-ink-500">{{ _('Language') }}:</span>
+  {% for code, name in LANGS.items() %}
+  <a class="ml-2 {{ 'font-bold text-sky' if code==current_lang else 'text-ink-600' }}" href="{{ url_for('set_lang', code=code) }}">{{ name }}</a>
+  {% endfor %}
+</div>
+<div class="mx-auto max-w-md">
+  <h1 class="font-display text-3xl font-extrabold">{{ _('Login') }}</h1>
+  <p class="text-ink-500 mt-2 text-sm">{{ _('Students use STU-…. Parents use PR-… or PRR-…. Staff use full name. First password = first name + 123.') }}</p>
+  <form method="post" class="card mt-6 space-y-4" data-once>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label class="field">{{ _('School') }}
+      <input class="input" name="school_search" list="schools-list" placeholder="{{ _('Search school…') }}" autocomplete="off"
+             value="">
+      <input type="hidden" name="school_id" id="school_id" value="">
+      <datalist id="schools-list">
+        {% for s in schools %}
+        <option value="{{ s.name }}" data-id="{{ s.id }}">{{ s.code }}</option>
+        {% endfor %}
+      </datalist>
+      <span class="hint">{{ _('Leave empty for superadmin') }}</span>
+    </label>
+    <label class="field">{{ _('Username') }}
+      <input class="input" name="username" required autocomplete="username"
+             placeholder="{{ _('Username (STU- / PR- / PRR- code, or full name for staff)') }}">
+    </label>
+    <label class="field">{{ _('Password') }}
+      <input class="input" type="password" name="password" required autocomplete="current-password">
+    </label>
+    <button class="btn-primary w-full" type="submit">{{ _('Sign in') }}</button>
+    <p class="text-center text-sm"><a class="text-sky font-semibold" href="{{ url_for('forgot_password') }}">{{ _('Forgot password?') }}</a></p>
+  </form>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+(function(){
+  var input = document.querySelector('input[name=school_search]');
+  var hidden = document.getElementById('school_id');
+  var list = document.getElementById('schools-list');
+  if(!input||!hidden||!list) return;
+  input.addEventListener('change', function(){
+    hidden.value = '';
+    var v = input.value.trim().toLowerCase();
+    for (var i=0;i<list.options.length;i++){
+      var o = list.options[i];
+      if (o.value.toLowerCase()===v || (o.text||'').toLowerCase()===v){ hidden.value = o.getAttribute('data-id')||''; break; }
+    }
+  });
+})();
+</script>
+{% endblock %}

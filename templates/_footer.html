@@ -1,0 +1,21 @@
+{% from "_icons.html" import logo %}
+<footer class="footbar mt-auto">
+  <div class="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-3">
+    <div>
+      <a href="{{ url_for('landing') }}" class="flex items-center gap-2.5 font-display text-xl font-bold text-white">{{ logo() }}<span>Edu<span class="text-sun">Wallet</span></span></a>
+      <p class="mt-3 max-w-xs text-sm text-white/70">A safe school wallet that helps students save, parents support and schools stay in control.</p>
+    </div>
+    <nav aria-label="Footer" class="flex flex-col gap-1.5 text-sm">
+      <a class="navlink w-fit" href="{{ url_for('landing') }}">Home</a>
+      <a class="navlink w-fit" href="{{ url_for('mission') }}">Our Mission</a>
+      <a class="navlink w-fit" href="{{ url_for('contact') }}">Contact Us</a>
+      <a class="navlink w-fit" href="{{ url_for('dashboard') if current_user else url_for('login') }}">{{ 'Dashboard' if current_user else 'Login' }}</a>
+    </nav>
+    <div class="text-sm text-white/70">
+      <p class="font-semibold text-white">Pay with</p>
+      <div class="mt-2 flex gap-2"><span class="chip chip-mtn">MTN Rwanda</span><span class="chip chip-airtel">Airtel Rwanda</span></div>
+      <p class="mt-4">Kigali, Rwanda</p>
+    </div>
+  </div>
+  <div class="border-t border-white/10 py-4 text-center text-xs text-white/50">&copy; {{ now_year }} EduWallet. All rights reserved.</div>
+</footer>

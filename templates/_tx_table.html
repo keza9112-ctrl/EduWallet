@@ -1,0 +1,18 @@
+<div class="overflow-x-auto"><table class="tbl">
+  <thead><tr><th>Date</th>{% if show_student|default(true) %}<th>Student</th>{% endif %}<th>Type</th><th class="text-right">Amount</th><th class="text-right">Fee</th><th class="text-right">Wallet</th><th>Status</th></tr></thead>
+  <tbody>
+  {% for t in transactions %}
+    <tr>
+      <td class="whitespace-nowrap">{{ (t.completed_at or t.created_at)|dt }}</td>
+      {% if show_student|default(true) %}<td>{{ t.student_name }}</td>{% endif %}
+      <td>{{ 'Deposit' if t.kind=='deposit' else 'Withdrawal' }}{% if t.provider %} <span class="chip {{ 'chip-mtn' if t.provider=='MTN' else 'chip-airtel' }}">{{ 'MTN' if t.provider=='MTN' else 'Airtel' }}</span>{% endif %}</td>
+      <td class="text-right whitespace-nowrap">{{ money(t.gross_amount) }}</td>
+      <td class="text-right whitespace-nowrap text-ink-500">{{ money(t.fee_amount) if t.fee_amount else '-' }}</td>
+      <td class="text-right whitespace-nowrap font-semibold {{ 'text-leaf' if t.kind=='deposit' else 'text-red-600' }}">{{ '+' if t.kind=='deposit' else '-' }}{{ money(t.net_amount) }}</td>
+      <td><span class="badge b-{{ t.status }}">{{ t.status|title }}</span>
+        {% if t.kind=='withdrawal' and t.status=='pending' %}<span class="ml-1 text-xs {{ 'text-leaf font-semibold' if t.parent_seen_at else 'text-ink-500' }}">{{ 'Seen by parent' if t.parent_seen_at else 'Waiting for parent' }}</span>{% endif %}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="7" class="py-8 text-center text-ink-500">No transactions yet.</td></tr>
+  {% endfor %}
+  </tbody></table></div>

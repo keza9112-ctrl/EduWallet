@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Reports · EduWallet{% endblock %}
+{% block content %}
+<h1 class="font-display text-3xl font-extrabold mb-2">{{ _('Reports') }}</h1>
+<p class="text-ink-500 mb-6">{{ _('Deposits') }}, withdrawals, shop sales and unpaid required items.</p>
+
+<form method="get" class="card mb-6 flex flex-wrap items-end gap-3">
+  <label class="field">{{ _('From') }}<input class="input" type="date" name="start" value="{{ start }}"></label>
+  <label class="field">{{ _('To') }}<input class="input" type="date" name="end" value="{{ end }}"></label>
+  <button class="btn-primary" type="submit">{{ _('Update') }}</button>
+  <a class="btn-ghost" href="{{ url_for('admin_reports', start=start, end=end, export='csv') }}">{{ _('Export CSV') }}</a>
+</form>
+
+<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-8">
+  <div class="kpi"><p class="text-sm text-ink-500">{{ _('Deposits') }}</p><p class="font-display text-2xl font-bold">{{ money(dep.s) }}</p><p class="text-xs text-ink-400">{{ dep.n }} tx</p></div>
+  <div class="kpi"><p class="text-sm text-ink-500">{{ _('Withdrawals') }}</p><p class="font-display text-2xl font-bold">{{ money(wd.s) }}</p><p class="text-xs text-ink-400">{{ wd.n }} tx</p></div>
+  <div class="kpi"><p class="text-sm text-ink-500">{{ _('Shop sales') }}</p><p class="font-display text-2xl font-bold">{{ money(sales.s) }}</p><p class="text-xs text-ink-400">{{ sales.n }} sales</p></div>
+  <div class="kpi"><p class="text-sm text-ink-500">{{ _('Fees collected') }}</p><p class="font-display text-2xl font-bold">{{ money(fees.s) }}</p><p class="text-xs text-ink-400">{{ fees.n }} payments</p></div>
+</div>
+
+<section class="card overflow-hidden !p-0 mb-8">
+  <div class="px-6 py-4 border-b border-ink-100 flex flex-wrap justify-between gap-2">
+    <h2 class="font-display text-xl font-bold">{{ _('Unpaid required items') }}</h2>
+    <span class="text-sm text-ink-500">{{ unpaid|length }} open</span>
+  </div>
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead class="bg-ink-50 text-ink-500 text-left">
+        <tr><th class="px-4 py-3">Student</th><th class="px-4 py-3">Item</th><th class="px-4 py-3">Term</th><th class="px-4 py-3">Price</th><th class="px-4 py-3"></th></tr>
+      </thead>
+      <tbody class="divide-y divide-ink-100">
+        {% for row in unpaid %}
+        <tr>
+          <td class="px-4 py-3">{{ row.student.full_name }} <span class="font-mono text-xs">({{ row.student.student_code }})</span></td>
+          <td class="px-4 py-3">{{ row.item.name }}</td>
+          <td class="px-4 py-3">{{ row.item.term }}</td>
+          <td class="px-4 py-3">{{ money(row.item.price) }}</td>
+          <td class="px-4 py-3">
+            <form method="post" action="{{ url_for('shop_mark_paid') }}" class="inline">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <input type="hidden" name="item_id" value="{{ row.item.id }}">
+              <input type="hidden" name="student_id" value="{{ row.student.id }}">
+              <button class="btn-ghost btn-sm" type="submit" onclick="return confirm('Mark as paid without charging the wallet (scholarship)?')">{{ _('Mark paid') }}</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="px-4 py-10 text-center text-ink-400">{{ _('All required items are paid, or none are marked required.') }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <h2 class="font-display text-lg font-bold mb-2">{{ _('Superadmin assist') }}</h2>
+  <p class="text-sm text-ink-500 mb-3">{{ _('Allow the platform superadmin to enter your school as admin to help.') }}</p>
+  <form method="post" action="{{ url_for('toggle_superadmin_assist') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="btn-ghost" type="submit">{{ _('Toggle allow superadmin assist') }}</button>
+  </form>
+</section>
+{% endblock %}

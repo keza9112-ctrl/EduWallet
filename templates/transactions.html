@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Transactions - EduWallet{% endblock %}
+{% block content %}
+<h1 class="font-display text-3xl font-extrabold">Transactions</h1>
+<section class="card mt-5">{% set show_student = current_user.role != 'student' %}{% include "_tx_table.html" %}</section>
+{% endblock %}

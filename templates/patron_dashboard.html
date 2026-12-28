@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Patron dashboard - EduWallet{% endblock %}
+{% block head %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>{% endblock %}
+{% block content %}
+<h1 class="font-display text-3xl font-extrabold">Patron dashboard</h1>
+
+<section class="card mt-5">
+  <h2 class="font-display text-xl font-bold">Withdrawal requests {% if pending %}<span class="badge b-pending ml-1">{{ pending|length }} waiting</span>{% endif %}</h2>
+  <div class="mt-3 overflow-x-auto"><table class="tbl">
+    <thead><tr><th>Requested</th><th>Student</th><th class="text-right">Amount</th><th class="text-right">Wallet</th><th>Parent</th><th>Note</th><th></th></tr></thead>
+    <tbody>
+    {% for t in pending %}<tr>
+      <td class="whitespace-nowrap">{{ t.created_at|dt }}</td><td>{{ t.student_name }}<br><span class="text-xs text-ink-500">{{ t.student_code }}</span></td>
+      <td class="text-right font-semibold">{{ money(t.gross_amount) }}</td><td class="text-right">{{ money(t.wallet_balance) }}</td>
+      <td class="text-xs {{ 'text-leaf font-semibold' if t.parent_seen_at else 'text-ink-500' }}">{{ 'Seen ' ~ (t.parent_seen_at|dt) if t.parent_seen_at else 'Not seen yet' }}</td>
+      <td class="max-w-[14rem] truncate">{{ t.note }}</td>
+      <td class="whitespace-nowrap text-right">
+        <form method="post" action="{{ url_for('review_withdrawal', tx_id=t.id) }}" class="inline" data-once><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="decision" value="approve"><button class="btn-primary btn-sm">Approve</button></form>
+        <form method="post" action="{{ url_for('review_withdrawal', tx_id=t.id) }}" class="inline" data-once><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="decision" value="reject"><button class="btn-danger btn-sm">Decline</button></form>
+      </td></tr>
+    {% else %}<tr><td colspan="7" class="py-8 text-center text-ink-500">No requests are waiting.</td></tr>{% endfor %}
+    </tbody></table></div>
+</section>
+
+<section class="card mt-6">
+  <h2 class="font-display text-xl font-bold">External deposit numbers</h2>
+  <p class="text-sm text-ink-500 mt-1">Attach a non-parent MTN/Airtel number so that person can deposit to a student via EduWallet.</p>
+  <form method="post" action="{{ url_for('add_external_phone') }}" class="mt-4 grid gap-3 sm:grid-cols-3" data-once>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label class="field">Student
+      <select class="input" name="student_id" required>
+        <option value="">Choose…</option>
+        {% for s in students %}
+        <option value="{{ s.id }}">{{ s.full_name }} · {{ s.student_code }}{% if s.external_phones %} ({{ s.external_phones }}){% endif %}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="field">Phone number
+      <input class="input" name="phone" required placeholder="07xxxxxxxx" pattern="0?7[2389]\d{7}">
+    </label>
+    <div class="flex items-end">
+      <button class="btn-primary w-full" type="submit">Link number</button>
+    </div>
+  </form>
+</section>
+
+<section class="mt-8" aria-labelledby="wk">
+  <div class="flex flex-wrap items-end justify-between gap-2"><h2 id="wk" class="font-display text-2xl font-extrabold">This week at a glance</h2><span class="text-sm text-ink-500">{{ w.start }} to {{ w.end }}</span></div>
+  <div class="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+    <div class="kpi"><span>Deposited by parents</span><b>{{ money(w.deposit_total) }}</b><span>{{ w.deposit_count }} deposits</span></div>
+    <div class="kpi"><span>Paid out to students</span><b>{{ money(w.withdrawal_total) }}</b><span>{{ w.withdrawal_count }} withdrawals</span></div>
+    <div class="kpi"><span>Active students / parents</span><b>{{ w.active_students }} / {{ w.active_parents }}</b><span>{% if w.approval_rate is not none %}{{ w.approval_rate }}% requests approved{% else %}no reviews yet{% endif %}</span></div>
+    <div class="kpi"><span>Average transaction</span><b>{{ money(w.avg_tx) }}</b><span>{% if w.busiest_day %}Busiest day: {{ w.busiest_day }}{% else %}No activity yet{% endif %}</span></div>
+  </div>
+  <div class="mt-4 grid gap-4 lg:grid-cols-3">
+    <div class="card lg:col-span-1"><h3 class="font-semibold">Daily money flow</h3><div class="relative mt-2 h-56"><canvas id="weekChart"></canvas></div></div>
+    <div class="card"><h3 class="font-semibold">Most active students</h3>
+      <ol class="mt-2 divide-y divide-ink-100 text-sm">{% for s in w.top_students %}<li class="flex items-center justify-between gap-2 py-2"><span><b>{{ loop.index }}.</b> {{ s.full_name }}<br><span class="text-xs text-ink-500">{{ s.student_code }}</span></span><span class="text-right">{{ s.n }} tx<br><span class="text-xs text-ink-500">{{ money(s.volume) }}</span></span></li>{% else %}<li class="py-6 text-center text-ink-500">No activity yet.</li>{% endfor %}</ol></div>
+    <div class="card"><h3 class="font-semibold">Most frequent parents</h3>
+      <ol class="mt-2 divide-y divide-ink-100 text-sm">{% for p in w.top_parents %}<li class="flex items-center justify-between gap-2 py-2"><span><b>{{ loop.index }}.</b> {{ p.full_name }}<br><span class="chip {{ 'chip-mtn' if p.network=='MTN' else 'chip-airtel' }}">{{ 'MTN' if p.network=='MTN' else 'Airtel' }}</span></span><span class="text-right">{{ p.n }} deposits<br><span class="text-xs text-ink-500">{{ money(p.total) }}</span></span></li>{% else %}<li class="py-6 text-center text-ink-500">No deposits yet.</li>{% endfor %}</ol></div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+(function(){ if(!window.Chart) return; const s={{ w.series|tojson }};
+new Chart(document.getElementById('weekChart'),{type:'bar',data:{labels:s.labels,datasets:[
+ {label:'Deposits',data:s.deposits,backgroundColor:'#1AA064',borderRadius:5},{label:'Withdrawals',data:s.withdrawals,backgroundColor:'#FAD201',borderRadius:5}]},
+ options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}},scales:{y:{beginAtZero:true,ticks:{callback:v=>v>=1000?v/1000+'k':v}}}}});})();
+</script>
+{% endblock %}
